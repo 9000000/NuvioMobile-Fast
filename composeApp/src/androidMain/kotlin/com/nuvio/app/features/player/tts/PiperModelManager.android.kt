@@ -54,8 +54,8 @@ actual object PiperModelManager {
         PiperPreset(
             id = "lacphi",
             name = "Lạc Phi (Piper AI)",
-            onnxUrl = "https://huggingface.co/hoanglinhn0/Model/resolve/main/L%E1%BA%A1c%20Phi%E2%9C%93%E2%84%A2%C2%AE.onnx",
-            jsonUrl = "https://huggingface.co/hoanglinhn0/Model/resolve/main/L%E1%BA%A1c%20Phi%E2%9C%93%E2%84%A2%C2%AE.onnx.json",
+            onnxUrl = "https://huggingface.co/buckets/matrix2027/Model-TTS-AI/tree/Lac.onnx",
+            jsonUrl = "https://huggingface.co/buckets/matrix2027/Model-TTS-AI/tree/Lac.onnx.json",
             sampleRate = 22050,
         ),
         PiperPreset(
