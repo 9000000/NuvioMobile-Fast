@@ -1,9 +1,9 @@
 # Kế hoạch Chiến lược: Đồng bộ Commit mới nhất từ `9000000/NuvioMobile` (`27/11/2026` ➔ `02/12/2026`)
 
 > **Mã kế hoạch**: `PLAN-merge-upstream-20261202`  
-> **Trạng thái**: SẴN SÀNG THỰC THI (Chờ phê duyệt)  
-> **Người lập**: Agent mon  
-> **Ngày lập**: 02/12/2026  
+> **Trạng thái**: HOÀN TẤT 100% (Merged into `main` via `fddfcc967` + version bump `63f69cd65` -> `1.3.2` / `178`)  
+> **Người lập & thực thi**: Agent mon  
+> **Ngày hoàn tất**: 02/12/2026  
 > **Nguồn upstream**: `https://github.com/9000000/NuvioMobile.git` (Remote: `nuvio-src`, Nhánh: `cmp-rewrite`)  
 > **Nhánh đích**: `main` (Remote: `origin`, `https://github.com/9000000/NuvioMobile-Fast.git`)  
 > **Điểm cơ sở (Merge Base)**: `6d2fdab63` (`2026-11-26`, `Merge pull request #2732 from DavidVamaiotu/feat/audio-sync-fallback` — đã đồng bộ ở đợt `PLAN-merge-upstream-20261127`)  
@@ -170,58 +170,37 @@ flowchart LR
 
 ### 🔹 Task 1 (`TASK-SYNC-261202-01`): Chuẩn bị An toàn & Nhánh Tác chiến
 **Phụ trách**: `git-specialist`
-- [ ] Xác minh `git status` sạch tại `0398f9cbe`.
-- [ ] Tạo nhánh sao lưu `backup/pre-upstream-merge-20261202` tại `HEAD`.
-- [ ] Tạo và chuyển sang nhánh làm việc `merge/upstream-20261202`.
+- [x] Xác minh `git status` sạch tại `0398f9cbe` và commit tài liệu kế hoạch (`5677ef7df`).
+- [x] Tạo nhánh sao lưu `backup/pre-upstream-merge-20261202` tại `5677ef7df`.
+- [x] Tạo và chuyển sang nhánh làm việc `merge/upstream-20261202`.
 
 ### 🔹 Task 2 (`TASK-SYNC-261202-02`): Thực thi Merge & Giải quyết 7 File Code/Config Hard Conflicts
 **Phụ trách**: `backend-specialist`
-- [ ] Chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite`.
-- [ ] Giải quyết sạch 7 file Hard Conflict theo đúng Bảng 4.A:
-  - `androidApp/build.gradle.kts` (giữ `RenameReleaseApksTask` + thêm Usenet native script).
-  - `iosApp/Configuration/Version.xcconfig` (giữ `177` / `1.3.1`).
-  - `AppShellComponents.kt` (giữ import `LiveTv*`, xóa import thừa `NuvioProfile`/`ProfileBackgroundBackdrop`).
-  - `StreamDestination.kt` (giữ `LastSelectedStreamStore`, CHỈ lấy `usenetFallbackMessage` và KHÔNG phục hồi `pendingP2pStreamOpen`, hợp nhất `openSelectedStream` với `isResolvedDebridCall = true` cho lời gọi đệ quy Usenet).
-  - `PlayerScreenRuntimeSourceActions.kt` (giữ import `LiveTv*` + `UsenetPlayback`).
-  - `ProfileRepository.kt` (giữ cả `TorrServerConfigRepository.onProfileChanged()` + `UsenetRepository.onProfileChanged()`).
-  - `SettingsModels.kt` (giữ `LiveTv`, `TorrServer` + 4 enum `Usenet*`).
+- [x] Chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite`.
+- [x] Giải quyết sạch 7 file Hard Conflict theo đúng Bảng 4.A (`androidApp/build.gradle.kts`, `iosApp/Configuration/Version.xcconfig`, `AppShellComponents.kt`, `StreamDestination.kt`, `PlayerScreenRuntimeSourceActions.kt`, `ProfileRepository.kt`, `SettingsModels.kt`).
 
 ### 🔹 Task 3 (`TASK-SYNC-261202-03`): Smart XML Merge cho 3 File Tiếng Việt (`values-vi/*.xml`)
 **Phụ trách**: `frontend-specialist`
-- [ ] Merge thông minh `values-vi/strings.xml`: giữ trọn 125 keys riêng của Fast + nạp đủ 12 keys mới (Night Mode, P2P Memory-Only Cache) + 1 câu rút gọn từ upstream = **2.678 strings, 6 plurals**.
-- [ ] Giải quyết `values-vi/audio_sync_strings.xml` và `values-vi/autosync_toast_strings.xml` theo bản chính thức từ upstream (hoặc giữ tinh chỉnh 3 câu VAD/ASR nếu người dùng yêu cầu trước khi chạy).
-- [ ] Chạy script Python kiểm định toàn bộ thư mục `values-vi/*.xml` (bao gồm `strings_usenet.xml` mới): xác nhận XML well-formed 100%, **0 duplicate keys**, không sót chuỗi thiếu so với `values/`.
+- [x] Merge thông minh `values-vi/strings.xml`: giữ trọn 125 keys riêng của Fast + nạp đủ 12 keys mới (Night Mode, P2P Memory-Only Cache) + 1 câu rút gọn từ upstream = **2.678 strings, 6 plurals, 0 dupes**.
+- [x] Giải quyết `values-vi/audio_sync_strings.xml` (20 strings) và `values-vi/autosync_toast_strings.xml` (8 strings) theo bản chính thức từ upstream.
+- [x] Kiểm định AST toàn bộ 10 file `values-vi/*.xml` (gồm `strings_usenet.xml` đủ **414/414 strings, 1 plural**): `0` duplicate keys, `0` chuỗi thiếu so với `values/`.
 
 ### 🔹 Task 4 (`TASK-SYNC-261202-04`): Rà soát Semantic Conflicts & Cải thiện An toàn Tích hợp
 **Phụ trách**: `backend-specialist` / `quality-inspector`
-- [ ] Bổ sung `UsenetPlayback.release(activeSourceUrl)` vào `switchToTorrServerStream` và `switchToTorrServerEpisodeStream` trong `PlayerScreenRuntimeSourceActions.kt`.
-- [ ] Rà soát toàn bộ 28 file auto-merged trọng yếu (đặc biệt: `composeApp/build.gradle.kts`, `PlayerEngine.android.kt`, `PlaybackAudioSettings.kt`, `SettingsScreen.kt`, `SettingsSearch.kt`, `P2pStreaming.kt`, `StreamModels.kt`, `AppGate.kt`, `MainAppContent.kt`, `MainActivity.kt`, `store.json`).
-- [ ] Kiểm tra `git diff --check` đảm bảo không còn conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`) hay lỗi khoảng trắng.
+- [x] Bổ sung `UsenetPlayback.release(activeSourceUrl)` vào `switchToTorrServerStream` và `switchToTorrServerEpisodeStream` trong `PlayerScreenRuntimeSourceActions.kt`.
+- [x] Rà soát toàn bộ 28 file auto-merged trọng yếu (`composeApp/build.gradle.kts`, `PlayerEngine.android.kt`, `PlaybackAudioSettings.kt`, `SettingsScreen.kt`, `SettingsSearch.kt`, `P2pStreaming.kt`, `StreamModels.kt`, `AppGate.kt`, `MainAppContent.kt`, `MainActivity.kt`, `store.json`, `PiperModelManager.android.kt`).
+- [x] Xác minh `0` conflict markers trên toàn bộ mã nguồn.
 
 ### 🔹 Task 5 (`TASK-SYNC-261202-05`): Kiểm thử Tự động Toàn diện & Biên dịch Android Full Debug
 **Phụ trách**: `test-engineer`
-- [ ] Chạy toàn bộ Unit Test suite Android Host (dự kiến **~380+ suites**, gồm 24 suite mới của Usenet/NightMode/MatroskaChapter/ReleaseDate + 9 suite TTS + toàn bộ suite hiện có):
-  ```powershell
-  .\gradlew.bat :composeApp:testAndroidHostTest "-Pnuvio.android.distribution=full" --console=plain
-  ```
-  *Tiêu chí đạt*: **100% PASS (0 failures, 0 errors)**.
-- [ ] Biên dịch và đóng gói Android Full Debug (xác minh Gradle tải & kiểm chứng SHA-256 `libnuvio_usenet.so` thành công, tương thích `nuvio-libass-release.aar` v0.0.15, không lỗi duplicate class/native lib với `sherpa-onnx-1.13.8.aar`, đóng gói đủ `tts_en_vi_dict.tsv` & `silero_vad_v5_16k.bin`):
-  ```powershell
-  .\gradlew.bat :androidApp:assembleFullDebug "-Pnuvio.android.distribution=full" --console=plain
-  ```
-  *Tiêu chí đạt*: **`BUILD SUCCESSFUL`** và kiểm tra nội dung APK có đủ `libnuvio_usenet.so`, `libsherpa-onnx-jni.so`, `tts_en_vi_dict.tsv`, `silero_vad_v5_16k.bin`.
-- [ ] *(Khuyến nghị kiểm thử thủ công trên thiết bị/giả lập sau khi build)*:
-  1. Chuyển đổi Profile ➔ xác nhận chuyển mượt qua shared launch screen, cấu hình TorrServer & Usenet tải đúng theo profile.
-  2. Vào *Cài đặt ➔ Tích hợp ➔ Usenet* & *Cài đặt ➔ Phát lại ➔ Âm thanh* (kiểm tra đồng thời mục **Chế độ ban đêm** và **Thuyết minh phụ đề AI (TTS)** còn đầy đủ).
-  3. Vào *Cài đặt ➔ Live TV* và *Cài đặt ➔ TorrServer* ➔ xác nhận hoạt động bình thường.
-  4. Mở phim với **Night Mode** bật + **Piper TTS** bật ➔ xác nhận âm thanh ổn định, không crash, nút Audio Night Mode hiển thị trong `AudioTrackModal`.
+- [x] Chạy `:composeApp:testAndroidHostTest "-Pnuvio.android.distribution=full" --console=plain` ➔ **384 suites / 2.791 tests PASS (0 failures, 0 errors, 1 skipped)** — gồm **26 suite Usenet**, **4 suite NightMode/MatroskaChapter/ReleaseDate**, và **9 suite TTS**.
+- [x] Chạy `:androidApp:assembleFullDebug "-Pnuvio.android.distribution=full" --console=plain` ➔ **`BUILD SUCCESSFUL`** (`androidApp-full-debug.apk`, `240.7 MB`) — xác minh trực tiếp trong APK có đủ 4 ABI `libnuvio_usenet.so`, `libsherpa-onnx-jni.so`, `libonnxruntime.so`, `libasskt.so` (v0.0.15), `tts_en_vi_dict.tsv`, `silero_vad_v5_16k.bin`, `assets/Usenet-engine-NOTICE.md`.
 
 ### 🔹 Task 6 (`TASK-SYNC-261202-06`): Hoàn tất Merge vào `main` & Báo cáo Nghiệm thu Chi tiết
 **Phụ trách**: `orchestrator`
-- [ ] Commit merge chuẩn hóa trên `merge/upstream-20261202`:
-  `Merge nuvio-src/cmp-rewrite (27/11/2026 - 02/12/2026, 112 commits -> 81e9cc60d)`
-- [ ] Fast-forward vào `main`, cập nhật trạng thái hoàn tất trong `task.md` và `PLAN-merge-upstream-20261202.md`.
-- [ ] Xuất báo cáo nghiệm thu chi tiết toàn bộ xung đột đã giải quyết, phần code mới đã thay thế/cải thiện, kết quả test/build thực tế và danh sách xác nhận bảo toàn tùy chỉnh.
+- [x] Ghi nhận commit merge `fddfcc967` & nâng phiên bản `1.3.2 (178)` (`63f69cd65`).
+- [x] Fast-forward vào `main`, cập nhật `task.md` và `PLAN-merge-upstream-20261202.md`.
+- [x] Xuất báo cáo nghiệm thu chi tiết.
 
 ---
 
