@@ -70,6 +70,7 @@ import com.nuvio.app.features.updater.AndroidAppUpdaterPlatform
 import com.nuvio.app.core.ui.CardDepthStyleStorage
 import com.nuvio.app.core.ui.PosterCardStyleStorage
 import com.nuvio.app.core.poster.CustomPosterUrlStorage
+import com.nuvio.app.features.usenet.UsenetPlatform
 import com.nuvio.app.features.watched.WatchedStorage
 import com.nuvio.app.features.streams.StreamLinkCacheStorage
 import com.nuvio.app.features.streams.StreamBadgeSettingsStorage
@@ -117,6 +118,7 @@ open class MainActivity : AppCompatActivity() {
         LiveTvStorage.initialize(applicationContext)
         LiveTvRepository.ensureLoaded()
         P2pStreamingEngine.initialize(applicationContext)
+        UsenetPlatform.initialize(applicationContext)
         ExternalPlayerPlatform.initialize(applicationContext)
         SubtitleFileCache.initialize(applicationContext)
         ProfileStorage.initialize(applicationContext)

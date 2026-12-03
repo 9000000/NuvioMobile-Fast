@@ -1,10 +1,22 @@
 # Task Management: NuvioMobile Fast
 
-## 📋 Trạng thái Hiện tại: HOÀN TẤT 100% (`PLAN-merge-upstream-20261127` - Đã merge vào `main`)
+## 📋 Trạng thái Hiện tại: ĐÃ LẬP KẾ HOẠCH (`PLAN-merge-upstream-20261202` - Chờ phê duyệt thực thi)
 
 ---
 
-### 🔄 Đợt công việc Mới: Đồng bộ Upstream `9000000/NuvioMobile` (`21/11/2026` ➔ `27/11/2026`) — HOÀN TẤT 100%
+### 🔄 Đợt công việc Mới: Đồng bộ Upstream `9000000/NuvioMobile` (`27/11/2026` ➔ `02/12/2026`) — CHỜ THỰC THI
+*Kế hoạch chi tiết: [`PLAN-merge-upstream-20261202.md`](file:///f:/MyGithub/NuvioMobile-Fast/PLAN-merge-upstream-20261202.md) | Merge Base: `6d2fdab63` ➔ Upstream HEAD: `81e9cc60d` (112 commits / 237 files)*
+
+- [ ] **TASK-SYNC-261202-01** (`git-specialist`): Xác minh working tree sạch tại `0398f9cbe`, tạo nhánh sao lưu `backup/pre-upstream-merge-20261202` và chuyển sang nhánh làm việc `merge/upstream-20261202`.
+- [ ] **TASK-SYNC-261202-02** (`backend-specialist`): Chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite` và giải quyết 7 file Code/Config Hard Conflicts (`androidApp/build.gradle.kts`, `iosApp/Configuration/Version.xcconfig`, `AppShellComponents.kt`, `StreamDestination.kt`, `PlayerScreenRuntimeSourceActions.kt`, `ProfileRepository.kt`, `SettingsModels.kt`) — giữ nguyên `1.3.1 (177)`, `RenameReleaseApksTask`, `LiveTv`, `TorrServer`, `LastSelectedStreamStore` và KHÔNG khôi phục `pendingP2pStreamOpen`.
+- [ ] **TASK-SYNC-261202-03** (`frontend-specialist`): Smart XML Merge cho 3 file `values-vi/` (`strings.xml` giữ trọn 125 keys riêng + thêm 12 keys mới = 2.678 strings / 6 plurals / 0 dups; đồng bộ `audio_sync_strings.xml` & `autosync_toast_strings.xml`; xác minh `strings_usenet.xml` đủ 414/414 strings).
+- [ ] **TASK-SYNC-261202-04** (`backend-specialist` / `quality-inspector`): Bổ sung `UsenetPlayback.release(activeSourceUrl)` vào `switchToTorrServerStream` & `switchToTorrServerEpisodeStream`, rà soát toàn bộ 28 file auto-merged trọng yếu (`composeApp/build.gradle.kts`, `PlayerEngine.android.kt`, `PlaybackAudioSettings.kt`, `SettingsScreen.kt`, `P2pStreaming.kt`, `StreamModels.kt`, `AppGate.kt`, `MainAppContent.kt`, `MainActivity.kt`) và xác minh `git diff --check` sạch.
+- [ ] **TASK-SYNC-261202-05** (`test-engineer`): Chạy toàn bộ `:composeApp:testAndroidHostTest` (~380+ suites gồm 24 suite mới của Usenet/NightMode/MatroskaChapter/ReleaseDate + 9 suite TTS) và biên dịch `:androidApp:assembleFullDebug` (xác minh tải & đóng gói `libnuvio_usenet.so`, `nuvio-libass-release.aar` v0.0.15, `sherpa-onnx-1.13.8.aar`, `tts_en_vi_dict.tsv`, `silero_vad_v5_16k.bin`).
+- [ ] **TASK-SYNC-261202-06** (`orchestrator`): Commit merge chuẩn hóa trên `merge/upstream-20261202`, fast-forward vào `main`, cập nhật `task.md` & `PLAN-merge-upstream-20261202.md`, và xuất báo cáo nghiệm thu chi tiết.
+
+---
+
+### ✅ Đợt công việc Trước: Đồng bộ Upstream `9000000/NuvioMobile` (`21/11/2026` ➔ `27/11/2026`) — HOÀN TẤT 100%
 *Kế hoạch chi tiết: [`PLAN-merge-upstream-20261127.md`](file:///f:/MyGithub/NuvioMobile-Fast/PLAN-merge-upstream-20261127.md) | Merge Base: `4ec93635a` ➔ Upstream HEAD: `6d2fdab63` (32 commits) | Merge Commit: `c05311c1f`*
 
 - [x] **TASK-SYNC-261127-01** (`git-specialist`): Commit `iosApp/Configuration/Version.xcconfig` (`1.3.0` / `176` — `f61956430`), tạo nhánh sao lưu `backup/pre-upstream-merge-20261127` và nhánh làm việc `merge/upstream-20261127`.
