@@ -1,10 +1,22 @@
 # Task Management: NuvioMobile Fast
 
-## 📋 Trạng thái Hiện tại: HOÀN TẤT 100% (`PLAN-merge-upstream-20261202` - Đã merge vào `main`)
+## 📋 Trạng thái Hiện tại: ĐÃ LẬP KẾ HOẠCH (`PLAN-merge-upstream-20261203` - Chờ phê duyệt thực thi)
 
 ---
 
-### ✅ Đợt công việc Mới: Đồng bộ Upstream `9000000/NuvioMobile` (`27/11/2026` ➔ `02/12/2026`) — HOÀN TẤT 100%
+### 🔄 Đợt công việc Mới: Đồng bộ Upstream `9000000/NuvioMobile` (`02/12/2026` ➔ `03/12/2026`) — CHỜ THỰC THI
+*Kế hoạch chi tiết: [`PLAN-merge-upstream-20261203.md`](file:///f:/MyGithub/NuvioMobile-Fast/PLAN-merge-upstream-20261203.md) | Merge Base: `81e9cc60d` ➔ Upstream HEAD: `228e1fab9` (42 commits / 137 files)*
+
+- [ ] **TASK-SYNC-261203-01** (`git-specialist`): Khôi phục CRLF ở `PLAN-merge-upstream-20261202.md`, tạo nhánh sao lưu `backup/pre-upstream-merge-20261203`, đồng bộ sạch `origin/main` (`1a953c3ab`), và chuyển sang nhánh làm việc `merge/upstream-20261203`.
+- [ ] **TASK-SYNC-261203-02** (`backend-specialist`): Chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite`; giải quyết 2 file Code Conflict (`PlayerEngine.android.kt`, `PlayerScreenRuntimeSourceActions.kt`); xử lý **Semantic Conflict** hợp nhất `val drmSessionManagerProvider` (ClearKey Add-on + Live TV DRM) và truyền `isAutoPlay` cho `TorrServer` (`countEpisodeSwitch`).
+- [ ] **TASK-SYNC-261203-03** (`frontend-specialist`): Smart XML Merge cho `values-vi/strings.xml` (giữ trọn 125 keys riêng Fast, gỡ 3 keys thừa `addons_move_up`/`addons_move_down`/`compose_player_fetch_subtitles`, bổ sung 10 bản dịch tiếng Việt mới = 2.685 strings / 6 plurals / 0 dupes / 0 missing vs `values/`).
+- [ ] **TASK-SYNC-261203-04** (`quality-inspector`): Rà soát 27 file auto-merged trọng yếu (`SubtitleModal.kt`, `PlayerScreenRuntimeUi.kt`, `ThemeSettingsStorage.android.kt`, `ThemeSettingsRepository.kt`, `SettingsScreen.kt`, `StreamDestination.kt`, `AndroidManifest.xml`, `gradle/libs.versions.toml`), xác minh 0 conflict markers và bảo toàn 100% tùy chỉnh Fast.
+- [ ] **TASK-SYNC-261203-05** (`test-engineer`): Chạy toàn bộ `:composeApp:testAndroidHostTest` (~389+ suites gồm 5 suite mới ClearKey/StillWatching/AddonOrder/LanguagePref) và biên dịch `:androidApp:assembleFullDebug` với Compose Multiplatform `1.13.0`.
+- [ ] **TASK-SYNC-261203-06** (`orchestrator`): Commit merge chuẩn hóa trên `merge/upstream-20261203`, fast-forward vào `main`, cập nhật `task.md` & `PLAN-merge-upstream-20261203.md`, và xuất báo cáo nghiệm thu chi tiết.
+
+---
+
+### ✅ Đợt công việc Trước: Đồng bộ Upstream `9000000/NuvioMobile` (`27/11/2026` ➔ `02/12/2026`) — HOÀN TẤT 100%
 *Kế hoạch chi tiết: [`PLAN-merge-upstream-20261202.md`](file:///f:/MyGithub/NuvioMobile-Fast/PLAN-merge-upstream-20261202.md) | Merge Base: `6d2fdab63` ➔ Upstream HEAD: `81e9cc60d` (112 commits / 237 files) | Merge Commit: `fddfcc967` | Version: `1.3.2 (178)` (`63f69cd65`)*
 
 - [x] **TASK-SYNC-261202-01** (`git-specialist`): Đã commit kế hoạch (`5677ef7df`), tạo nhánh sao lưu `backup/pre-upstream-merge-20261202` và chuyển sang nhánh làm việc `merge/upstream-20261202`.
