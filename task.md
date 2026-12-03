@@ -1,18 +1,18 @@
 # Task Management: NuvioMobile Fast
 
-## 📋 Trạng thái Hiện tại: ĐÃ LẬP KẾ HOẠCH (`PLAN-merge-upstream-20261203` - Chờ phê duyệt thực thi)
+## 📋 Trạng thái Hiện tại: HOÀN TẤT 100% (`PLAN-merge-upstream-20261203` - Đã merge vào `main`)
 
 ---
 
-### 🔄 Đợt công việc Mới: Đồng bộ Upstream `9000000/NuvioMobile` (`02/12/2026` ➔ `03/12/2026`) — CHỜ THỰC THI
-*Kế hoạch chi tiết: [`PLAN-merge-upstream-20261203.md`](file:///f:/MyGithub/NuvioMobile-Fast/PLAN-merge-upstream-20261203.md) | Merge Base: `81e9cc60d` ➔ Upstream HEAD: `228e1fab9` (42 commits / 137 files)*
+### ✅ Đợt công việc Mới: Đồng bộ Upstream `9000000/NuvioMobile` (`02/12/2026` ➔ `03/12/2026`) — HOÀN TẤT 100%
+*Kế hoạch chi tiết: [`PLAN-merge-upstream-20261203.md`](file:///f:/MyGithub/NuvioMobile-Fast/PLAN-merge-upstream-20261203.md) | Merge Base: `81e9cc60d` ➔ Upstream HEAD: `228e1fab9` (42 commits / 137 files) | Merge Commit: `ed1fa224f`*
 
-- [ ] **TASK-SYNC-261203-01** (`git-specialist`): Khôi phục CRLF ở `PLAN-merge-upstream-20261202.md`, tạo nhánh sao lưu `backup/pre-upstream-merge-20261203`, đồng bộ sạch `origin/main` (`1a953c3ab`), và chuyển sang nhánh làm việc `merge/upstream-20261203`.
-- [ ] **TASK-SYNC-261203-02** (`backend-specialist`): Chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite`; giải quyết 2 file Code Conflict (`PlayerEngine.android.kt`, `PlayerScreenRuntimeSourceActions.kt`); xử lý **Semantic Conflict** hợp nhất `val drmSessionManagerProvider` (ClearKey Add-on + Live TV DRM) và truyền `isAutoPlay` cho `TorrServer` (`countEpisodeSwitch`).
-- [ ] **TASK-SYNC-261203-03** (`frontend-specialist`): Smart XML Merge cho `values-vi/strings.xml` (giữ trọn 125 keys riêng Fast, gỡ 3 keys thừa `addons_move_up`/`addons_move_down`/`compose_player_fetch_subtitles`, bổ sung 10 bản dịch tiếng Việt mới = 2.685 strings / 6 plurals / 0 dupes / 0 missing vs `values/`).
-- [ ] **TASK-SYNC-261203-04** (`quality-inspector`): Rà soát 27 file auto-merged trọng yếu (`SubtitleModal.kt`, `PlayerScreenRuntimeUi.kt`, `ThemeSettingsStorage.android.kt`, `ThemeSettingsRepository.kt`, `SettingsScreen.kt`, `StreamDestination.kt`, `AndroidManifest.xml`, `gradle/libs.versions.toml`), xác minh 0 conflict markers và bảo toàn 100% tùy chỉnh Fast.
-- [ ] **TASK-SYNC-261203-05** (`test-engineer`): Chạy toàn bộ `:composeApp:testAndroidHostTest` (~389+ suites gồm 5 suite mới ClearKey/StillWatching/AddonOrder/LanguagePref) và biên dịch `:androidApp:assembleFullDebug` với Compose Multiplatform `1.13.0`.
-- [ ] **TASK-SYNC-261203-06** (`orchestrator`): Commit merge chuẩn hóa trên `merge/upstream-20261203`, fast-forward vào `main`, cập nhật `task.md` & `PLAN-merge-upstream-20261203.md`, và xuất báo cáo nghiệm thu chi tiết.
+- [x] **TASK-SYNC-261203-01** (`git-specialist`): Đã khôi phục CRLF ở `PLAN-merge-upstream-20261202.md`, commit kế hoạch (`64ff5996d`), tạo nhánh sao lưu `backup/pre-upstream-merge-20261203`, đồng bộ sạch `origin/main` (`26a8b88ef`), và chuyển sang nhánh làm việc `merge/upstream-20261203`.
+- [x] **TASK-SYNC-261203-02** (`backend-specialist`): Đã chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite`; giải quyết 2 file Code Conflict (`PlayerEngine.android.kt`, `PlayerScreenRuntimeSourceActions.kt`); xử lý **Semantic Conflict** hợp nhất `val drmSessionManagerProvider` (ClearKey Add-on + Live TV DRM) và truyền `isAutoPlay` cho `TorrServer` (`countEpisodeSwitch`).
+- [x] **TASK-SYNC-261203-03** (`frontend-specialist`): Đã hoàn tất Smart XML Merge cho `values-vi/strings.xml` (**2.685 strings**, **6 plurals**, **0 dupes**, **0 missing vs `values/`**, bảo toàn trọn **125 keys riêng Fast**, gỡ 3 keys thừa `addons_move_up`/`addons_move_down`/`compose_player_fetch_subtitles`, bổ sung **10 bản dịch tiếng Việt mới**).
+- [x] **TASK-SYNC-261203-04** (`quality-inspector`): Đã rà soát 27 file auto-merged trọng yếu, phát hiện và sửa triệt để 2 lỗi auto-merge (trùng tham số `drmSessionManagerProvider` trong `PlayerLibassCompat.kt` & `PlayerEngine.android.kt`; khôi phục `import androidx.compose.foundation.clickable` cho `SubtitleImportRow` trong `SubtitleModal.kt`), xác nhận 0 conflict markers và bảo toàn 100% tùy chỉnh Fast.
+- [x] **TASK-SYNC-261203-05** (`test-engineer`): Hoàn tất `:composeApp:testAndroidHostTest` (**390 suites / 2.839 tests PASS, 0 failures, 0 errors, 1 skipped** — gồm 6 suite mới ClearKey/StillWatching/AddonOrder/LanguagePref + 26 suite Usenet + 9 suite TTS) và biên dịch `:androidApp:assembleFullDebug` (`BUILD SUCCESSFUL` với Compose Multiplatform `1.13.0`, `androidApp-full-debug.apk` `240.9 MB` có đủ `libnuvio_usenet.so`, `libsherpa-onnx-jni.so`, `libonnxruntime.so`, `libasskt.so`, `tts_en_vi_dict.tsv`, `silero_vad_v5_16k.bin`, `ic_launcher_gold`).
+- [x] **TASK-SYNC-261203-06** (`orchestrator`): Commit merge chuẩn hóa `ed1fa224f` trên `merge/upstream-20261203`, cập nhật `task.md` & `PLAN-merge-upstream-20261203.md`, fast-forward vào `main` và xuất báo cáo nghiệm thu chi tiết.
 
 ---
 

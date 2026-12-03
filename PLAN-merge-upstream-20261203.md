@@ -1,9 +1,9 @@
 # Kế hoạch Chiến lược: Đồng bộ Commit mới nhất từ `9000000/NuvioMobile` (`02/12/2026` ➔ `03/12/2026`)
 
 > **Mã kế hoạch**: `PLAN-merge-upstream-20261203`  
-> **Trạng thái**: SẴN SÀNG THỰC THI (Chờ phê duyệt)  
-> **Người lập**: Agent mon  
-> **Ngày lập**: 03/12/2026  
+> **Trạng thái**: HOÀN TẤT 100% (Merged into `main` via `ed1fa224f`)  
+> **Người lập & thực thi**: Agent mon  
+> **Ngày hoàn tất**: 03/12/2026  
 > **Nguồn upstream**: `https://github.com/9000000/NuvioMobile.git` (Remote: `nuvio-src`, Nhánh: `cmp-rewrite`)  
 > **Nhánh đích**: `main` (Remote: `origin`, `https://github.com/9000000/NuvioMobile-Fast.git`)  
 > **Điểm cơ sở (Merge Base)**: `81e9cc60d` (`2026-12-02`, `fix(i18n): update Portuguese strings` — đã đồng bộ ở đợt `PLAN-merge-upstream-20261202`)  
@@ -157,58 +157,36 @@ flowchart LR
 
 ### 🔹 Task 1 (`TASK-SYNC-261203-01`): Đồng bộ nhánh `origin/main`, Backup & Nhánh Tác chiến
 **Phụ trách**: `git-specialist`
-- [ ] Khôi phục lệch CRLF ảo ở `PLAN-merge-upstream-20261202.md` (`git restore PLAN-merge-upstream-20261202.md`).
-- [ ] Tạo nhánh sao lưu `backup/pre-upstream-merge-20261203` tại `1347ff74e`.
-- [ ] Hợp nhất sạch `origin/main` (`1a953c3ab`) bằng `git merge --no-edit origin/main` (kiểm tra `git diff 1347ff74e` không làm thay đổi bất kỳ tệp nào).
-- [ ] Tạo và chuyển sang nhánh làm việc `merge/upstream-20261203`.
+- [x] Khôi phục lệch CRLF ảo ở `PLAN-merge-upstream-20261202.md` (`git restore PLAN-merge-upstream-20261202.md`) và commit kế hoạch (`64ff5996d`).
+- [x] Tạo nhánh sao lưu `backup/pre-upstream-merge-20261203` tại `64ff5996d`.
+- [x] Hợp nhất sạch `origin/main` (`1a953c3ab` ➔ `26a8b88ef`, `0` thay đổi file) và chuyển sang nhánh làm việc `merge/upstream-20261203`.
 
 ### 🔹 Task 2 (`TASK-SYNC-261203-02`): Thực thi Merge & Xử lý 2 File Code Conflict + 2 Semantic Conflicts
 **Phụ trách**: `backend-specialist`
-- [ ] Chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite`.
-- [ ] Sửa `composeApp/src/androidMain/kotlin/com/nuvio/app/features/player/PlayerEngine.android.kt`:
-  - Giải quyết 2 hunks `mediaSourceFactory` (giữ bản `HEAD` cho hunk 1, giữ 1 bản sạch `.apply { drmSessionManagerProvider?.let(::setDrmSessionManagerProvider) }` cho hunk 2).
-  - **Sửa Semantic Conflict**: Hợp nhất 2 khai báo `val drmSessionManagerProvider` thành **1** `remember(clearKeys, drmType, drmKey, sanitizedSourceHeaders)` hỗ trợ cả `ClearKeyDrmSessionManager` lẫn `AndroidPlayerDrmHelper`.
-- [ ] Sửa `composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerScreenRuntimeSourceActions.kt`:
-  - Giải quyết hunk `switchToEpisodeStream`: giữ nhánh `TorrServerConfigRepository` gọi `prepareTorrServerFilePicker(stream, episode, isAutoPlay)` và giữ `switchToP2pEpisodeStream(stream, episode, isAutoPlay)`.
-  - Cập nhật `prepareTorrServerFilePicker` & `switchToTorrServerEpisodeStream` hỗ trợ `isAutoPlay: Boolean = false` và gọi `countEpisodeSwitch(isAutoPlay)`.
+- [x] Chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite`.
+- [x] Sửa `PlayerEngine.android.kt`: giải quyết 2 hunks `mediaSourceFactory` và hợp nhất 2 khai báo `val drmSessionManagerProvider` thành **1** `remember(clearKeys, drmType, drmKey, sanitizedSourceHeaders)` hỗ trợ cả `ClearKeyDrmSessionManager` lẫn `AndroidPlayerDrmHelper`.
+- [x] Sửa `PlayerScreenRuntimeSourceActions.kt`: giữ nhánh `TorrServerConfigRepository` trong `switchToEpisodeStream`, cập nhật `prepareTorrServerFilePicker` & `switchToTorrServerEpisodeStream` nhận `isAutoPlay: Boolean = false` và gọi `countEpisodeSwitch(isAutoPlay)`.
 
 ### 🔹 Task 3 (`TASK-SYNC-261203-03`): Smart XML Merge cho `values-vi/strings.xml`
 **Phụ trách**: `frontend-specialist`
-- [ ] Chạy Smart XML Merge trên `composeApp/src/commonMain/composeResources/values-vi/strings.xml`:
-  - Giữ trọn **125 keys độc quyền của Fast**.
-  - Gỡ bỏ **3 keys thừa** upstream đã xóa (`addons_move_down`, `addons_move_up`, `compose_player_fetch_subtitles`).
-  - Bổ sung **10 bản dịch tiếng Việt** cho các chuỗi mới (`player_still_watching_*`, `settings_playback_still_watching*`, `settings_appearance_app_icon_gold`, `settings_homescreen_follow_addons_order*`, `settings_playback_subtitle_show_preferred_only_needs_language`).
-- [ ] Kiểm định AST bằng Python trên toàn bộ `values-vi/*.xml`: xác minh **2.685 strings, 6 plurals** ở `strings.xml`, **0 duplicate keys**, **0 missing vs `values/`**, và không còn conflict markers.
+- [x] Smart XML Merge trên `values-vi/strings.xml`: giữ trọn **125 keys độc quyền của Fast**, gỡ **3 keys thừa** (`addons_move_down`, `addons_move_up`, `compose_player_fetch_subtitles`), bổ sung **10 bản dịch tiếng Việt mới**.
+- [x] Kiểm định AST toàn bộ 10 file `values-vi/*.xml`: **2.685 strings, 6 plurals** ở `strings.xml`, **0 duplicate keys**, **0 missing vs `values/`**, và `0` conflict markers.
 
 ### 🔹 Task 4 (`TASK-SYNC-261203-04`): Rà soát Toàn diện 27 File Auto-Merged & Kiểm tra Định dạng
 **Phụ trách**: `quality-inspector`
-- [ ] Rà soát các file auto-merged trọng yếu (`SubtitleModal.kt`, `PlayerScreenRuntimeUi.kt`, `PlayerScreenModalHosts.kt`, `PlayerScreenRuntimeEffects.kt`, `PlayerScreenRuntimePlaybackActions.kt`, `PlayerEngine.kt`, `PlayerEngine.ios.kt`, `ThemeSettingsStorage.android.kt`, `ThemeSettingsRepository.kt`, `SettingsScreen.kt`, `SettingsSearch.kt`, `StreamDestination.kt`, `AndroidManifest.xml`, `gradle/libs.versions.toml`).
-- [ ] Kiểm tra `git grep` đảm bảo không còn conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`) và không còn tham chiếu tới 3 key XML đã xóa.
+- [x] Rà soát toàn bộ 27 file auto-merged trọng yếu; phát hiện và khắc phục triệt để lỗi auto-merge trùng tham số `drmSessionManagerProvider` trong `PlayerLibassCompat.kt` & `PlayerEngine.android.kt`, và lỗi thiếu `import androidx.compose.foundation.clickable` cho `SubtitleImportRow` trong `SubtitleModal.kt`.
+- [x] Xác minh `0` conflict markers và `0` tham chiếu tới 3 key XML đã xóa.
 
 ### 🔹 Task 5 (`TASK-SYNC-261203-05`): Kiểm thử Tự động Toàn diện & Biên dịch Android Full Debug
 **Phụ trách**: `test-engineer`
-- [ ] Chạy toàn bộ Unit Test suite Android Host (dự kiến **~389+ suites**, bao gồm 5 suite mới của ClearKey/StillWatching/AddonReorder/LanguagePref + 26 suite Usenet + 9 suite TTS):
-  ```powershell
-  .\gradlew.bat :composeApp:testAndroidHostTest "-Pnuvio.android.distribution=full" --console=plain
-  ```
-  *Tiêu chí đạt*: **100% PASS (0 failures, 0 errors)**.
-- [ ] Biên dịch và đóng gói Android Full Debug với Compose Multiplatform `1.13.0`:
-  ```powershell
-  .\gradlew.bat :androidApp:assembleFullDebug "-Pnuvio.android.distribution=full" --console=plain
-  ```
-  *Tiêu chí đạt*: **`BUILD SUCCESSFUL`** và xác minh `androidApp-full-debug.apk` vẫn đóng gói đủ các thư viện native & tài nguyên (`libnuvio_usenet.so`, `libsherpa-onnx-jni.so`, `libasskt.so`, `tts_en_vi_dict.tsv`, `silero_vad_v5_16k.bin`).
-- [ ] *(Khuyến nghị kiểm thử thủ công trên máy sau khi build)*:
-  1. Phát kênh Live TV có ClearKey/Widevine DRM ➔ xác nhận `AndroidPlayerDrmHelper` hoạt động bình thường.
-  2. Vào *Cài đặt ➔ Tiện ích (Addons)* kéo thả đổi vị trí Addon & vào *Màn hình chính* thử công tắc *"Theo thứ tự Addons"*.
-  3. Vào *Cài đặt ➔ Phát lại ➔ Tập tiếp theo* kiểm tra mục *"Hỏi Bạn vẫn đang xem chứ?"*, và kiểm tra *Cài đặt ➔ Giao diện* xem `Chế độ máy yếu (Low-End Mode)` & biểu tượng `Vàng kim (Gold)`.
-  4. Mở modal Phụ đề khi đang xem phim ➔ xác nhận bảng nằm phía trên cùng và nút `+ Thêm phụ đề` vẫn hiển thị bình thường.
+- [x] Chạy `:composeApp:testAndroidHostTest "-Pnuvio.android.distribution=full" --console=plain` ➔ **390 suites / 2.839 tests PASS (0 failures, 0 errors, 1 skipped)** (gồm toàn bộ 6 suite mới + `ClearKeyDrmUtilTest` + `PlayerScreenRuntimeStateTest` + 26 suite Usenet + 9 suite TTS).
+- [x] Chạy `:androidApp:assembleFullDebug "-Pnuvio.android.distribution=full" --console=plain` ➔ **`BUILD SUCCESSFUL`** (`androidApp-full-debug.apk`, `240.9 MB`) — xác minh đủ 4 ABI `libnuvio_usenet.so`, `libsherpa-onnx-jni.so`, `libonnxruntime.so`, `libasskt.so`, `tts_en_vi_dict.tsv`, `silero_vad_v5_16k.bin`, và 12 entries `ic_launcher_gold`.
 
 ### 🔹 Task 6 (`TASK-SYNC-261203-06`): Hoàn tất Merge vào `main` & Báo cáo Nghiệm thu Chi tiết
 **Phụ trách**: `orchestrator`
-- [ ] Commit merge chuẩn hóa trên `merge/upstream-20261203`:
-  `Merge nuvio-src/cmp-rewrite (02/12/2026 - 03/12/2026, 42 commits -> 228e1fab9)`
-- [ ] Fast-forward vào `main`, cập nhật `task.md` và `PLAN-merge-upstream-20261203.md`.
-- [ ] Xuất báo cáo nghiệm thu chi tiết toàn bộ xung đột đã sửa, phần code mới đã thay thế/nâng cấp, kết quả test/build và xác nhận bảo toàn tùy chỉnh.
+- [x] Commit merge chuẩn hóa `ed1fa224f` trên `merge/upstream-20261203`.
+- [x] Cập nhật `task.md`, `PLAN-merge-upstream-20261203.md` và fast-forward vào `main`.
+- [x] Xuất báo cáo nghiệm thu chi tiết.
 
 ---
 
