@@ -6,16 +6,21 @@ import com.nuvio.app.features.addons.enabledAddons
 import com.nuvio.app.features.debrid.DebridSettingsRepository
 import com.nuvio.app.features.debrid.DirectDebridPlayableResult
 import com.nuvio.app.features.debrid.DirectDebridPlaybackResolver
+import com.nuvio.app.features.player.NextEpisodeSourceMatcher.matchesReferenceAddon
+import com.nuvio.app.features.streams.AddonStreamGroup
+import com.nuvio.app.features.streams.StreamAutoPlayMode
 import com.nuvio.app.features.streams.StreamAutoPlaySelector
+import com.nuvio.app.features.streams.StreamAutoPlaySelector.isPendingDebridAutoPlay
 import com.nuvio.app.core.ui.NuvioToastController
 import com.nuvio.app.features.streams.StreamItem
+import com.nuvio.app.features.streams.StreamsUiState
 import com.nuvio.app.features.usenet.UsenetPlayback
 import com.nuvio.app.isIos
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-private const val SOURCE_FALLBACK_POLL_COUNT = 30
+private const val SOURCE_FALLBACK_POLL_COUNT = 180
 private const val SOURCE_FALLBACK_POLL_INTERVAL_MS = 500L
 
 private val log = Logger.withTag("PlayerSourceFallback")
@@ -117,7 +122,9 @@ internal fun PlayerScreenRuntime.tryNextUsenetReleaseAfterError(message: String?
 internal fun PlayerScreenRuntime.tryFallbackToNextSourceAfterError(message: String?): Boolean {
     if (sourceFallbackJob?.isActive == true) return true
     val settings = playerSettingsUiState
-    if (!settings.streamAutoPlayFallbackActive) return false
+    val allowNextEpisodeStartupFallback = activeNextEpisodeReference != null &&
+        settings.streamAutoPlayNextEpisodeFallbackEnabled
+    if (!settings.streamAutoPlayFallbackActive && !allowNextEpisodeStartupFallback) return false
     if (!isIos && settings.autoSwitchPlaybackEngineOnError) return false
     if (initialLoadCompleted) return false
     val failedUrl = activeSourceUrl
@@ -130,6 +137,7 @@ internal fun PlayerScreenRuntime.tryFallbackToNextSourceAfterError(message: Stri
     val failedAddonId = activeProviderAddonId
     val season = activeSeasonNumber
     val episode = activeEpisodeNumber
+    val fallbackReference = activeNextEpisodeReference
     errorMessage = null
 
     sourceFallbackJob = scope.launch {
@@ -145,19 +153,23 @@ internal fun PlayerScreenRuntime.tryFallbackToNextSourceAfterError(message: Stri
             var polls = 0
             while (sourceFallbackAttempts < playerSettingsUiState.streamAutoPlayFallbackMaxSources) {
                 val state = PlayerStreamsRepository.sourceState.value
-                val next = nextSourceFallbackCandidate(
-                    streams = state.groups.flatMap { it.streams },
+                val step = evaluateSourceFallbackStep(
+                    state = state,
                     settings = playerSettingsUiState,
                     triedKeys = sourceFallbackTriedKeys,
                     failedAddonId = failedAddonId,
                     failedInfoHash = failedInfoHash,
+                    timedOut = polls >= SOURCE_FALLBACK_POLL_COUNT,
+                    reference = fallbackReference,
                 )
-                if (next == null) {
-                    val searchDone = state.emptyStateReason != null || (!state.isAnyLoading && state.groups.isNotEmpty())
-                    if (searchDone || polls >= SOURCE_FALLBACK_POLL_COUNT) break
-                    delay(SOURCE_FALLBACK_POLL_INTERVAL_MS)
-                    polls++
-                    continue
+                val next = when (step) {
+                    SourceFallbackStep.Waiting -> {
+                        delay(SOURCE_FALLBACK_POLL_INTERVAL_MS)
+                        polls++
+                        continue
+                    }
+                    SourceFallbackStep.Exhausted -> break
+                    is SourceFallbackStep.Candidate -> step.stream
                 }
                 next.playerSourceIdentityKey()?.let(sourceFallbackTriedKeys::add)
                 sourceFallbackAttempts++
@@ -197,6 +209,152 @@ internal fun PlayerScreenRuntime.tryFallbackToNextSourceAfterError(message: Stri
     return true
 }
 
+internal sealed interface SourceFallbackStep {
+    data object Waiting : SourceFallbackStep
+    data object Exhausted : SourceFallbackStep
+    data class Candidate(val stream: StreamItem) : SourceFallbackStep
+}
+
+/**
+ * Evaluates the next step during startup fallback using group loading flags so slow addons
+ * (active or fallback) are given time to finish loading before falling back or aborting.
+ */
+internal fun evaluateSourceFallbackStep(
+    state: StreamsUiState,
+    settings: PlayerSettingsUiState,
+    triedKeys: Set<String>,
+    failedAddonId: String?,
+    failedInfoHash: String?,
+    timedOut: Boolean,
+    installedAddonNames: Set<String> = AddonRepository.uiState.value.addons.enabledAddons().map { it.displayTitle }.toSet() +
+        UsenetPlayback.autoPlayAddonNames(),
+    debridEnabled: Boolean = DebridSettingsRepository.snapshot().canResolvePlayableLinks,
+    activeResolverProviderId: String? = DebridSettingsRepository.snapshot().activeResolverProviderId,
+    reference: NextEpisodeSourceReference? = null,
+): SourceFallbackStep {
+    val searchDone = state.emptyStateReason != null || (!state.isAnyLoading && state.groups.isNotEmpty())
+    if (reference == null) {
+        val candidate = nextSourceFallbackCandidate(
+            streams = state.groups.flatMap { it.streams },
+            settings = settings,
+            triedKeys = triedKeys,
+            failedAddonId = failedAddonId,
+            failedInfoHash = failedInfoHash,
+            installedAddonNames = installedAddonNames,
+            debridEnabled = debridEnabled,
+            activeResolverProviderId = activeResolverProviderId,
+            reference = null,
+        )
+        return when {
+            candidate != null -> SourceFallbackStep.Candidate(candidate)
+            searchDone || timedOut -> SourceFallbackStep.Exhausted
+            else -> SourceFallbackStep.Waiting
+        }
+    }
+
+    val effectiveMode = if (settings.streamAutoPlayMode == StreamAutoPlayMode.MANUAL) {
+        StreamAutoPlayMode.FIRST_STREAM
+    } else {
+        settings.streamAutoPlayMode
+    }
+    if (reference.hasProviderIdentity) {
+        val targetGroups = NextEpisodeSourceMatcher.resolveTargetGroups(state.groups, reference)
+        val targetStreams = targetGroups.flatMap { it.streams }
+        val targetStillLoading = targetGroups.any { it.isLoading }
+        val targetHasPendingDebrid = targetStreams.any {
+            it.isPendingDebridAutoPlay(debridEnabled, activeResolverProviderId)
+        }
+        if ((targetStillLoading || targetHasPendingDebrid || (targetGroups.isEmpty() && state.isAnyLoading)) && !timedOut) {
+            return SourceFallbackStep.Waiting
+        }
+        val untriedSameAddon = filterUntriedStreams(targetStreams, triedKeys, failedAddonId, failedInfoHash)
+        val sameAddonMatch = NextEpisodeSourceMatcher.rankSameAddonCandidates(
+            streams = untriedSameAddon,
+            reference = reference,
+            mode = effectiveMode,
+            regexPattern = settings.streamAutoPlayRegex,
+            debridEnabled = debridEnabled,
+            activeResolverProviderId = activeResolverProviderId,
+        ).firstOrNull()
+        if (sameAddonMatch != null) return SourceFallbackStep.Candidate(sameAddonMatch)
+
+        if (!settings.streamAutoPlayNextEpisodeFallbackEnabled) {
+            return SourceFallbackStep.Exhausted
+        }
+        if (!searchDone && !timedOut) {
+            return SourceFallbackStep.Waiting
+        }
+        val targetGroupSet = targetGroups.toHashSet()
+        val otherAddonStreams = filterUntriedStreams(
+            streams = state.groups.filterNot { it in targetGroupSet }.flatMap { it.streams },
+            triedKeys = triedKeys,
+            failedAddonId = failedAddonId,
+            failedInfoHash = failedInfoHash,
+        )
+        val fallbackMatch = rankCrossAddonFallback(
+            streams = otherAddonStreams,
+            reference = reference,
+            settings = settings,
+            effectiveMode = effectiveMode,
+            installedAddonNames = installedAddonNames,
+            debridEnabled = debridEnabled,
+            activeResolverProviderId = activeResolverProviderId,
+        )
+        return fallbackMatch?.let(SourceFallbackStep::Candidate) ?: SourceFallbackStep.Exhausted
+    }
+
+    if (!settings.streamAutoPlayNextEpisodeFallbackEnabled) return SourceFallbackStep.Exhausted
+    if (!searchDone && !timedOut) return SourceFallbackStep.Waiting
+    val untried = filterUntriedStreams(state.groups.flatMap { it.streams }, triedKeys, failedAddonId, failedInfoHash)
+    val fallbackMatch = rankCrossAddonFallback(
+        streams = untried,
+        reference = reference,
+        settings = settings,
+        effectiveMode = effectiveMode,
+        installedAddonNames = installedAddonNames,
+        debridEnabled = debridEnabled,
+        activeResolverProviderId = activeResolverProviderId,
+    )
+    return fallbackMatch?.let(SourceFallbackStep::Candidate) ?: SourceFallbackStep.Exhausted
+}
+
+private fun filterUntriedStreams(
+    streams: List<StreamItem>,
+    triedKeys: Set<String>,
+    failedAddonId: String?,
+    failedInfoHash: String?,
+): List<StreamItem> = streams.filterNot { stream ->
+    val key = stream.playerSourceIdentityKey()
+    (key != null && key in triedKeys) ||
+        (failedInfoHash != null && stream.addonId == failedAddonId &&
+            stream.p2pInfoHash.equals(failedInfoHash, ignoreCase = true))
+}
+
+private fun rankCrossAddonFallback(
+    streams: List<StreamItem>,
+    reference: NextEpisodeSourceReference,
+    settings: PlayerSettingsUiState,
+    effectiveMode: StreamAutoPlayMode,
+    installedAddonNames: Set<String>,
+    debridEnabled: Boolean,
+    activeResolverProviderId: String?,
+): StreamItem? = NextEpisodeSourceMatcher.rankFallbackCandidates(
+    streams = streams,
+    reference = reference,
+    mode = effectiveMode,
+    regexPattern = if (settings.streamAutoPlayMode == StreamAutoPlayMode.MANUAL) "" else settings.streamAutoPlayRegex,
+    source = if (settings.streamAutoPlayMode == StreamAutoPlayMode.MANUAL) {
+        com.nuvio.app.features.streams.StreamAutoPlaySource.ALL_SOURCES
+    } else {
+        settings.streamAutoPlaySource
+    },
+    installedAddonNames = installedAddonNames,
+    selectedAddons = if (settings.streamAutoPlayMode == StreamAutoPlayMode.MANUAL) emptySet() else settings.streamAutoPlaySelectedAddons,
+    selectedPlugins = if (settings.streamAutoPlayMode == StreamAutoPlayMode.MANUAL) emptySet() else settings.streamAutoPlaySelectedPlugins,
+    debridEnabled = debridEnabled,
+    activeResolverProviderId = activeResolverProviderId,
+).firstOrNull()
+
 /**
  * The best stream auto source selection would pick from [streams], leaving out the sources
  * already tried and other copies of the torrent that failed.
@@ -211,12 +369,42 @@ internal fun nextSourceFallbackCandidate(
         UsenetPlayback.autoPlayAddonNames(),
     debridEnabled: Boolean = DebridSettingsRepository.snapshot().canResolvePlayableLinks,
     activeResolverProviderId: String? = DebridSettingsRepository.snapshot().activeResolverProviderId,
+    reference: NextEpisodeSourceReference? = null,
 ): StreamItem? {
-    val untried = streams.filterNot { stream ->
-        val key = stream.playerSourceIdentityKey()
-        (key != null && key in triedKeys) ||
-            (failedInfoHash != null && stream.addonId == failedAddonId &&
-                stream.p2pInfoHash.equals(failedInfoHash, ignoreCase = true))
+    val untried = filterUntriedStreams(streams, triedKeys, failedAddonId, failedInfoHash)
+    if (reference != null) {
+        val effectiveMode = if (settings.streamAutoPlayMode == StreamAutoPlayMode.MANUAL) {
+            StreamAutoPlayMode.FIRST_STREAM
+        } else {
+            settings.streamAutoPlayMode
+        }
+        if (reference.hasProviderIdentity) {
+            val sameAddonStreams = untried.filter { it.matchesReferenceAddon(reference) }
+            val sameAddonMatch = NextEpisodeSourceMatcher.rankSameAddonCandidates(
+                streams = sameAddonStreams,
+                reference = reference,
+                mode = effectiveMode,
+                regexPattern = settings.streamAutoPlayRegex,
+                debridEnabled = debridEnabled,
+                activeResolverProviderId = activeResolverProviderId,
+            ).firstOrNull()
+            if (sameAddonMatch != null) return sameAddonMatch
+        }
+        if (!settings.streamAutoPlayNextEpisodeFallbackEnabled) return null
+        val otherAddonStreams = if (reference.hasProviderIdentity) {
+            untried.filterNot { it.matchesReferenceAddon(reference) }
+        } else {
+            untried
+        }
+        return rankCrossAddonFallback(
+            streams = otherAddonStreams,
+            reference = reference,
+            settings = settings,
+            effectiveMode = effectiveMode,
+            installedAddonNames = installedAddonNames,
+            debridEnabled = debridEnabled,
+            activeResolverProviderId = activeResolverProviderId,
+        )
     }
     return StreamAutoPlaySelector.evaluateAutoPlayStream(
         streams = untried,

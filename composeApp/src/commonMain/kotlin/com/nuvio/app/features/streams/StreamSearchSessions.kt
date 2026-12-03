@@ -77,7 +77,7 @@ internal class StreamSearchTargets(
  * memory-only because addon links may expire.
  */
 internal object StreamSearchSessions {
-    private const val COMPLETED_TTL_MS = 15 * 60 * 1_000L
+    private const val COMPLETED_TTL_MS = 20 * 60 * 1_000L
     private const val MAX_SESSIONS = 12
 
     private val log = Logger.withTag("StreamSearchSessions")

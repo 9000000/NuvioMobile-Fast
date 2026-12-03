@@ -1110,8 +1110,8 @@
     <string name="settings_playback_anime_skip_description">Also search AnimeSkip for skip timestamps (requires client ID).</string>
     <string name="settings_playback_auto_play_next_episode">Auto-play Next Episode</string>
     <string name="settings_playback_auto_play_next_episode_description">Start next episode automatically when prompt appears.</string>
-    <string name="settings_playback_auto_play_next_episode_fallback">Fallback when binge group fails</string>
-    <string name="settings_playback_auto_play_next_episode_fallback_description">Auto-select first available stream if binge group is not found. When off, shows the stream picker instead.</string>
+    <string name="settings_playback_auto_play_next_episode_fallback">Fallback to another addon</string>
+    <string name="settings_playback_auto_play_next_episode_fallback_description">Switch to the closest-matching stream from another addon if the active addon has none. When off, shows the stream picker instead.</string>
     <string name="settings_playback_still_watching">Are You Still Watching?</string>
     <string name="settings_playback_still_watching_description">Prompt after consecutive auto-played episodes.</string>
     <string name="settings_playback_still_watching_threshold">Episode Threshold</string>
@@ -2748,4 +2748,19 @@
     <string name="subtitle_shadow_size">Shadow size</string>
     <string name="subtitle_outline_width">Outline width</string>
     <string name="subtitle_reset_appearance">Reset appearance</string>
+    <string name="compose_settings_page_search">Search</string>
+    <string name="settings_content_discovery_search_sources">Search Addons</string>
+    <string name="settings_content_discovery_search_sources_description">Choose which addons appear in keyword search without disabling them elsewhere.</string>
+    <string name="settings_content_discovery_search_sources_count">%1$d/%2$d enabled</string>
+    <string name="settings_search_section_addons">SEARCHABLE ADDONS</string>
+    <string name="settings_search_addon_single_description">%1$s • %2$s. Turning off hides it from search only.</string>
+    <string name="settings_search_addon_multi_description">%1$s • %2$d/%3$d search catalogs enabled. Turning off hides all from search.</string>
+    <string name="settings_search_addon_disabled_description">%1$s • Search disabled (%2$d catalogs).</string>
+    <string name="settings_search_catalogs_toggle">Search catalogs (%1$d/%2$d)</string>
+    <string name="settings_search_catalog_description">%1$s • %2$s</string>
+    <string name="settings_search_enable_all">Enable all</string>
+    <string name="settings_search_disable_all">Disable all</string>
+    <string name="settings_search_empty_title">No searchable addons</string>
+    <string name="settings_search_empty_message">Enable or install an addon with a search catalog in Addons to configure it here.</string>
+    <string name="compose_search_settings_button">Search settings</string>
 </resources>

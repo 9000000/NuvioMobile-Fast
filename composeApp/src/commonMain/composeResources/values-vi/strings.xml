@@ -1097,8 +1097,8 @@
     <string name="settings_playback_anime_skip_description">Tìm thêm mốc thời gian bỏ qua từ Anime Skip (yêu cầu ID máy khách)</string>
     <string name="settings_playback_auto_play_next_episode">Tự động phát tập tiếp theo</string>
     <string name="settings_playback_auto_play_next_episode_description">Tự động phát tập tiếp theo khi lời nhắc xuất hiện.</string>
-    <string name="settings_playback_auto_play_next_episode_fallback">Dự phòng khi nhóm phát liên tục bị lỗi</string>
-    <string name="settings_playback_auto_play_next_episode_fallback_description">Tự động chọn luồng đầu tiên có sẵn nếu không tìm thấy nhóm phát liên tục. Khi tắt, trình chọn luồng sẽ được hiển thị.</string>
+    <string name="settings_playback_auto_play_next_episode_fallback">Dự phòng sang addon khác</string>
+    <string name="settings_playback_auto_play_next_episode_fallback_description">Nếu addon đang phát không có nguồn phù hợp, tự động chọn link có thông số giống link cũ nhất ở addon khác. Khi tắt, mở trình chọn nguồn để bạn tự chọn.</string>
     <string name="settings_playback_decoder_device_only">Chỉ dùng bộ giải mã thiết bị</string>
     <string name="settings_playback_decoder_prefer_app">Ưu tiên bộ giải mã ứng dụng (FFmpeg)</string>
     <string name="settings_playback_decoder_prefer_device">Ưu tiên bộ giải mã thiết bị</string>
@@ -2748,4 +2748,21 @@
     <string name="settings_homescreen_follow_addons_order">Theo thứ tự Addons</string>
     <string name="settings_homescreen_follow_addons_order_description">Danh mục tuân theo thứ tự Addons và manifest của từng addon. Bạn vẫn có thể di chuyển các bộ sưu tập giữa các addons.</string>
     <string name="settings_playback_subtitle_show_preferred_only_needs_language">Hãy chọn ngôn ngữ phụ đề chính hoặc phụ trước.</string>
+
+    <!-- Fast Search Addon Settings -->
+    <string name="compose_settings_page_search">Tìm kiếm</string>
+    <string name="settings_content_discovery_search_sources">Nguồn Addon tìm kiếm</string>
+    <string name="settings_content_discovery_search_sources_description">Chọn các addon tham gia tìm kiếm từ khóa mà không tắt addon hay tính năng khác.</string>
+    <string name="settings_content_discovery_search_sources_count">Đang bật %1$d/%2$d</string>
+    <string name="settings_search_section_addons">ADDON HỖ TRỢ TÌM KIẾM</string>
+    <string name="settings_search_addon_single_description">%1$s • %2$s. Tắt chỉ ẩn khỏi tìm kiếm.</string>
+    <string name="settings_search_addon_multi_description">%1$s • Đang bật %2$d/%3$d danh mục tìm kiếm. Tắt chỉ ẩn khỏi tìm kiếm.</string>
+    <string name="settings_search_addon_disabled_description">%1$s • Đang tắt tìm kiếm (%2$d danh mục).</string>
+    <string name="settings_search_catalogs_toggle">Danh mục tìm kiếm (%1$d/%2$d)</string>
+    <string name="settings_search_catalog_description">%1$s • %2$s</string>
+    <string name="settings_search_enable_all">Bật tất cả</string>
+    <string name="settings_search_disable_all">Tắt tất cả</string>
+    <string name="settings_search_empty_title">Không có addon hỗ trợ tìm kiếm</string>
+    <string name="settings_search_empty_message">Hãy cài đặt hoặc bật addon có hỗ trợ tìm kiếm trong mục Tiện ích để cấu hình tại đây.</string>
+    <string name="compose_search_settings_button">Cài đặt tìm kiếm</string>
 </resources>

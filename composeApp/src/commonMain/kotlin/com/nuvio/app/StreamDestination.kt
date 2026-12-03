@@ -366,6 +366,8 @@ internal fun StreamDestination(
             initialProgressFraction = resolvedResumeProgressFraction,
             contentLanguage = resolveLaunchContentLanguage(),
             subtitleExtras = SubtitleRequestExtras.from(stream.behaviorHints, torrStreamUrl),
+            sourceFilename = stream.behaviorHints.filename,
+            stream = stream,
         )
 
         if (!forceInternal && (forceExternal || playerSettings.externalPlayerEnabled)) {

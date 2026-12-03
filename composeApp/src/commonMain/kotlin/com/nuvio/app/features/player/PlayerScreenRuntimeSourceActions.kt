@@ -260,6 +260,7 @@ internal fun PlayerScreenRuntime.saveP2pStreamForReuse(
 }
 
 internal fun PlayerScreenRuntime.switchToP2pSourceStream(stream: StreamItem) {
+    activeNextEpisodeReference = null
     val infoHash = stream.p2pInfoHash ?: return
     TorrServerConfigRepository.ensureLoaded()
     val isTorr = stream.addonName == "TorrServer" ||
@@ -360,6 +361,7 @@ internal fun PlayerScreenRuntime.switchToSource(
     stream: StreamItem,
     saveForReuse: Boolean = true,
 ) {
+    activeNextEpisodeReference = null
     // An engine link ends with its session, so it is never kept for reuse.
     val shownSources = PlayerStreamsRepository.sourceState.value.allStreams
     if (prepareUsenetForPlayer(stream, activeSeasonNumber, activeEpisodeNumber, shownSources) { switchToSource(it, saveForReuse = false) }) return
@@ -450,6 +452,9 @@ internal fun PlayerScreenRuntime.switchToEpisodeStream(
     isAutoPlay: Boolean = false,
     autoSelection: PlayerSourceFallbackTried? = null,
 ) {
+    if (!isAutoPlay && autoSelection == null) {
+        activeNextEpisodeReference = null
+    }
     if (
         prepareUsenetForPlayer(stream, episode.season, episode.episode, PlayerStreamsRepository.episodeStreamsState.value.allStreams) { prepared ->
             switchToEpisodeStream(prepared, episode, saveForReuse = false, isAutoPlay = isAutoPlay, autoSelection = autoSelection)
@@ -536,6 +541,7 @@ internal fun PlayerScreenRuntime.switchToDownloadedEpisode(
     episode: MetaVideo,
     isAutoPlay: Boolean = false,
 ) {
+    activeNextEpisodeReference = null
     val localFileUri = DownloadsRepository.playableLocalFileUri(downloadItem) ?: return
     countEpisodeSwitch(isAutoPlay)
     resetEpisodePanelAndNextEpisodeState()
@@ -599,7 +605,6 @@ internal fun PlayerScreenRuntime.switchToDownloadedEpisode(
 
 internal fun PlayerScreenRuntime.playNextEpisode(automatic: Boolean = false) {
     if (nextEpisodeAutoPlaySearching || nextEpisodeAutoPlayCountdown != null) return
-    nextEpisodePreloadTriggered = false
     val playbackKey = activePlaybackKey
     val nextVideoId = nextEpisodeInfo?.takeIf { it.hasAired }?.videoId ?: return
     fun isCurrentRequest(): Boolean = playbackKey == activePlaybackKey &&
@@ -610,6 +615,22 @@ internal fun PlayerScreenRuntime.playNextEpisode(automatic: Boolean = false) {
             ))
     if (!isCurrentRequest()) return
     nextEpisodeAutoPlayAutomatic = automatic
+    val nextEpisodeMeta = playerMetaVideos.firstOrNull { it.id == nextVideoId }
+    val sourceReference = NextEpisodeSourceReference(
+        addonId = activeProviderAddonId,
+        addonName = activeProviderName,
+        stream = activeStream,
+        streamTitle = activeStreamTitle,
+        streamSubtitle = activeStreamSubtitle,
+        sourceFilename = activeSourceFilename ?: currentStreamFilename,
+        bingeGroup = currentStreamBingeGroup,
+        infoHash = activeStream?.p2pInfoHash ?: currentStreamInfoHash,
+        currentSeason = activeSeasonNumber,
+        currentEpisode = activeEpisodeNumber,
+        nextSeason = nextEpisodeMeta?.season ?: nextEpisodeInfo?.season,
+        nextEpisode = nextEpisodeMeta?.episode ?: nextEpisodeInfo?.episode,
+        mediaInfo = streamMediaInfo,
+    )
 
     scope.launchPlayerNextEpisodeAutoPlay(
         previousJob = nextEpisodeAutoPlayJob,
@@ -619,13 +640,16 @@ internal fun PlayerScreenRuntime.playNextEpisode(automatic: Boolean = false) {
         parentMetaType = parentMetaType,
         contentType = contentType,
         settings = playerSettingsUiState,
-        currentStreamBingeGroup = currentStreamBingeGroup,
+        sourceReference = sourceReference,
         onDownloadedEpisodeSelected = { item, episode ->
             if (isCurrentRequest()) switchToDownloadedEpisode(item, episode, isAutoPlay = automatic)
         },
         onEpisodeStreamSelected = { stream, episode, tried ->
             // Auto source selection picked it, whether or not the user asked for the episode.
-            if (isCurrentRequest()) switchToEpisodeStream(stream, episode, isAutoPlay = automatic, autoSelection = tried)
+            if (isCurrentRequest()) {
+                activeNextEpisodeReference = sourceReference
+                switchToEpisodeStream(stream, episode, isAutoPlay = automatic, autoSelection = tried)
+            }
         },
         onManualSelectionRequired = { nextVideo ->
             if (isCurrentRequest()) {
@@ -752,6 +776,7 @@ private fun PlayerScreenRuntime.resetEpisodePanelAndNextEpisodeState() {
     showChaptersPanel = false
     episodeStreamsPanelState = EpisodeStreamsPanelState()
     cancelNextEpisodeAutoPlay()
+    cancelNextEpisodePreload()
     cancelStillWatchingPrompt()
     PlayerStreamsRepository.clearEpisodeStreams()
 }
@@ -849,6 +874,7 @@ internal fun PlayerScreenRuntime.saveDirectStreamForReuse(
 
 
 internal fun PlayerScreenRuntime.switchToTorrServerStream(stream: StreamItem) {
+    activeNextEpisodeReference = null
     val infoHash = stream.p2pInfoHash ?: return
     val fileIdx = stream.p2pFileIdx ?: 0
     val currentPositionMs = playbackSnapshot.positionMs.coerceAtLeast(0L)

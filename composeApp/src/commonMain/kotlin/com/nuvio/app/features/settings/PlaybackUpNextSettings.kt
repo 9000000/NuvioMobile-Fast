@@ -28,7 +28,6 @@ import androidx.compose.ui.unit.dp
 import com.nuvio.app.features.player.MAX_STILL_WATCHING_EPISODE_THRESHOLD
 import com.nuvio.app.features.player.MIN_STILL_WATCHING_EPISODE_THRESHOLD
 import com.nuvio.app.features.player.PlayerSettingsRepository
-import com.nuvio.app.features.streams.StreamAutoPlayMode
 import nuvio.composeapp.generated.resources.*
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -53,8 +52,7 @@ internal fun PlaybackUpNextSettings(
                     isTablet = isTablet,
                     onCheckedChange = PlayerSettingsRepository::setStreamAutoPlayNextEpisodeEnabled,
                 )
-                if (settings.streamAutoPlayNextEpisodeEnabled &&
-                    settings.streamAutoPlayMode == StreamAutoPlayMode.MANUAL) {
+                if (settings.streamAutoPlayNextEpisodeEnabled) {
                     SettingsGroupDivider(isTablet = isTablet)
                     SettingsSwitchRow(
                         title = stringResource(Res.string.settings_playback_auto_play_next_episode_fallback),

@@ -1,10 +1,32 @@
 # Task Management: NuvioMobile Fast
 
-## 📋 Trạng thái Hiện tại: HOÀN TẤT 100% (`PLAN-merge-upstream-20261203` - Đã merge vào `main`)
+## 📋 Trạng thái Hiện tại: ĐÃ HOÀN THÀNH (`PLAN-next-episode-source-matching` - Kiểm định 100% PASS)
 
 ---
 
-### ✅ Đợt công việc Mới: Đồng bộ Upstream `9000000/NuvioMobile` (`02/12/2026` ➔ `03/12/2026`) — HOÀN TẤT 100%
+### ✅ Đợt công việc Mới: Tự động Phát Tập Tiếp Theo (Đúng Addon & Giống Thông Số Link Cũ) — HOÀN THÀNH
+*Kế hoạch chi tiết: [`PLAN-next-episode-source-matching.md`](file:///f:/MyGithub/NuvioMobile-Fast/PLAN-next-episode-source-matching.md)*
+
+- [x] **TASK-NEXTEP-01** (`backend-specialist`): Tái sử dụng `DebridStreamMetadata` + chuẩn hóa helper `internal` (`filterAutoPlayScope`, `filterAutoPlayRegex`, `isAutoPlayable`, `isPendingDebridAutoPlay`) trong `StreamAutoPlaySelector.kt`, và xây dựng `NextEpisodeSourceMatcher.kt` (`features/player/`: `StreamVariantTag`, `NextEpisodeSourceReference`, `StreamSpecFingerprint`, `NextEpisodeSourceMatcher` — chấm điểm tương đồng `bingeGroup`, `FilenameEpisodeMatcher`, `sourceName`, template tên link, độ phân giải/HDR/DV/codec/audio/nhóm release/Vietsub-Thuyết minh và fallback từ `PlayerMediaInfo`).
+- [x] **TASK-NEXTEP-02** (`backend-specialist`): Nâng cấp `PlayerNextEpisodeAutoPlay.kt` (`NextEpisodeSelectionDecision`, `evaluateNextEpisodeAutoPlay`, `nextEpisodeAddonWaitTimeoutMs`, `shouldTriggerNextEpisodePreload`) chờ đủ lâu cho addon đang phát & addon chậm tải xong (`NEXT_EPISODE_MIN_ADDON_WAIT_MS = 90_000L` hoặc `NEXT_EPISODE_HARD_TIMEOUT_MS = 120_000L`), tăng tải trước nguồn tập tiếp theo lên sớm hơn **10 phút** (`NEXT_EPISODE_PRELOAD_LEAD_MS = 10 * 60 * 1_000L`, kết hợp `StreamSearchSessions` TTL 20 phút), chọn ứng viên tốt nhất trong chính addon đó (hoặc khớp tên duy nhất qua `resolveTargetGroups`), và chỉ fallback sang addon khác khớp thông số nhất khi bật Dự phòng.
+- [x] **TASK-NEXTEP-03** (`backend-specialist`): Kết nối `NextEpisodeSourceReference` qua `PlayerScreenRuntimeState.kt`, `PlayerScreenRuntimeSourceActions.kt` (gọi `cancelNextEpisodePreload()` khi reset sang tập mới), `PlayerScreenRuntimeEffects.kt` (thêm key `preloadNextEpisodeSources`), `StreamDestination.kt` (TorrServer `stream`/`sourceFilename`) và `PlayerScreenRuntimeSourceFallback.kt` (`evaluateSourceFallbackStep`, nâng `SOURCE_FALLBACK_POLL_COUNT = 180` = 90s).
+- [x] **TASK-NEXTEP-04** (`frontend-specialist`): Cập nhật `PlaybackUpNextSettings.kt`, mở rộng `STREAM_AUTO_PLAY_TIMEOUT_VALUES` (`45, 60`) trong `PlayerSettingsRepository.kt`, và chuỗi EN/VI (`values/strings.xml`, `values-vi/strings.xml` — `en: 2707`, `vi: 3426`, `0` trùng lặp) hiển thị nhất quán tùy chọn Dự phòng khi bật tự động phát tập tiếp theo (ở cả `MANUAL`, `FIRST_STREAM`, `REGEX_MATCH`).
+- [x] **TASK-NEXTEP-05** (`test-engineer` / `quality-inspector`): Viết `NextEpisodeSourceMatcherTest.kt` (`7/7` PASS), `NextEpisodeAutoPlaySelectionTest.kt` (`9/9` PASS) và bổ sung test trong `PlayerSourceFallbackTest.kt` (`14/14` PASS); chạy `:composeApp:testAndroidHostTest` (`394 suites / 2870 tests, 0 failures, 0 errors, 1 skipped`, `BUILD SUCCESSFUL in 8m 41s`) và `:androidApp:assembleFullDebug` (`BUILD SUCCESSFUL in 4m 15s`).
+
+---
+
+### ✅ Đợt công việc Trước: Cài đặt Tìm kiếm (Bật/Tắt Theo Từng Addon & Từng Catalog) — HOÀN TẤT 100%
+*Kế hoạch chi tiết: [`PLAN-search-addon-settings.md`](file:///f:/MyGithub/NuvioMobile-Fast/PLAN-search-addon-settings.md)*
+
+- [x] **TASK-SEARCHSET-01** (`backend-specialist`): Đã tạo `SearchSettingsStorage` (`commonMain`/`androidMain`/`iosMain`) và `SearchSettingsRepository` (lưu theo `ProfileScopedKey` cả `disabled_search_addon_urls` và `disabled_search_catalog_keys` với `SearchCatalogKey(manifestUrl, type, catalogId)`, mặc định BẬT, kèm `searchableAddons()` và `setCatalogSearchEnabled()`), nối vào `MainActivity.kt` và `ProfileRepository.kt`.
+- [x] **TASK-SEARCHSET-02** (`backend-specialist`): Đã cập nhật `SearchRepository.search(...)` và `buildSearchRequests(...)` lọc theo cả `disabledAddonUrls` lẫn `disabledCatalogKeys` (đưa vào `requestKey`), giữ nguyên hoàn toàn `refreshDiscover(...)`, `HomeRepository`, `AddonRepository`, `MetaDetailsRepository` và `StreamsRepository`.
+- [x] **TASK-SEARCHSET-03** (`frontend-specialist`): Đã thêm `SettingsPage.Search`, xây dựng `SearchSettingsPage.kt` (hỗ trợ cả công tắc toàn bộ addon và khung mở rộng bật/tắt riêng lẻ từng catalog tìm kiếm khi addon có >= 2 catalog), gắn vào `ContentDiscoverySettingsPage.kt`, `SettingsScreen.kt` (Mobile & Tablet) và `SettingsSearch.kt`.
+- [x] **TASK-SEARCHSET-04** (`frontend-specialist` / `test-engineer`): Đã nối tự động reload theo `SearchSettingsUiState` và nút ⚙️ cài đặt nhanh trên `SearchScreen.kt` (`AppShellComponents.kt` / `MainAppContent.kt`), bổ sung chuỗi EN/VI (`values/strings.xml` & `values-vi/strings.xml`, 0 duplicate keys), và viết Unit/UI Tests (`SearchSettingsRepositoryTest`, `SearchSettingsPreferencesTest`, `SettingsPagesTest`).
+- [x] **TASK-SEARCHSET-05** (`test-engineer` / `quality-inspector`): Hoàn tất `:composeApp:testAndroidHostTest` (**392 suites / 2.852 tests PASS, 0 failures, 0 errors, 1 skipped**; gồm `SearchSettingsRepositoryTest` `4/4`, `SearchSettingsPreferencesTest` `8/8`, `SettingsPagesTest` `9/9`, `SearchRequestStateTest` `6/6`) và biên dịch `:androidApp:assembleFullDebug` (**`BUILD SUCCESSFUL`**).
+
+---
+
+### ✅ Đợt công việc Trước: Đồng bộ Upstream `9000000/NuvioMobile` (`02/12/2026` ➔ `03/12/2026`) — HOÀN TẤT 100%
 *Kế hoạch chi tiết: [`PLAN-merge-upstream-20261203.md`](file:///f:/MyGithub/NuvioMobile-Fast/PLAN-merge-upstream-20261203.md) | Merge Base: `81e9cc60d` ➔ Upstream HEAD: `228e1fab9` (42 commits / 137 files) | Merge Commit: `ed1fa224f`*
 
 - [x] **TASK-SYNC-261203-01** (`git-specialist`): Đã khôi phục CRLF ở `PLAN-merge-upstream-20261202.md`, commit kế hoạch (`64ff5996d`), tạo nhánh sao lưu `backup/pre-upstream-merge-20261203`, đồng bộ sạch `origin/main` (`26a8b88ef`), và chuyển sang nhánh làm việc `merge/upstream-20261203`.

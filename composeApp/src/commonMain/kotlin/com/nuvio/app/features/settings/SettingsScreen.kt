@@ -57,6 +57,7 @@ import com.nuvio.app.core.ui.PlatformBackHandler
 import com.nuvio.app.core.ui.isLiquidGlassNativeTabBarSupported
 import com.nuvio.app.features.addons.AddonListRow
 import com.nuvio.app.features.addons.AddonRepository
+import com.nuvio.app.features.addons.ManagedAddon
 import com.nuvio.app.features.details.MetaScreenSettingsRepository
 import com.nuvio.app.features.livetv.LiveTvRepository
 import com.nuvio.app.features.livetv.LiveTvUiState
@@ -430,6 +431,7 @@ fun SettingsScreen(
                         homescreenCatalogLoading = addonManifestsLoading,
                         homescreenCatalogErrorMessage = addonManifestErrorMessage,
                         addonListRows = addonListRows,
+                        addons = addonsUiState.addons,
                         metaScreenSettingsUiState = metaScreenSettingsUiState,
                         continueWatchingPreferencesUiState = continueWatchingPreferencesUiState,
                         posterCardStyleUiState = posterCardStyleUiState,
@@ -479,6 +481,7 @@ fun SettingsScreen(
                         homescreenCatalogLoading = addonManifestsLoading,
                         homescreenCatalogErrorMessage = addonManifestErrorMessage,
                         addonListRows = addonListRows,
+                        addons = addonsUiState.addons,
                         metaScreenSettingsUiState = metaScreenSettingsUiState,
                         continueWatchingPreferencesUiState = continueWatchingPreferencesUiState,
                         posterCardStyleUiState = posterCardStyleUiState,
@@ -540,6 +543,7 @@ private fun MobileSettingsScreen(
     homescreenCatalogLoading: Boolean,
     homescreenCatalogErrorMessage: String?,
     addonListRows: List<AddonListRow>,
+    addons: List<ManagedAddon>,
     metaScreenSettingsUiState: MetaScreenSettingsUiState,
     continueWatchingPreferencesUiState: ContinueWatchingPreferencesUiState,
     posterCardStyleUiState: PosterCardStyleUiState,
@@ -775,6 +779,13 @@ private fun MobileSettingsScreen(
                     onAddonsClick = onAddonsClick,
                     onPluginsClick = onPluginsClick,
                     onMediaServersClick = { onPageChange(SettingsPage.MediaServers) },
+                    onSearchSettingsClick = { onPageChange(SettingsPage.Search) },
+                )
+                SettingsPage.Search -> searchSettingsContent(
+                    isTablet = false,
+                    addons = addons,
+                    isLoading = homescreenCatalogLoading,
+                    errorMessage = homescreenCatalogErrorMessage,
                 )
                 SettingsPage.Usenet -> usenetSettingsContent(
                     isTablet = false,
@@ -955,6 +966,7 @@ private fun TabletSettingsScreen(
     homescreenCatalogLoading: Boolean,
     homescreenCatalogErrorMessage: String?,
     addonListRows: List<AddonListRow>,
+    addons: List<ManagedAddon>,
     metaScreenSettingsUiState: MetaScreenSettingsUiState,
     continueWatchingPreferencesUiState: ContinueWatchingPreferencesUiState,
     posterCardStyleUiState: PosterCardStyleUiState,
@@ -1244,6 +1256,13 @@ private fun TabletSettingsScreen(
                         onAddonsClick = { openInlinePage(SettingsPage.Addons) },
                         onPluginsClick = { openInlinePage(SettingsPage.Plugins) },
                         onMediaServersClick = { openInlinePage(SettingsPage.MediaServers) },
+                        onSearchSettingsClick = { openInlinePage(SettingsPage.Search) },
+                    )
+                    SettingsPage.Search -> searchSettingsContent(
+                        isTablet = true,
+                        addons = addons,
+                        isLoading = homescreenCatalogLoading,
+                        errorMessage = homescreenCatalogErrorMessage,
                     )
                     SettingsPage.Usenet -> usenetSettingsContent(
                         isTablet = true,

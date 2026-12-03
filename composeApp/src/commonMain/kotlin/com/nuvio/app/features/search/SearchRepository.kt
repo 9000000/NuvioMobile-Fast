@@ -106,9 +106,17 @@ object SearchRepository {
             return
         }
 
+        SearchSettingsRepository.ensureLoaded()
+        val searchSettings = SearchSettingsRepository.uiState.value
+        val disabledSearchAddonUrls = searchSettings.disabledAddonUrls
+        val disabledSearchCatalogKeys = searchSettings.disabledCatalogKeys
+        val searchEnabledAddons = activeAddons.filter { addon ->
+            isSearchAddonEnabled(addon.manifestUrl, disabledSearchAddonUrls)
+        }
         val requests = buildSearchRequests(
-            addons = activeAddons,
+            addons = searchEnabledAddons,
             query = normalizedQuery,
+            disabledCatalogKeys = disabledSearchCatalogKeys,
         )
         if (requests.isEmpty() && serverSearches.isEmpty()) {
             activeJob?.cancel()
@@ -126,6 +134,14 @@ object SearchRepository {
             append(HomeCatalogSettingsRepository.snapshot().hideUnreleasedContent)
             append('|')
             append(hasPendingAddonManifests)
+            append('|')
+            append(disabledSearchAddonUrls.sorted().joinToString(","))
+            append('|')
+            append(
+                disabledSearchCatalogKeys
+                    .sortedWith(compareBy({ it.manifestUrl }, { it.type }, { it.catalogId }))
+                    .joinToString(",") { "${it.manifestUrl}:${it.type}:${it.catalogId}" },
+            )
             append('|')
             append(
                 requests.joinToString(separator = "|") { request ->
@@ -432,13 +448,22 @@ object SearchRepository {
     private fun buildSearchRequests(
         addons: List<ManagedAddon>,
         query: String,
+        disabledCatalogKeys: Set<SearchCatalogKey>,
     ): List<SearchCatalogRequest> =
         addons.mapNotNull { addon ->
             val manifest = addon.manifest ?: return@mapNotNull null
             addon to manifest
         }.flatMap { (addon, manifest) ->
             manifest.catalogs
-                .filter { catalog -> catalog.supportsSearch() }
+                .filter { catalog ->
+                    catalog.supportsSearch() && !disabledCatalogKeys.contains(
+                        SearchCatalogKey.of(
+                            manifestUrl = addon.manifestUrl,
+                            type = catalog.type,
+                            catalogId = catalog.id,
+                        ),
+                    )
+                }
                 .map { catalog ->
                     SearchCatalogRequest(
                         addon = addon,
@@ -656,7 +681,7 @@ private data class SearchCatalogRequest(
     val supportsPagination: Boolean,
 )
 
-private fun AddonCatalog.supportsSearch(): Boolean =
+internal fun AddonCatalog.supportsSearch(): Boolean =
     extra.any { property -> property.name == "search" } &&
         extra.none { property -> property.isRequired && property.name != "search" }
 

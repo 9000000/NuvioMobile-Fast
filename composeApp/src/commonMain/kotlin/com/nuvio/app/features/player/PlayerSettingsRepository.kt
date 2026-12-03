@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlin.math.abs
 
 val STREAM_AUTO_PLAY_TIMEOUT_VALUES: List<Int> = listOf(
-    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 30, Int.MAX_VALUE
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 30, 45, 60, Int.MAX_VALUE
 )
 
 /**

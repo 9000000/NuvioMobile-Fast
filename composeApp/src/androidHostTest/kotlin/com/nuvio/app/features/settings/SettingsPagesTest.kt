@@ -17,6 +17,11 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.nuvio.app.core.ui.NuvioTheme
+import com.nuvio.app.features.addons.AddonCatalog
+import com.nuvio.app.features.addons.AddonExtraProperty
+import com.nuvio.app.features.addons.AddonManifest
+import com.nuvio.app.features.addons.AddonResource
+import com.nuvio.app.features.addons.ManagedAddon
 import com.nuvio.app.features.player.AndroidPlaybackEngine
 import com.nuvio.app.features.player.PlayerSettingsRepository
 import com.nuvio.app.features.player.PlayerSettingsStorage
@@ -24,6 +29,8 @@ import com.nuvio.app.features.player.PlayerSettingsUiState
 import com.nuvio.app.features.player.tts.SubtitleTtsCoordinator
 import com.nuvio.app.features.player.tts.SubtitleTtsSettings
 import com.nuvio.app.features.player.tts.SubtitleTtsStorage
+import com.nuvio.app.features.search.SearchSettingsRepository
+import com.nuvio.app.features.search.SearchSettingsStorage
 import org.junit.Rule
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -54,6 +61,9 @@ class SettingsPagesTest {
         context.getSharedPreferences("nuvio_subtitle_tts", Context.MODE_PRIVATE).edit().clear().commit()
         SubtitleTtsStorage.initialize(context)
         SubtitleTtsCoordinator.updateSettings { SubtitleTtsSettings() }
+        context.getSharedPreferences("nuvio_search_settings", Context.MODE_PRIVATE).edit().clear().commit()
+        SearchSettingsStorage.initialize(context)
+        SearchSettingsRepository.onProfileChanged()
     }
 
     @AfterTest
@@ -61,6 +71,9 @@ class SettingsPagesTest {
         PlayerSettingsRepository.clearLocalState()
         ThemeSettingsRepository.clearLocalState()
         SubtitleTtsCoordinator.updateSettings { SubtitleTtsSettings() }
+        val context = RuntimeEnvironment.getApplication()
+        context.getSharedPreferences("nuvio_search_settings", Context.MODE_PRIVATE).edit().clear().commit()
+        SearchSettingsRepository.onProfileChanged()
     }
 
     @Test
@@ -279,5 +292,67 @@ class SettingsPagesTest {
         compose.onNodeWithText("Tự động căn nhịp theo thời gian phụ đề").performScrollTo().performClick()
         assertFalse(SubtitleTtsCoordinator.settings.value.autoSpeedEnabled)
         assertFalse(SubtitleTtsStorage.loadSettings().autoSpeedEnabled)
+    }
+
+    @Test
+    fun searchSettingsTogglesIndividualAddonCatalogsAndWholeAddon() {
+        val url = "https://cinemeta.example/manifest.json"
+        val addon = ManagedAddon(
+            manifestUrl = url,
+            enabled = true,
+            manifest = AddonManifest(
+                id = "cinemeta",
+                name = "Cinemeta",
+                description = "",
+                version = "1.0.0",
+                resources = listOf(AddonResource(name = "catalog", types = listOf("movie", "series"))),
+                types = listOf("movie", "series"),
+                catalogs = listOf(
+                    AddonCatalog(
+                        type = "movie",
+                        id = "top",
+                        name = "Movies Search",
+                        extra = listOf(AddonExtraProperty(name = "search", isRequired = true)),
+                    ),
+                    AddonCatalog(
+                        type = "series",
+                        id = "top",
+                        name = "Series Search",
+                        extra = listOf(AddonExtraProperty(name = "search", isRequired = true)),
+                    ),
+                ),
+                transportUrl = url,
+            ),
+        )
+        compose.setContent {
+            NuvioTheme {
+                LazyColumn(Modifier.fillMaxSize()) {
+                    searchSettingsContent(
+                        isTablet = false,
+                        addons = listOf(addon),
+                        isLoading = false,
+                        errorMessage = null,
+                    )
+                }
+            }
+        }
+
+        compose.onNodeWithText("Cinemeta").assertIsDisplayed()
+        compose.onNodeWithText("Search catalogs (2/2)").performScrollTo().performClick()
+        compose.onNodeWithText("Movies Search").performScrollTo().performClick()
+
+        assertFalse(SearchSettingsRepository.isCatalogSearchEnabled(url, "movie", "top"))
+        assertTrue(SearchSettingsRepository.isCatalogSearchEnabled(url, "series", "top"))
+        assertTrue(SearchSettingsRepository.isAddonSearchEnabled(url))
+        compose.onNodeWithText("Search catalogs (1/2)").assertIsDisplayed()
+
+        compose.onNodeWithText("Series Search").performScrollTo().performClick()
+        assertFalse(SearchSettingsRepository.isCatalogSearchEnabled(url, "series", "top"))
+        compose.onNodeWithText("Search catalogs (0/2)").assertIsDisplayed()
+
+        compose.onNodeWithText("Cinemeta").performScrollTo().performClick()
+        assertTrue(SearchSettingsRepository.isCatalogSearchEnabled(url, "movie", "top"))
+        assertTrue(SearchSettingsRepository.isCatalogSearchEnabled(url, "series", "top"))
+        compose.onNodeWithText("Search catalogs (2/2)").assertIsDisplayed()
     }
 }

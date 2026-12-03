@@ -1,11 +1,17 @@
 package com.nuvio.app.features.settings
 
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.app.core.build.AppFeaturePolicy
+import com.nuvio.app.core.ui.nuvio
+import com.nuvio.app.features.addons.AddonRepository
 import com.nuvio.app.features.search.SearchHistoryRepository
+import com.nuvio.app.features.search.SearchSettingsRepository
+import com.nuvio.app.features.search.searchableAddons
 import nuvio.composeapp.generated.resources.Res
 import nuvio.composeapp.generated.resources.compose_settings_page_addons
 import nuvio.composeapp.generated.resources.compose_settings_page_media_servers
@@ -14,6 +20,9 @@ import nuvio.composeapp.generated.resources.settings_content_discovery_addons_de
 import nuvio.composeapp.generated.resources.settings_content_discovery_addons_description_appstore
 import nuvio.composeapp.generated.resources.settings_content_discovery_media_servers_description
 import nuvio.composeapp.generated.resources.settings_content_discovery_plugins_description
+import nuvio.composeapp.generated.resources.settings_content_discovery_search_sources
+import nuvio.composeapp.generated.resources.settings_content_discovery_search_sources_count
+import nuvio.composeapp.generated.resources.settings_content_discovery_search_sources_description
 import nuvio.composeapp.generated.resources.settings_content_discovery_section_sources
 import nuvio.composeapp.generated.resources.settings_content_discovery_section_search
 import nuvio.composeapp.generated.resources.settings_content_discovery_recent_searches
@@ -23,6 +32,7 @@ import org.jetbrains.compose.resources.stringResource
 internal fun LazyListScope.contentDiscoveryContent(
     isTablet: Boolean,
     showPluginsEntry: Boolean,
+    onSearchSettingsClick: () -> Unit,
     onAddonsClick: () -> Unit,
     onPluginsClick: () -> Unit,
     onMediaServersClick: () -> Unit,
@@ -32,6 +42,22 @@ internal fun LazyListScope.contentDiscoveryContent(
             SearchHistoryRepository.ensureLoaded()
             SearchHistoryRepository.enabled
         }.collectAsStateWithLifecycle()
+        val addonsUiState by AddonRepository.uiState.collectAsStateWithLifecycle()
+        val searchSettingsUiState by remember {
+            SearchSettingsRepository.ensureLoaded()
+            SearchSettingsRepository.uiState
+        }.collectAsStateWithLifecycle()
+        val searchableAddons = remember(
+            addonsUiState.addons,
+            searchSettingsUiState.disabledAddonUrls,
+            searchSettingsUiState.disabledCatalogKeys,
+        ) {
+            addonsUiState.addons.searchableAddons(
+                disabledAddonUrls = searchSettingsUiState.disabledAddonUrls,
+                disabledCatalogKeys = searchSettingsUiState.disabledCatalogKeys,
+            )
+        }
+        val enabledSearchAddonCount = searchableAddons.count { it.isSearchEnabled }
 
         SettingsSection(
             title = stringResource(Res.string.settings_content_discovery_section_search),
@@ -44,6 +70,28 @@ internal fun LazyListScope.contentDiscoveryContent(
                     checked = recentSearchesEnabled,
                     isTablet = isTablet,
                     onCheckedChange = SearchHistoryRepository::setEnabled,
+                )
+                SettingsGroupDivider(isTablet = isTablet)
+                SettingsNavigationRow(
+                    title = stringResource(Res.string.settings_content_discovery_search_sources),
+                    description = stringResource(Res.string.settings_content_discovery_search_sources_description),
+                    isTablet = isTablet,
+                    trailingContent = if (searchableAddons.isNotEmpty()) {
+                        {
+                            Text(
+                                text = stringResource(
+                                    Res.string.settings_content_discovery_search_sources_count,
+                                    enabledSearchAddonCount,
+                                    searchableAddons.size,
+                                ),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.nuvio.colors.textSecondary,
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                    onClick = onSearchSettingsClick,
                 )
             }
         }

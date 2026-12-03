@@ -151,6 +151,7 @@ internal class PlayerScreenRuntime(
     var activeProviderAddonId by mutableStateOf(providerAddonId)
     var activeLogo by mutableStateOf(logo)
     var activeStream by mutableStateOf(args.stream)
+    var activeNextEpisodeReference by mutableStateOf<NextEpisodeSourceReference?>(null)
     var currentStreamBingeGroup by mutableStateOf(initialBingeGroup)
     var currentStreamFilename by mutableStateOf(args.stream?.behaviorHints?.filename)
     var currentStreamInfoHash by mutableStateOf(args.stream?.infoHash)

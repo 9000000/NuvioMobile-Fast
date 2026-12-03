@@ -98,6 +98,7 @@ internal data class AppTabActions(
     val onLiveTvChannelClick: (LiveTvChannel) -> Unit = {},
     val onRequestedSettingsPageConsumed: () -> Unit = {},
     val onInitialHomeContentRendered: () -> Unit = {},
+    val onSearchSettingsClick: () -> Unit = {},
 )
 
 @Composable
@@ -141,6 +142,7 @@ internal fun AppTabHost(
                     onPosterLongClick = actions.onPosterLongClick,
                     searchFocusRequestCount = state.searchFocusRequestCount,
                     scrollToTopRequests = requests.searchScrollToTopRequests,
+                    onSearchSettingsClick = actions.onSearchSettingsClick,
                 )
             }
 

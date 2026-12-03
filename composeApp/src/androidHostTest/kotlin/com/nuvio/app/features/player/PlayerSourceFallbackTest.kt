@@ -3,8 +3,10 @@ package com.nuvio.app.features.player
 import android.app.Application
 import android.content.Context
 import androidx.compose.ui.Modifier
+import com.nuvio.app.features.streams.AddonStreamGroup
 import com.nuvio.app.features.streams.StreamAutoPlayMode
 import com.nuvio.app.features.streams.StreamItem
+import com.nuvio.app.features.streams.StreamsUiState
 import com.nuvio.app.features.watchprogress.WatchProgressRepository
 import com.nuvio.app.features.watchprogress.WatchProgressStorage
 import kotlinx.coroutines.CoroutineScope
@@ -56,6 +58,129 @@ class PlayerSourceFallbackTest {
         val next = nextSourceFallbackCandidate(candidates, settings(), tried)
 
         assertEquals(candidates[1], next)
+    }
+
+    @Test
+    fun nextCandidateWithNextEpisodeReferencePrefersSameAddonAndMatchingSpecs() {
+        val otherAddonWrongSpec = StreamItem(
+            name = "2160p BluRay",
+            url = "https://other.example/4k.mkv",
+            addonName = "Other",
+            addonId = "other",
+        )
+        val sameAddonWrongSpec = StreamItem(
+            name = "720p H264",
+            url = "https://example.com/720.mkv",
+            addonName = "Test",
+            addonId = "test",
+        )
+        val sameAddonExactSpec = StreamItem(
+            name = "1080p HEVC Vietsub",
+            url = "https://example.com/1080.mkv",
+            addonName = "Test",
+            addonId = "test",
+        )
+        val reference = NextEpisodeSourceReference(
+            addonId = "test",
+            addonName = "Test",
+            stream = StreamItem(
+                name = "1080p HEVC Vietsub",
+                addonName = "Test",
+                addonId = "test",
+            ),
+        )
+
+        val next = nextSourceFallbackCandidate(
+            streams = listOf(otherAddonWrongSpec, sameAddonWrongSpec, sameAddonExactSpec),
+            settings = settings().copy(streamAutoPlayMode = StreamAutoPlayMode.MANUAL),
+            triedKeys = emptySet(),
+            failedAddonId = "test",
+            failedInfoHash = null,
+            installedAddonNames = setOf("Test", "Other"),
+            debridEnabled = false,
+            activeResolverProviderId = null,
+            reference = reference,
+        )
+
+        assertEquals(sameAddonExactSpec, next)
+    }
+
+    @Test
+    fun sourceFallbackStepWaitsForSlowActiveAndFallbackAddonsBeforeSelecting() {
+        val reference = NextEpisodeSourceReference(
+            addonId = "test",
+            addonName = "Test",
+            stream = StreamItem(name = "1080p HEVC Vietsub", addonName = "Test", addonId = "test"),
+        )
+        val fastOther = StreamItem(name = "480p", url = "https://other.example/480.mkv", addonName = "Other", addonId = "other")
+        val slowMatch = StreamItem(name = "1080p HEVC Vietsub", url = "https://slow.example/1080.mkv", addonName = "Slow", addonId = "slow")
+        val fallbackSettings = settings().copy(
+            streamAutoPlayMode = StreamAutoPlayMode.MANUAL,
+            streamAutoPlayNextEpisodeEnabled = true,
+            streamAutoPlayNextEpisodeFallbackEnabled = true,
+        )
+
+        val whileActiveLoading = evaluateSourceFallbackStep(
+            state = StreamsUiState(
+                groups = listOf(
+                    AddonStreamGroup("Test", "test", emptyList(), isLoading = true),
+                    AddonStreamGroup("Other", "other", listOf(fastOther), isLoading = false),
+                ),
+                isAnyLoading = true,
+            ),
+            settings = fallbackSettings,
+            triedKeys = emptySet(),
+            failedAddonId = "test",
+            failedInfoHash = null,
+            timedOut = false,
+            installedAddonNames = setOf("Test", "Other", "Slow"),
+            debridEnabled = false,
+            activeResolverProviderId = null,
+            reference = reference,
+        )
+        assertEquals(SourceFallbackStep.Waiting, whileActiveLoading)
+
+        val whileSlowFallbackLoading = evaluateSourceFallbackStep(
+            state = StreamsUiState(
+                groups = listOf(
+                    AddonStreamGroup("Test", "test", emptyList(), isLoading = false),
+                    AddonStreamGroup("Other", "other", listOf(fastOther), isLoading = false),
+                    AddonStreamGroup("Slow", "slow", emptyList(), isLoading = true),
+                ),
+                isAnyLoading = true,
+            ),
+            settings = fallbackSettings,
+            triedKeys = emptySet(),
+            failedAddonId = "test",
+            failedInfoHash = null,
+            timedOut = false,
+            installedAddonNames = setOf("Test", "Other", "Slow"),
+            debridEnabled = false,
+            activeResolverProviderId = null,
+            reference = reference,
+        )
+        assertEquals(SourceFallbackStep.Waiting, whileSlowFallbackLoading)
+
+        val onceLoaded = evaluateSourceFallbackStep(
+            state = StreamsUiState(
+                groups = listOf(
+                    AddonStreamGroup("Test", "test", emptyList(), isLoading = false),
+                    AddonStreamGroup("Other", "other", listOf(fastOther), isLoading = false),
+                    AddonStreamGroup("Slow", "slow", listOf(slowMatch), isLoading = false),
+                ),
+                isAnyLoading = false,
+            ),
+            settings = fallbackSettings,
+            triedKeys = emptySet(),
+            failedAddonId = "test",
+            failedInfoHash = null,
+            timedOut = false,
+            installedAddonNames = setOf("Test", "Other", "Slow"),
+            debridEnabled = false,
+            activeResolverProviderId = null,
+            reference = reference,
+        )
+        assertEquals(SourceFallbackStep.Candidate(slowMatch), onceLoaded)
     }
 
     @Test

@@ -258,6 +258,21 @@ internal fun settingsSearchEntries(
         pageLabel = contentDiscoveryPage,
         section = stringResource(Res.string.settings_content_discovery_section_search),
     )
+    val searchPage = pageTitles.getValue(SettingsPage.Search)
+    addPage(
+        page = SettingsPage.Search,
+        key = "search-settings",
+        title = searchPage,
+        description = stringResource(Res.string.settings_content_discovery_search_sources_description),
+    )
+    addRow(
+        page = SettingsPage.Search,
+        key = "search-addon-sources",
+        title = stringResource(Res.string.settings_content_discovery_search_sources),
+        description = stringResource(Res.string.settings_content_discovery_search_sources_description),
+        pageLabel = searchPage,
+        section = stringResource(Res.string.settings_search_section_addons),
+    )
     addPage(
         page = SettingsPage.Playback,
         key = "playback",
