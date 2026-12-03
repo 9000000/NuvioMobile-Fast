@@ -68,8 +68,6 @@
     <string name="addons_modal_failure_title">Cài đặt thất bại</string>
     <string name="addons_modal_success_message">%1$s đã được xác minh và cài đặt thành công</string>
     <string name="addons_modal_success_title">Đã cài đặt tiện ích</string>
-    <string name="addons_move_down">Chuyển tiện ích xuống</string>
-    <string name="addons_move_up">Chuyển tiện ích lên</string>
     <string name="addons_overview_active">Hoạt động</string>
     <string name="addons_overview_addons">Tiện ích</string>
     <string name="addons_overview_catalogs">Danh mục</string>
@@ -461,7 +459,6 @@
     <string name="compose_player_panel_streams">Luồng</string>
     <string name="compose_player_playback_error">Lỗi phát lại</string>
     <string name="compose_player_playing">Đang phát</string>
-    <string name="compose_player_fetch_subtitles">Tải phụ đề</string>
     <string name="compose_player_go_back">Quay lại</string>
     <string name="compose_player_reload">Tải lại</string>
     <string name="compose_player_reset">Đặt lại</string>
@@ -2739,4 +2736,16 @@
     <string name="settings_playback_night_mode_off">Tắt</string>
     <string name="settings_playback_night_mode_strong">Mạnh</string>
     <string name="settings_playback_night_mode_strong_desc">Tối đa +15 dB, phù hợp để xem vào ban đêm với âm lượng thấp</string>
+
+    <!-- Upstream 2026-12-03: Still Watching, Gold Icon, Follow Addons Order & Preferred Subtitle Guard -->
+    <string name="player_still_watching_title">Bạn vẫn đang xem chứ?</string>
+    <string name="player_still_watching_countdown">Tự dừng sau %1$d giây</string>
+    <string name="player_still_watching_exit">Thoát</string>
+    <string name="settings_playback_still_watching">Hỏi "Bạn vẫn đang xem chứ?"</string>
+    <string name="settings_playback_still_watching_description">Hiển thị lời nhắc sau khi tự động phát liên tiếp nhiều tập.</string>
+    <string name="settings_playback_still_watching_threshold">Ngưỡng số tập liên tiếp</string>
+    <string name="settings_appearance_app_icon_gold">Vàng kim</string>
+    <string name="settings_homescreen_follow_addons_order">Theo thứ tự Addons</string>
+    <string name="settings_homescreen_follow_addons_order_description">Danh mục tuân theo thứ tự Addons và manifest của từng addon. Bạn vẫn có thể di chuyển các bộ sưu tập giữa các addons.</string>
+    <string name="settings_playback_subtitle_show_preferred_only_needs_language">Hãy chọn ngôn ngữ phụ đề chính hoặc phụ trước.</string>
 </resources>
