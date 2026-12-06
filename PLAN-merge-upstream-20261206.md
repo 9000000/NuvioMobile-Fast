@@ -1,9 +1,9 @@
 # Kế hoạch Chiến lược: Đồng bộ Commit mới nhất từ `9000000/NuvioMobile` (`03/12/2026` ➔ `06/12/2026`)
 
 > **Mã kế hoạch**: `PLAN-merge-upstream-20261206`  
-> **Trạng thái**: SẴN SÀNG THỰC THI (Chờ lệnh triển khai)  
-> **Người lập**: Agent mon  
-> **Ngày lập**: 06/12/2026  
+> **Trạng thái**: HOÀN TẤT 100% (Merged into `main` via `4d5eebaed`)  
+> **Người lập & thực thi**: Agent mon  
+> **Ngày hoàn tất**: 06/12/2026  
 > **Nguồn upstream**: `https://github.com/9000000/NuvioMobile.git` (Remote: `nuvio-src`, Nhánh: `cmp-rewrite`)  
 > **Nhánh đích**: `main` (Remote: `origin`, `https://github.com/9000000/NuvioMobile-Fast.git`)  
 > **Điểm cơ sở (Merge Base)**: `228e1fab9` (`2026-12-02`, `fix(subtitles): show device languages in the subtitle language list` — đã đồng bộ ở đợt `PLAN-merge-upstream-20261203` qua `ed1fa224f`)  
@@ -146,12 +146,12 @@ Dựa trên phân tích trực tiếp từng hunk từ `git merge-tree --write-t
 
 ## 🛡️ 6. Checklist Bảo toàn 100% Tùy chỉnh Độc quyền của `NuvioMobile-Fast`
 
-- [ ] **Next Episode Source Matching (`54f70a8c6`)**: `NextEpisodeSourceMatcher.kt`, `PlayerNextEpisodeAutoPlay.kt`, `PlayerScreenRuntimeSourceFallback.kt`, `StreamAutoPlaySelector.kt`, `NextEpisodeSourceMatcherTest`, `NextEpisodeAutoPlaySelectionTest`, `PlayerSourceFallbackTest`.
-- [ ] **Search Addon Settings (`54f70a8c6`)**: `SearchSettingsRepository.kt`, `SearchSettingsStorage.*`, `SearchSettingsPage.kt`, `ContentDiscoverySettingsPage.kt`, `SearchRepository.kt`, `SearchScreen.kt`, `SearchSettingsRepositoryTest`, `SearchSettingsPreferencesTest`.
-- [ ] **Live TV & DRM**: `LiveTvScreen`, `LiveTvSettingsPage`, `LiveTvRepository`, `PlayerLiveChannelsPanel`, `AndroidPlayerDrmHelper` (`drmType`/`drmKey`), `ClearKeyDrmUtil`.
-- [ ] **TorrServer & P2P**: `TorrServerSettingsPage`, `TorrentFilePickerDialog`, `switchToTorrServerStream`, `switchToTorrServerEpisodeStream` (kèm `countEpisodeSwitch(isAutoPlay)`), `prepareTorrServerFilePicker`, `UsenetPlayback.release(activeSourceUrl)`, bỏ `P2pConsentDialog`, đơn vị tốc độ `Mbps`/`Kbps`/`bps`.
-- [ ] **TTS Offline toàn diện**: Google Speech + Piper ONNX (`PiperModelManager.android.kt`) + Timing Sync + Phiên âm `tts_en_vi_dict.tsv` + ẩn phụ đề ExoPlayer/libmpv + 9 test suites TTS.
-- [ ] **Giao diện, Cấu hình & Tài nguyên Fast**: `LastSelectedStreamStore`, `lowEndModeEnabled`, nút `+ Thêm phụ đề` trong `SubtitleModal`, Font `PhimMoi`/`Oswald`, range viền `1..10`, `com.nuvio.fast`, `RenameReleaseApksTask`, `Version.xcconfig` (`1.3.4` / `180`), `store.json`, Trakt PKCE / Simkl OAuth V2, `IPv4FirstDns`, toàn bộ **140 chuỗi tiếng Việt độc quyền**.
+- [x] **Next Episode Source Matching (`54f70a8c6`)**: `NextEpisodeSourceMatcher.kt`, `PlayerNextEpisodeAutoPlay.kt`, `PlayerScreenRuntimeSourceFallback.kt`, `StreamAutoPlaySelector.kt`, `NextEpisodeSourceMatcherTest`, `NextEpisodeAutoPlaySelectionTest`, `PlayerSourceFallbackTest`.
+- [x] **Search Addon Settings (`54f70a8c6`)**: `SearchSettingsRepository.kt`, `SearchSettingsStorage.*`, `SearchSettingsPage.kt`, `ContentDiscoverySettingsPage.kt`, `SearchRepository.kt`, `SearchScreen.kt`, `SearchSettingsRepositoryTest`, `SearchSettingsPreferencesTest`.
+- [x] **Live TV & DRM**: `LiveTvScreen`, `LiveTvSettingsPage`, `LiveTvRepository`, `PlayerLiveChannelsPanel`, `AndroidPlayerDrmHelper` (`drmType`/`drmKey`), `ClearKeyDrmUtil`.
+- [x] **TorrServer & P2P**: `TorrServerSettingsPage`, `TorrentFilePickerDialog`, `switchToTorrServerStream`, `switchToTorrServerEpisodeStream` (kèm `countEpisodeSwitch(isAutoPlay)`), `prepareTorrServerFilePicker`, `UsenetPlayback.release(activeSourceUrl)`, bỏ `P2pConsentDialog`, đơn vị tốc độ `Mbps`/`Kbps`/`bps`.
+- [x] **TTS Offline toàn diện**: Google Speech + Piper ONNX (`PiperModelManager.android.kt`) + Timing Sync + Phiên âm `tts_en_vi_dict.tsv` + ẩn phụ đề ExoPlayer/libmpv + 9 test suites TTS.
+- [x] **Giao diện, Cấu hình & Tài nguyên Fast**: `LastSelectedStreamStore`, `lowEndModeEnabled`, nút `+ Thêm phụ đề` trong `SubtitleModal`, Font `PhimMoi`/`Oswald`, range viền `1..10`, `com.nuvio.fast`, `RenameReleaseApksTask`, `Version.xcconfig` (`1.3.4` / `180`), `store.json`, Trakt PKCE / Simkl OAuth V2, `IPv4FirstDns`, toàn bộ **140 chuỗi tiếng Việt độc quyền**.
 
 ---
 
@@ -168,36 +168,35 @@ flowchart LR
 
 ### 🔹 Task 1 (`TASK-SYNC-261206-01`): Chuẩn bị An toàn, Backup & Nhánh Tác chiến
 **Phụ trách**: `git-specialist`
-- [ ] Tạo nhánh sao lưu `backup/pre-upstream-merge-20261206` tại đỉnh `main` hiện tại.
-- [ ] Tạo và chuyển sang nhánh làm việc `merge/upstream-20261206`.
+- [x] Commit kế hoạch (`a99c86c39`), tạo nhánh sao lưu `backup/pre-upstream-merge-20261206` và chuyển sang nhánh làm việc `merge/upstream-20261206`.
 
 ### 🔹 Task 2 (`TASK-SYNC-261206-02`): Thực thi Merge & Xử lý 2 File Code/Config Conflict
 **Phụ trách**: `backend-specialist`
-- [ ] Chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite`.
-- [ ] Giải quyết `PlayerEngine.android.kt` (2 hunks: giữ cả `Locale` & `ConcurrentHashMap`; giữ cả `startupAttemptId.incrementAndGet()` & `cachedExternalTimelines.clear()` / `inFlightExternalTimelines.clear()`).
-- [ ] Giải quyết `iosApp/Configuration/Version.xcconfig`: giữ nguyên `CURRENT_PROJECT_VERSION=180` và `MARKETING_VERSION=1.3.4`.
+- [x] Chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite`.
+- [x] Giải quyết `PlayerEngine.android.kt` (2 hunks: giữ cả `Locale` & `ConcurrentHashMap`; giữ cả `startupAttemptId.incrementAndGet()` & `cachedExternalTimelines.clear()` / `inFlightExternalTimelines.clear()`).
+- [x] Giải quyết `iosApp/Configuration/Version.xcconfig`: giữ nguyên `CURRENT_PROJECT_VERSION=180` và `MARKETING_VERSION=1.3.4`.
 
 ### 🔹 Task 3 (`TASK-SYNC-261206-03`): Smart XML Merge cho `values/strings.xml` & `values-vi/strings.xml`
 **Phụ trách**: `frontend-specialist`
-- [ ] Giải quyết `values/strings.xml`: giữ trọn 15 keys *Search Addon Settings* của Fast cùng 16 strings + 1 plural *Calendar* và 2 strings *libmpv output* của Upstream.
-- [ ] Thực thi Smart XML Merge trên `values-vi/strings.xml`: giữ trọn **140 keys độc quyền Fast**, xóa **11 keys Notification Test** đã bị gỡ, giữ 12 bản dịch mới của Upstream, cập nhật `settings_advanced_clear_cw_cache_subtitle` và bổ sung **23 strings + 2 plurals** tiếng Việt cho *Episode Calendar*.
-- [ ] Kiểm định AST Python toàn bộ file XML trong `values/` và `values-vi/`: `0` duplicate keys, `0` missing keys so với `values/strings.xml`, `0` conflict markers.
+- [x] Giải quyết `values/strings.xml`: giữ trọn 15 keys *Search Addon Settings* của Fast cùng 16 strings + 1 plural *Calendar* và 2 strings *libmpv output* của Upstream (**2.714 strings, 9 plurals**).
+- [x] Thực thi Smart XML Merge trên `values-vi/strings.xml`: giữ trọn **140 keys độc quyền Fast**, xóa **11 keys Notification Test** đã bị gỡ, giữ 12 bản dịch mới của Upstream, cập nhật `settings_advanced_clear_cw_cache_subtitle` và bổ sung **23 strings + 2 plurals** tiếng Việt cho *Episode Calendar*.
+- [x] Kiểm định AST Python toàn bộ file XML trong `values/` và `values-vi/`: **2.714 strings, 9 plurals**, `0` duplicate keys, `0` missing keys so với `values/strings.xml`, `0` extra keys, `0` conflict markers.
 
 ### 🔹 Task 4 (`TASK-SYNC-261206-04`): Rà soát Toàn diện 13 File Auto-Merged & Kiểm tra Định dạng
 **Phụ trách**: `quality-inspector`
-- [ ] Rà soát toàn bộ 13 file auto-merged trọng yếu (`StreamAutoPlaySelector.kt`, `PlayerPlaybackNetworking.kt`, `PlayerScreenRuntimeEffects.kt`, `PlayerPlatformEffects.*`, `PlayerModels.kt`, `MainActivity.kt`, `AppShellComponents.kt`, `MainAppContent.kt`, `HomeScreen.kt`, `SettingsSearch.kt`, `WatchProgressRepository.kt`, `gradle/libs.versions.toml`).
-- [ ] Chạy `git diff --check` và xác minh `0` conflict markers, `0` tham chiếu tới 11 key Notification Test đã xóa, và toàn bộ Checklist Mục 6 được bảo toàn 100%.
+- [x] Rà soát toàn bộ 13 file auto-merged trọng yếu (`StreamAutoPlaySelector.kt`, `PlayerPlaybackNetworking.kt`, `PlayerScreenRuntimeEffects.kt`, `PlayerPlatformEffects.*`, `PlayerModels.kt`, `MainActivity.kt`, `AppShellComponents.kt`, `MainAppContent.kt`, `HomeScreen.kt`, `SettingsSearch.kt`, `WatchProgressRepository.kt`, `gradle/libs.versions.toml`).
+- [x] Chạy `git diff --cached --check` sạch, xác minh `0` conflict markers, `0` tham chiếu tới 11 key Notification Test đã xóa, và toàn bộ Checklist Mục 6 được bảo toàn 100%.
 
 ### 🔹 Task 5 (`TASK-SYNC-261206-05`): Kiểm thử Tự động Toàn diện & Biên dịch Android Full Debug
 **Phụ trách**: `test-engineer`
-- [ ] Chạy Unit Test toàn dự án: `.\gradlew.bat :composeApp:testAndroidHostTest "-Pnuvio.android.distribution=full" --console=plain` (xác minh PASS 100% toàn bộ ~396+ suites, bao gồm 2 suite mới `MpvStartupWatchdogPolicyTest` & `UserAgentFallbackTest`, các suite `Calendar`, toàn bộ suite `NextEpisode*` / `SearchSettings*` / `TTS` / `Usenet` / `ClearKey`).
-- [ ] Biên dịch kiểm chứng Android Full Debug: `.\gradlew.bat :androidApp:assembleFullDebug "-Pnuvio.android.distribution=full" --console=plain` (xác minh `BUILD SUCCESSFUL` với `mpv-android-lib:0.2.2`, kiểm tra APK đóng gói đủ native libs + `tts_en_vi_dict.tsv` + `silero_vad_v5_16k.bin`).
+- [x] Chạy `:composeApp:testAndroidHostTest "-Pnuvio.android.distribution=full" --console=plain` ➔ **405 suites / 2.949 tests PASS (0 failures, 0 errors, 1 skipped)** (`BUILD SUCCESSFUL in 14m 23s`).
+- [x] Chạy `:androidApp:assembleFullDebug "-Pnuvio.android.distribution=full" --console=plain` ➔ **`BUILD SUCCESSFUL in 16m 13s`** (`androidApp-full-debug.apk`, `241.4 MB` — xác minh đủ 4 ABI `libnuvio_usenet.so`, `libsherpa-onnx-jni.so`, `libonnxruntime.so`, `libasskt.so`, `libmpv.so` v0.2.2, `tts_en_vi_dict.tsv`, `silero_vad_v5_16k.bin`).
 
 ### 🔹 Task 6 (`TASK-SYNC-261206-06`): Hoàn tất Merge vào `main` & Báo cáo Nghiệm thu Chi tiết
 **Phụ trách**: `orchestrator`
-- [ ] Commit merge chuẩn hóa trên `merge/upstream-20261206`.
-- [ ] Cập nhật `task.md` và `PLAN-merge-upstream-20261206.md` sang trạng thái hoàn tất 100%, fast-forward vào `main`.
-- [ ] Xuất báo cáo nghiệm thu chi tiết (liệt kê đầy đủ commit, conflict đã sửa, vị trí thay thế bằng code mới và kết quả test/build).
+- [x] Commit merge chuẩn hóa `4d5eebaed` trên `merge/upstream-20261206`.
+- [x] Cập nhật `task.md`, `PLAN-merge-upstream-20261206.md` và fast-forward vào `main`.
+- [x] Xuất báo cáo nghiệm thu chi tiết.
 
 ---
 

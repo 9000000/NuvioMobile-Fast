@@ -1,18 +1,18 @@
 # Task Management: NuvioMobile Fast
 
-## 📋 Trạng thái Hiện tại: ĐÃ LẬP KẾ HOẠCH (`PLAN-merge-upstream-20261206` - Chờ thực thi)
+## 📋 Trạng thái Hiện tại: ĐÃ HOÀN TẤT 100% (`PLAN-merge-upstream-20261206` - Merged via `4d5eebaed`)
 
 ---
 
-### 🔄 Đợt công việc Mới: Đồng bộ Upstream `9000000/NuvioMobile` (`03/12/2026` ➔ `06/12/2026`) — CHỜ THỰC THI
-*Kế hoạch chi tiết: [`PLAN-merge-upstream-20261206.md`](file:///f:/MyGithub/NuvioMobile-Fast/PLAN-merge-upstream-20261206.md) | Merge Base: `228e1fab9` ➔ Upstream HEAD: `c03674b00` (67 commits / 137 files)*
+### ✅ Đợt công việc Mới: Đồng bộ Upstream `9000000/NuvioMobile` (`03/12/2026` ➔ `06/12/2026`) — HOÀN TẤT 100%
+*Kế hoạch chi tiết: [`PLAN-merge-upstream-20261206.md`](file:///f:/MyGithub/NuvioMobile-Fast/PLAN-merge-upstream-20261206.md) | Merge Base: `228e1fab9` ➔ Upstream HEAD: `c03674b00` (67 commits / 137 files) | Merge Commit: `4d5eebaed`*
 
-- [ ] **TASK-SYNC-261206-01** (`git-specialist`): Tạo nhánh sao lưu `backup/pre-upstream-merge-20261206` và nhánh làm việc `merge/upstream-20261206`.
-- [ ] **TASK-SYNC-261206-02** (`backend-specialist`): Chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite` và giải quyết 2 file Code/Config Conflict (`PlayerEngine.android.kt` 2 hunks giữ cả Fast + Upstream; `iosApp/Configuration/Version.xcconfig` giữ bản Fast `1.3.4` / `180`).
-- [ ] **TASK-SYNC-261206-03** (`frontend-specialist`): Giải quyết `values/strings.xml` và thực thi Smart XML Merge trên `values-vi/strings.xml` (giữ trọn 140 keys độc quyền Fast, gỡ 11 keys Notification Test thừa, cập nhật `settings_advanced_clear_cw_cache_subtitle`, bổ sung 23 strings + 2 plurals tiếng Việt cho *Episode Calendar*, kiểm định AST `0` dupes / `0` missing).
-- [ ] **TASK-SYNC-261206-04** (`quality-inspector`): Rà soát toàn diện 13 file auto-merged trọng yếu (`StreamAutoPlaySelector.kt`, `PlayerPlaybackNetworking.kt`, `PlayerScreenRuntimeEffects.kt`, `PlayerPlatformEffects.*`, `MainActivity.kt`, `AppShellComponents.kt`, `MainAppContent.kt`, `HomeScreen.kt`, `SettingsSearch.kt`, `WatchProgressRepository.kt`, `gradle/libs.versions.toml`), chạy `git diff --check` và xác minh bảo toàn 100% tùy chỉnh Fast.
-- [ ] **TASK-SYNC-261206-05** (`test-engineer`): Chạy `:composeApp:testAndroidHostTest "-Pnuvio.android.distribution=full"` và biên dịch `:androidApp:assembleFullDebug "-Pnuvio.android.distribution=full"` (xác minh PASS 100% ~396+ suites & `BUILD SUCCESSFUL` với `mpv-android-lib:0.2.2`).
-- [ ] **TASK-SYNC-261206-06** (`orchestrator`): Commit merge chuẩn hóa trên `merge/upstream-20261206`, cập nhật `task.md` & `PLAN-merge-upstream-20261206.md`, fast-forward vào `main` và xuất báo cáo nghiệm thu chi tiết.
+- [x] **TASK-SYNC-261206-01** (`git-specialist`): Đã commit kế hoạch (`a99c86c39`), tạo nhánh sao lưu `backup/pre-upstream-merge-20261206` và chuyển sang nhánh làm việc `merge/upstream-20261206`.
+- [x] **TASK-SYNC-261206-02** (`backend-specialist`): Đã chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite` và giải quyết 2 file Code/Config Conflict (`PlayerEngine.android.kt` 2 hunks giữ cả Fast + Upstream; `iosApp/Configuration/Version.xcconfig` giữ bản Fast `1.3.4` / `180`).
+- [x] **TASK-SYNC-261206-03** (`frontend-specialist`): Đã giải quyết `values/strings.xml` và thực thi Smart XML Merge trên `values-vi/strings.xml` (**2.714 strings, 9 plurals**, giữ trọn **140 keys độc quyền Fast**, gỡ 11 keys Notification Test thừa, cập nhật `settings_advanced_clear_cw_cache_subtitle`, bổ sung 23 strings + 2 plurals tiếng Việt cho *Episode Calendar*, kiểm định AST `0` dupes / `0` missing / `0` extra).
+- [x] **TASK-SYNC-261206-04** (`quality-inspector`): Đã rà soát toàn diện 13 file auto-merged trọng yếu (`StreamAutoPlaySelector.kt`, `PlayerPlaybackNetworking.kt`, `PlayerScreenRuntimeEffects.kt`, `PlayerPlatformEffects.*`, `MainActivity.kt`, `AppShellComponents.kt`, `MainAppContent.kt`, `HomeScreen.kt`, `SettingsSearch.kt`, `WatchProgressRepository.kt`, `gradle/libs.versions.toml`), chạy `git diff --cached --check` sạch và xác nhận bảo toàn 100% tùy chỉnh Fast.
+- [x] **TASK-SYNC-261206-05** (`test-engineer`): Hoàn tất `:composeApp:testAndroidHostTest "-Pnuvio.android.distribution=full"` (**405 suites / 2.949 tests PASS, 0 failures, 0 errors, 1 skipped**) và biên dịch `:androidApp:assembleFullDebug "-Pnuvio.android.distribution=full"` (`BUILD SUCCESSFUL`, `androidApp-full-debug.apk` `241.4 MB` có đủ 4 ABI `libnuvio_usenet.so`, `libsherpa-onnx-jni.so`, `libonnxruntime.so`, `libasskt.so`, `libmpv.so` v0.2.2, `tts_en_vi_dict.tsv`, `silero_vad_v5_16k.bin`).
+- [x] **TASK-SYNC-261206-06** (`orchestrator`): Commit merge chuẩn hóa `4d5eebaed` trên `merge/upstream-20261206`, cập nhật `task.md` & `PLAN-merge-upstream-20261206.md`, fast-forward vào `main` và xuất báo cáo nghiệm thu chi tiết.
 
 ---
 
