@@ -1,16 +1,26 @@
 <div align="center">
 
-  <img src="https://nuvio.tv/assets/nuvio-app-logo-wordmark.webp" alt="Nuvio" width="320" />
+  <h1>NuvioMobile-Fast</h1>
 
   <p>
-    A free, open-source media app for your phone, your desktop, and the TV you already own.
+    An <strong>unofficial, performance-focused fork</strong> of <a href="https://github.com/NuvioMedia/NuvioMobile">NuvioMobile</a> — a free, open-source video media app for your phone, desktop, and TV.
     <br />
-    Bring your own sources. Nuvio turns them into a library with artwork, ratings, subtitles, and your place saved on every screen.
+    Bring your own sources. Turn them into a library with artwork, ratings, subtitles, and synced watch progress across devices.
   </p>
 
-  [Website](https://nuvio.tv) · [GitHub releases](https://github.com/9000000/NuvioMobile-Fast/releases/latest) · [Support Nuvio](https://nuvio.tv/support)
+  [GitHub Releases](https://github.com/9000000/NuvioMobile-Fast/releases/latest) · [Upstream Project (NuvioMedia/NuvioMobile)](https://github.com/NuvioMedia/NuvioMobile) · [Privacy Policy](./PRIVACY.md)
 
 </div>
+
+> **Note:** This repository (`9000000/NuvioMobile-Fast`) is an independent, unofficial fork of [NuvioMedia/NuvioMobile](https://github.com/NuvioMedia/NuvioMobile) and is **not** the official Nuvio repository.
+
+## Trakt Notice
+
+NuvioMobile-Fast uses Trakt but is not endorsed or certified by Trakt.
+
+## Privacy Policy
+
+See [PRIVACY.md](./PRIVACY.md) (or the [hosted Privacy Policy](https://9000000.github.io/NuvioMobile-Fast/privacy/)) for details on how NuvioMobile-Fast handles Trakt and user data.
 
 ## Get Nuvio Mobile
 
