@@ -424,6 +424,7 @@
     <string name="compose_player_audio_amplification">Khuếch đại</string>
     <string name="compose_player_audio_amplification_keep">Áp dụng cho các video tiếp theo</string>
     <string name="compose_player_center_mix">Mức trộn kênh trung tâm</string>
+    <string name="compose_player_night_mode">Chế độ ban đêm</string>
     <string name="compose_player_audio">Âm thanh</string>
     <string name="compose_player_auto_sync">Tự đồng bộ</string>
     <string name="compose_player_bold">In đậm</string>
@@ -576,7 +577,7 @@
     <string name="sentry_turn_off">Tắt</string>
     <string name="sentry_turn_on">Bật</string>
     <string name="settings_advanced_clear_cw_cache">Xóa bộ nhớ đệm Tiếp tục xem</string>
-    <string name="settings_advanced_clear_cw_cache_subtitle">Xóa dữ liệu được lưu vào bộ nhớ đệm Tiếp tục xem và làm mới tiến trình xem</string>
+    <string name="settings_advanced_clear_cw_cache_subtitle">Xóa bộ nhớ đệm Tiếp tục xem, làm mới tiến độ xem và kiểm tra lại lịch phát sóng</string>
     <string name="settings_advanced_clear_cw_cache_done">Đã xóa bộ nhớ đệm</string>
     <string name="settings_licenses_attributions_section_app">GIẤY PHÉP ỨNG DỤNG</string>
     <string name="settings_licenses_attributions_section_data">DỮ LIỆU &amp; DỊCH VỤ</string>
@@ -690,6 +691,7 @@
     <string name="settings_appearance_app_icon_change_failed">Không thể thay đổi biểu tượng. Vui lòng thử lại.</string>
     <string name="settings_appearance_app_icon_copper">Đồng</string>
     <string name="settings_appearance_app_icon_emerald">Ngọc lục bảo</string>
+    <string name="settings_appearance_app_icon_gold">Vàng</string>
     <string name="settings_appearance_app_icon_graphite">Than chì</string>
     <string name="settings_appearance_app_icon_original">Gốc</string>
     <string name="settings_appearance_app_icon_rose_gold">Vàng Hồng</string>
@@ -731,6 +733,12 @@
     <string name="settings_homescreen_no_sources_selected">Chưa chọn nguồn Khu vực Nổi bật</string>
     <string name="settings_homescreen_not_in_hero">Không có trong Khu vực Nổi bật</string>
     <string name="settings_homescreen_pin_to_move_toast">Bỏ ghim lên đầu khỏi bộ sưu tập để di chuyển.</string>
+    <string name="settings_homescreen_follow_addons_order">Theo thứ tự các tiện ích</string>
+    <string name="settings_homescreen_follow_addons_order_description">Danh mục tuân theo thứ tự tiện ích và tệp kê khai của từng tiện ích. Bộ sưu tập vẫn có thể di chuyển được giữa các tiện ích.</string>
+    <plurals name="settings_homescreen_addon_catalog_count">
+        <item quantity="one">%1$d danh mục</item>
+        <item quantity="other">%1$d danh mục</item>
+    </plurals>
     <string name="settings_homescreen_pinned">Đã ghim</string>
     <string name="settings_homescreen_pinned_to_top">Đã ghim lên đầu</string>
     <string name="settings_homescreen_reorder">Sắp xếp lại</string>
@@ -806,7 +814,6 @@
     <string name="settings_poster_width_dense">Dày đặc</string>
     <string name="settings_poster_width_large">Lớn</string>
     <string name="settings_poster_width_standard">Tiêu chuẩn</string>
-    <!-- Custom Poster URL -->
     <string name="settings_custom_poster_title">NGUỒN POSTER TÙY CHỈNH</string>
     <string name="settings_custom_poster_description">Cung cấp mẫu URL poster từ một dịch vụ bên ngoài. Nếu một biến giữ chỗ không có giá trị cho tiêu đề cụ thể, poster gốc sẽ được sử dụng thay thế.</string>
     <string name="settings_custom_poster_placeholder">https://example.com/poster?id={id}&amp;id_type={id_type}&amp;type={type}</string>
@@ -814,7 +821,6 @@
     <string name="settings_custom_poster_none">Chưa thiết lập mẫu</string>
     <string name="settings_custom_poster_save">Lưu</string>
     <string name="settings_custom_poster_clear">Xóa</string>
-    <!-- Custom Poster URL - Screen Toggles -->
     <string name="settings_custom_poster_apply_to">Áp dụng poster tùy chỉnh cho</string>
     <string name="settings_custom_poster_screen_home">Trang chủ</string>
     <string name="settings_custom_poster_screen_continue_watching">Tiếp tục xem</string>
@@ -1021,18 +1027,10 @@
     <string name="settings_meta_tab_layout_description">Nhóm các mục thành từng thẻ như trên ứng dụng TV. Gán tối đa 3 mục cho mỗi thẻ</string>
     <string name="settings_meta_trailers">Trailer</string>
     <string name="settings_meta_trailers_description">Thanh trailer và phím tắt phát lại</string>
-    <string name="settings_notifications_disabled_in_app">Thông báo hiện đang bị tắt trên Nuvio</string>
     <string name="settings_notifications_episode_release_alerts">Thông báo tập mới</string>
     <string name="settings_notifications_episode_release_alerts_description">Gửi thông báo cục bộ khi có một tập mới của chương trình đã lưu.</string>
     <string name="settings_notifications_permission_disabled">Thông báo cho Nuvio hiện đang bị tắt. Vui lòng bật thông báo để nhận các cảnh báo và gửi thông báo kiểm tra</string>
-    <string name="settings_notifications_scheduled_count">%1$d thông báo phát hành đang được lên lịch trên thiết bị này</string>
     <string name="settings_notifications_section_alerts">THÔNG BÁO</string>
-    <string name="settings_notifications_section_test">KIỂM TRA</string>
-    <string name="settings_notifications_send_test">Gửi thông báo kiểm tra</string>
-    <string name="settings_notifications_sending_test">Đang gửi thông báo kiểm tra…</string>
-    <string name="settings_notifications_test_for_title">Gửi thông báo kiểm tra cho %1$s</string>
-    <string name="settings_notifications_test_requires_saved_show">Vui lòng lưu chương trình vào thư viện trước để kiểm tra thông báo</string>
-    <string name="settings_notifications_test_title">Thông báo kiểm tra</string>
     <string name="community_section_title">Cộng đồng</string>
     <string name="community_section_description">Gặp gỡ đội ngũ phát triển và tài trợ Nuvio trên Mobile, TV và Web</string>
     <string name="community_membership_title">Gói thành viên Người tài trợ Nuvio</string>
@@ -1097,8 +1095,11 @@
     <string name="settings_playback_anime_skip_description">Tìm thêm mốc thời gian bỏ qua từ Anime Skip (yêu cầu ID máy khách)</string>
     <string name="settings_playback_auto_play_next_episode">Tự động phát tập tiếp theo</string>
     <string name="settings_playback_auto_play_next_episode_description">Tự động phát tập tiếp theo khi lời nhắc xuất hiện.</string>
-    <string name="settings_playback_auto_play_next_episode_fallback">Dự phòng sang addon khác</string>
-    <string name="settings_playback_auto_play_next_episode_fallback_description">Nếu addon đang phát không có nguồn phù hợp, tự động chọn link có thông số giống link cũ nhất ở addon khác. Khi tắt, mở trình chọn nguồn để bạn tự chọn.</string>
+    <string name="settings_playback_auto_play_next_episode_fallback">Dự phòng khi nhóm phát liên tục bị lỗi</string>
+    <string name="settings_playback_auto_play_next_episode_fallback_description">Tự động chọn luồng đầu tiên có sẵn nếu không tìm thấy nhóm phát liên tục. Khi tắt, trình chọn luồng sẽ được hiển thị.</string>
+    <string name="settings_playback_still_watching">Bạn vẫn đang xem chứ?</string>
+    <string name="settings_playback_still_watching_description">Nhắc nhở sau khi các tập tự động phát liên tiếp.</string>
+    <string name="settings_playback_still_watching_threshold">Ngưỡng tập phim</string>
     <string name="settings_playback_decoder_device_only">Chỉ dùng bộ giải mã thiết bị</string>
     <string name="settings_playback_decoder_prefer_app">Ưu tiên bộ giải mã ứng dụng (FFmpeg)</string>
     <string name="settings_playback_decoder_prefer_device">Ưu tiên bộ giải mã thiết bị</string>
@@ -1227,6 +1228,7 @@
     <string name="settings_playback_subtitle_outline_description">Vẽ một đường viền quanh văn bản phụ đề</string>
     <string name="settings_playback_subtitle_show_preferred_only">Chỉ hiển thị ngôn ngữ ưu tiên</string>
     <string name="settings_playback_subtitle_show_preferred_only_description">Chỉ hiển thị phụ đề khớp với ngôn ngữ ưu tiên</string>
+    <string name="settings_playback_subtitle_show_preferred_only_needs_language">Chọn ngôn ngữ phụ đề ưu tiên hoặc thứ hai trước.</string>
     <string name="settings_playback_subtitle_size">Cỡ chữ</string>
     <string name="settings_playback_subtitle_strip_sdh">Loại bỏ chú thích phụ đề</string>
     <string name="settings_playback_subtitle_strip_sdh_description">Ẩn các mô tả âm thanh và nhãn người nói khỏi văn bản phụ đề.</string>
@@ -1299,6 +1301,15 @@
     <string name="settings_playback_exo_chapters_description">Đọc các chương của tệp MKV để đánh dấu trên thanh tiến trình và chuyển đổi qua lại giữa chúng.</string>
     <string name="settings_playback_chapter_title">Hiển thị tên chương</string>
     <string name="settings_playback_chapter_title_description">Hiển thị tên chương hiện tại phía trên thanh tiến trình.</string>
+    <string name="settings_playback_night_mode">Chế độ ban đêm</string>
+    <string name="settings_playback_night_mode_description">Tăng âm lượng lời thoại và các âm thanh nhỏ để bạn có thể giữ mức âm lượng thấp. Hoạt động với ExoPlayer.</string>
+    <string name="settings_playback_night_mode_off">Tắt</string>
+    <string name="settings_playback_night_mode_light">Nhẹ</string>
+    <string name="settings_playback_night_mode_light_desc">Tăng nhẹ, tối đa +6 dB</string>
+    <string name="settings_playback_night_mode_medium">Trung bình</string>
+    <string name="settings_playback_night_mode_medium_desc">Tăng rõ lời thoại, tối đa +10 dB</string>
+    <string name="settings_playback_night_mode_strong">Mạnh</string>
+    <string name="settings_playback_night_mode_strong_desc">Tối đa +15 dB, phù hợp để xem vào ban đêm với âm lượng thấp</string>
     <string name="settings_playback_remember_audio_delay">Ghi nhớ độ trễ âm thanh cho từng thiết bị</string>
     <string name="settings_playback_remember_audio_delay_description">Khôi phục độ trễ âm thanh đã đặt trong trình phát mỗi khi cùng đầu ra được sử dụng lại, ví dụ như loa điện thoại, tai nghe có dây hoặc từng thiết bị Bluetooth</string>
     <string name="settings_playback_downmix_section">Hạ kênh âm thanh</string>
@@ -1490,6 +1501,9 @@
     <string name="player_next_episode_playing_via_countdown">Phát qua %1$s sau %2$d giây…</string>
     <string name="player_next_episode_thumbnail">Ảnh thu nhỏ tập tiếp theo</string>
     <string name="player_next_episode_unaired">Chưa phát sóng</string>
+    <string name="player_still_watching_title">Bạn vẫn đang xem chứ?</string>
+    <string name="player_still_watching_countdown">Dừng sau %1$d</string>
+    <string name="player_still_watching_exit">Thoát</string>
     <string name="player_skip">Bỏ qua</string>
     <string name="player_skip_intro">Bỏ qua Giới thiệu</string>
     <string name="player_skip_outro">Bỏ qua Đoạn kết</string>
@@ -1829,9 +1843,6 @@
     <string name="library_remove_title">Xóa khỏi thư viện?</string>
     <string name="media_movie">Phim</string>
     <string name="notifications_channel_episode_releases_description">Thông báo khi một tập mới của chương trình đã lưu được phát hành.</string>
-    <string name="notifications_test_preview_body">Xem trước thông báo phát hành tập mới.</string>
-    <string name="notifications_test_send_failed">Không thể gửi thông báo kiểm tra</string>
-    <string name="notifications_test_sent_for">Đã gửi thông báo kiểm tra cho %1$s</string>
     <string name="player_unable_to_play_stream">Không thể phát luồng này</string>
     <string name="player_error_stream_expired">Liên kết luồng đã hết hạn. Vui lòng thử một nguồn khác.</string>
     <string name="player_error_stream_removed">Liên kết luồng đã hết hạn hoặc bị xóa. Vui lòng thử một nguồn khác.</string>
@@ -1877,7 +1888,6 @@
     <string name="trakt_sign_in_complete_failed">Không thể hoàn tất đăng nhập Trakt</string>
     <string name="trakt_user_fallback">Người dùng Trakt</string>
     <string name="trakt_watchlist">Danh sách theo dõi</string>
-    <!-- Trakt library sync errors -->
     <string name="trakt_error_authorization_expired">Quyền truy cập Trakt đã hết hạn</string>
     <string name="trakt_error_list_not_found">Không tìm thấy danh sách Trakt</string>
     <string name="trakt_error_list_limit_reached">Đã đạt giới hạn danh sách Trakt</string>
@@ -2082,12 +2092,9 @@
     <string name="unit_bytes_kb">KB</string>
     <string name="unit_bytes_mb">MB</string>
     <string name="unit_bytes_gb">GB</string>
-    <!-- PlayerControls a11y -->
     <string name="player_action_submit_intro">Gửi mốc Giới thiệu</string>
     <string name="player_action_video_settings">Cài đặt video</string>
-    <!-- CloudLibrary -->
     <string name="cloud_library_provider_unavailable">Thư viện đám mây không có sẵn cho %1$s</string>
-    <!-- Player iOS video settings modal -->
     <string name="player_video_settings_title">Video</string>
     <string name="player_video_settings_reset_tuning">Đặt lại tinh chỉnh</string>
     <string name="player_video_settings_output_preset">Mẫu đầu ra</string>
@@ -2102,7 +2109,6 @@
     <string name="player_video_settings_contrast">Độ tương phản</string>
     <string name="player_video_settings_saturation">Độ bão hòa</string>
     <string name="player_video_settings_gamma">Gamma</string>
-    <!-- iOS video output presets -->
     <string name="player_ios_preset_native_edr_label">EDR gốc</string>
     <string name="player_ios_preset_native_edr_desc">Tốt nhất cho iPhone và iPad có hỗ trợ HDR</string>
     <string name="player_ios_preset_sdr_tone_mapped_label">Ánh xạ tông màu sang SDR</string>
@@ -2112,7 +2118,6 @@
     <string name="player_ios_preset_custom_label">Tuỳ chỉnh</string>
     <string name="player_ios_preset_custom_desc">Sử dụng các giá trị nâng cao bên dưới</string>
     <string name="player_ios_hardware_decoder_off">Tắt</string>
-    <!-- Playback settings iOS video output -->
     <string name="settings_playback_ios_video_output">ĐẦU RA VIDEO TRÊN iOS</string>
     <string name="settings_playback_ios_hardware_decoder">Bộ giải mã phần cứng</string>
     <string name="settings_playback_ios_extended_dynamic_range">Dải tương phản động mở rộng</string>
@@ -2121,13 +2126,11 @@
     <string name="settings_playback_ios_display_color_hint_desc">Để mpv tự động hướng tới không gian màu của màn hình đang hoạt động theo mặc định</string>
     <string name="settings_playback_ios_target_primaries">Không gian màu mục tiêu</string>
     <string name="settings_playback_ios_target_transfer">Hàm truyền mục tiêu</string>
-    <!-- Playback settings iOS audio output -->
     <string name="settings_playback_ios_audio_output_section">ĐẦU RA ÂM THANH TRÊN iOS</string>
     <string name="settings_playback_ios_audio_output">Đầu ra âm thanh</string>
     <string name="settings_playback_ios_audio_output_auto_desc">Dùng AudioUnit khi đầu ra AVFoundation tạm thời bị tắt.</string>
     <string name="settings_playback_ios_audio_output_avfoundation_desc">Hỗ trợ thử nghiệm cho Âm thanh Không gian và đầu ra đa kênh.</string>
     <string name="settings_playback_ios_audio_output_audiounit_desc">Dùng đầu ra AudioUnit cũ</string>
-    <!-- Debrid Result Management section -->
     <string name="settings_debrid_section_result_management">QUẢN LÝ KẾT QUẢ</string>
     <string name="settings_debrid_max_results">Số kết quả tối đa</string>
     <string name="settings_debrid_max_results_desc">Giới hạn số kết quả hiển thị.</string>
@@ -2139,83 +2142,69 @@
     <string name="settings_debrid_per_quality_limit_desc">Giới hạn các kết quả BluRay, WEB-DL và REMUX bị trùng lặp sau khi sắp xếp</string>
     <string name="settings_debrid_size_range">Khoảng dung lượng</string>
     <string name="settings_debrid_size_range_desc">Lọc kết quả theo dung lượng tệp</string>
-    <!-- Debrid misc -->
     <string name="settings_debrid_learn_more">Tìm hiểu thêm</string>
     <string name="settings_debrid_template_default_format">Định dạng mặc định</string>
     <string name="settings_debrid_template_original_format">Định dạng gốc</string>
     <string name="settings_debrid_release_groups_hint">Nhập mỗi nhóm trên một dòng</string>
-    <!-- Debrid sort profiles -->
     <string name="settings_debrid_sort_original">Thứ tự gốc</string>
     <string name="settings_debrid_sort_best_quality">Chất lượng cao nhất trước</string>
     <string name="settings_debrid_sort_largest">Lớn nhất trước</string>
     <string name="settings_debrid_sort_smallest">Nhỏ nhất trước</string>
     <string name="settings_debrid_sort_best_audio">Âm thanh tốt nhất trước</string>
     <string name="settings_debrid_sort_language">Ngôn ngữ trước</string>
-    <!-- Debrid selection labels -->
     <string name="settings_debrid_selection_any">Tất cả</string>
     <string name="settings_debrid_selection_count">Đã chọn %1$d</string>
-    <!-- Debrid result count labels -->
     <string name="settings_debrid_results_all">Tất cả kết quả</string>
     <string name="settings_debrid_results_count">%1$d kết quả</string>
-    <!-- Debrid size range labels -->
     <string name="settings_debrid_size_up_to">Lên đến %1$dGB</string>
     <string name="settings_debrid_size_min">Từ %1$dGB trở lên</string>
     <string name="settings_debrid_size_range_value">%1$d–%2$dGB</string>
-    <!-- Debrid rule rows: resolutions -->
     <string name="settings_debrid_rule_preferred_resolutions">Độ phân giải ưu tiên</string>
     <string name="settings_debrid_rule_preferred_resolutions_desc">Ưu tiên sắp xếp các độ phân giải đã chọn theo thứ tự mặc định</string>
     <string name="settings_debrid_rule_required_resolutions">Độ phân giải bắt buộc</string>
     <string name="settings_debrid_rule_required_resolutions_desc">Chỉ hiển thị các độ phân giải đã chọn</string>
     <string name="settings_debrid_rule_excluded_resolutions">Độ phân giải loại trừ</string>
     <string name="settings_debrid_rule_excluded_resolutions_desc">Ẩn các độ phân giải đã chọn</string>
-    <!-- Debrid rule rows: qualities -->
     <string name="settings_debrid_rule_preferred_qualities">Chất lượng ưu tiên</string>
     <string name="settings_debrid_rule_preferred_qualities_desc">Ưu tiên sắp xếp các chất lượng đã chọn theo thứ tự mặc định</string>
     <string name="settings_debrid_rule_required_qualities">Chất lượng bắt buộc</string>
     <string name="settings_debrid_rule_required_qualities_desc">Chỉ hiển thị các chất lượng đã chọn</string>
     <string name="settings_debrid_rule_excluded_qualities">Chất lượng loại trừ</string>
     <string name="settings_debrid_rule_excluded_qualities_desc">Ẩn các chất lượng đã chọn</string>
-    <!-- Debrid rule rows: visual tags -->
     <string name="settings_debrid_rule_preferred_visual_tags">Nhãn hình ảnh ưu tiên</string>
     <string name="settings_debrid_rule_preferred_visual_tags_desc">Ưu tiên sắp xếp các thẻ như Dolby Vision, HDR, 10-bit, IMAX và các thẻ tương tự</string>
     <string name="settings_debrid_rule_required_visual_tags">Nhãn hình ảnh bắt buộc</string>
     <string name="settings_debrid_rule_required_visual_tags_desc">Chỉ hiển thị kết quả có các thẻ như Dolby Vision, HDR, 10-bit, IMAX, SDR và các thẻ tương tự</string>
     <string name="settings_debrid_rule_excluded_visual_tags">Nhãn hình ảnh loại trừ</string>
     <string name="settings_debrid_rule_excluded_visual_tags_desc">Ẩn các kết quả có thẻ như Dolby Vision, HDR, 10-bit, 3D và các thẻ tương tự</string>
-    <!-- Debrid rule rows: audio tags -->
     <string name="settings_debrid_rule_preferred_audio_tags">Nhãn âm thanh ưu tiên</string>
     <string name="settings_debrid_rule_preferred_audio_tags_desc">Ưu tiên sắp xếp các thẻ như Atmos, TrueHD, DTS, AAC và các thẻ tương tự</string>
     <string name="settings_debrid_rule_required_audio_tags">Nhãn âm thanh bắt buộc</string>
     <string name="settings_debrid_rule_required_audio_tags_desc">Chỉ hiển thị kết quả có các thẻ như Atmos, TrueHD, DTS và AAC và các thẻ tương tự</string>
     <string name="settings_debrid_rule_excluded_audio_tags">Nhãn âm thanh loại trừ</string>
     <string name="settings_debrid_rule_excluded_audio_tags_desc">Ẩn các kết quả có thẻ âm thanh đã chọn</string>
-    <!-- Debrid rule rows: channels -->
     <string name="settings_debrid_rule_preferred_channels">Kênh ưu tiên</string>
     <string name="settings_debrid_rule_preferred_channels_desc">Ưu tiên sắp xếp các kênh âm thanh đã chọn</string>
     <string name="settings_debrid_rule_required_channels">Kênh bắt buộc</string>
     <string name="settings_debrid_rule_required_channels_desc">Chỉ hiển thị các kênh âm thanh đã chọn</string>
     <string name="settings_debrid_rule_excluded_channels">Kênh loại trừ</string>
     <string name="settings_debrid_rule_excluded_channels_desc">Ẩn các kênh âm thanh đã chọn</string>
-    <!-- Debrid rule rows: encodes -->
     <string name="settings_debrid_rule_preferred_encodes">Bản mã hóa ưu tiên</string>
     <string name="settings_debrid_rule_preferred_encodes_desc">Ưu tiên sắp xếp các bản mã hóa như AV1, HEVC, AVC và các bản mã hóa tương tự</string>
     <string name="settings_debrid_rule_required_encodes">Bản mã hóa bắt buộc</string>
     <string name="settings_debrid_rule_required_encodes_desc">Chỉ hiển thị kết quả có bản mã hóa như AV1, HEVC và AVC và các bản mã hóa tương tự</string>
     <string name="settings_debrid_rule_excluded_encodes">Bản mã hóa loại trừ</string>
     <string name="settings_debrid_rule_excluded_encodes_desc">Ẩn các bản mã hóa đã chọn</string>
-    <!-- Debrid rule rows: languages -->
     <string name="settings_debrid_rule_preferred_languages">Ngôn ngữ ưu tiên</string>
     <string name="settings_debrid_rule_preferred_languages_desc">Ưu tiên sắp xếp các ngôn ngữ âm thanh đã chọn</string>
     <string name="settings_debrid_rule_required_languages">Ngôn ngữ bắt buộc</string>
     <string name="settings_debrid_rule_required_languages_desc">Chỉ hiển thị kết quả có các ngôn ngữ đã chọn</string>
     <string name="settings_debrid_rule_excluded_languages">Ngôn ngữ loại trừ</string>
     <string name="settings_debrid_rule_excluded_languages_desc">Ẩn các kết quả nếu tất cả ngôn ngữ đều thuộc danh sách loại trừ</string>
-    <!-- Debrid rule rows: release groups -->
     <string name="settings_debrid_rule_required_release_groups">Nhóm phát hành bắt buộc</string>
     <string name="settings_debrid_rule_required_release_groups_desc">Chỉ hiển thị các nhóm phát hành đã chọn</string>
     <string name="settings_debrid_rule_excluded_release_groups">Nhóm phát hành loại trừ</string>
     <string name="settings_debrid_rule_excluded_release_groups_desc">Ẩn các nhóm phát hành đã chọn</string>
-    <!-- Submit intro/recap/outro dialog -->
     <string name="submit_intro_title">Gửi mốc thời gian</string>
     <string name="submit_intro_segment_type">LOẠI PHÂN ĐOẠN</string>
     <string name="submit_intro_segment_intro">Giới thiệu</string>
@@ -2225,31 +2214,24 @@
     <string name="submit_intro_end_time">THỜI ĐIỂM KẾT THÚC (MM:SS)</string>
     <string name="submit_intro_submit">Gửi</string>
     <string name="submit_intro_capture">Đánh dấu</string>
-    <!-- iOS advanced playback -->
     <string name="settings_playback_ios_hw_decoder_dialog">Bộ giải mã phần cứng</string>
     <string name="settings_playback_ios_audio_output_dialog">Đầu ra âm thanh</string>
     <string name="settings_playback_ios_target_primaries_dialog">Không gian màu mục tiêu</string>
     <string name="settings_playback_ios_target_transfer_dialog">Hàm truyền mục tiêu</string>
-    <!-- Collection editor -->
     <string name="collections_editor_resolved_trakt_list">Danh sách Trakt đã xác thực</string>
     <string name="collections_editor_tmdb_discover">Khám phá TMDB</string>
     <string name="collections_editor_watch_region_placeholder">US, KR, JP, IN</string>
-    <!-- Collection editor error messages -->
     <string name="collections_editor_trakt_input_required">Nhập tên, URL hoặc ID danh sách Trakt</string>
     <string name="collections_editor_tmdb_invalid_id_error">Nhập ID hoặc URL TMDB hợp lệ</string>
     <string name="collections_editor_tmdb_load_error">Không thể tải nguồn TMDB</string>
     <string name="collections_editor_trakt_id_url_required">Nhập ID hoặc URL danh sách Trakt</string>
     <string name="collections_editor_trakt_load_error">Không thể tải danh sách Trakt</string>
-    <!-- Collection editor TMDB country chips -->
     <string name="collections_editor_tmdb_country_ca">Canada</string>
     <string name="collections_editor_tmdb_country_au">Úc</string>
     <string name="collections_editor_tmdb_country_de">Đức</string>
-    <!-- Collection editor media type suffixes (appended to source titles) -->
     <string name="collections_editor_media_movies_suffix">Phim</string>
     <string name="collections_editor_media_series_suffix">Loạt phim</string>
-    <!-- Cloud library -->
     <string name="cloud_library_playback_disabled">Thư viện đám mây đang tắt</string>
-    <!-- IntroDB settings -->
     <string name="settings_playback_introdb_invalid_api_key">Mã khóa API không hợp lệ hoặc không thể kết nối</string>
     <string name="addons_manifest_missing_field">Tệp kê khai thiếu \"%1$s\"</string>
     <string name="collections_editor_tmdb_collection_title_format">Bộ sưu tập TMDB %1$s</string>
@@ -2373,7 +2355,6 @@
     <string name="updates_channel_beta_description">Các bản cập nhật sớm có thể chứa lỗi, làm hỏng một số tính năng hoặc hoạt động không như mong đợi.</string>
     <string name="updates_waiting_for_stable">Bạn sẽ nhận được bản phát hành ổn định tiếp theo khi có sẵn</string>
     <string name="updates_release_missing_title">Bản phát hành không có tên hoặc thẻ</string>
-    <!-- Continue Watching air date display -->
     <string name="cw_airs_date">Phát sóng %1$s</string>
     <string name="cw_airs_today">Phát sóng hôm nay</string>
     <string name="cw_airs_tomorrow">Phát sóng ngày mai</string>
@@ -2390,7 +2371,6 @@
     </plurals>
     <string name="cw_new_episode">Tập mới</string>
     <string name="cw_new_season">Mùa mới</string>
-    <!-- Pass 4 — platform stubs and dynamic title fallbacks -->
     <string name="collections_editor_trakt_list_title_format">Danh sách Trakt %1$s</string>
     <string name="external_player_android_system">Trình phát mặc định của Android</string>
     <string name="p2p_consent_title">Phát luồng P2P</string>
@@ -2411,6 +2391,8 @@
     <string name="settings_p2p_profile_balanced_description">Cân bằng được khuyến nghị giữa tốc độ khởi động và độ ổn định kết nối</string>
     <string name="settings_p2p_profile_fast_description">Sử dụng nhiều kết nối người dùng ngang hàng hơn cho torrent khó tải hoặc có bitrate cao</string>
     <string name="settings_p2p_cache_size_title">Dung lượng bộ nhớ đệm torrent</string>
+    <string name="settings_p2p_cache_memory_only">Chỉ bộ nhớ</string>
+    <string name="settings_p2p_cache_memory_only_description">Dữ liệu torrent chỉ giữ trên RAM và không bao giờ ghi vào bộ nhớ lưu trữ. Tua ngược sẽ phải tải xuống lại.</string>
     <string name="settings_p2p_cache_none">Không có bộ nhớ đệm vĩnh viễn</string>
     <string name="settings_p2p_cache_2_gb">2 GB</string>
     <string name="settings_p2p_cache_5_gb">5 GB</string>
@@ -2434,7 +2416,6 @@
     <string name="player_torrent_loading_status">%1$s đã tải xuống · %2$s · %3$s</string>
     <string name="player_error_failed_start_torrent">Không thể khởi động torrent: %1$s</string>
     <string name="player_error_torrent">Lỗi torrent: %1$s</string>
-    <!-- Person & TMDB entity detail (pass7) -->
     <string name="person_detail_born">Ngày sinh</string>
     <string name="person_detail_place_of_birth">Nơi sinh</string>
     <string name="person_detail_credits">Danh đề</string>
@@ -2595,8 +2576,37 @@
     <string name="subtitle_shadow_size">Kích thước bóng</string>
     <string name="subtitle_outline_width">Độ rộng viền</string>
     <string name="subtitle_reset_appearance">Đặt lại giao diện</string>
-
-    <!-- NuvioMobile-Fast custom Vietnamese strings -->
+    <string name="player_android_libmpv_output_gpu_next_desc">Trình kết xuất libmpv hiện đại với xử lý chất lượng cao hơn.</string>
+    <string name="player_android_libmpv_output_gpu_desc">Trình kết xuất tương thích cho thiết bị gặp sự cố với GPU next.</string>
+    <string name="calendar_title">Lịch phát sóng</string>
+    <string name="calendar_today">Hôm nay</string>
+    <string name="calendar_tomorrow">Ngày mai</string>
+    <string name="calendar_yesterday">Hôm qua</string>
+    <string name="calendar_updating">Đang cập nhật…</string>
+    <string name="calendar_empty_title">Không có tập sắp phát sóng</string>
+    <string name="calendar_empty_subtitle">Các tập mới của phim bộ trong thư viện và những phim bạn đang xem sẽ hiển thị tại đây</string>
+    <string name="calendar_view_month">Tháng</string>
+    <string name="calendar_view_agenda">Lịch trình</string>
+    <string name="calendar_previous_month">Tháng trước</string>
+    <string name="calendar_next_month">Tháng sau</string>
+    <string name="calendar_day_empty">Không có lịch phát sóng</string>
+    <string name="calendar_aired">Đã phát sóng</string>
+    <string name="calendar_upcoming">Sắp phát sóng</string>
+    <string name="calendar_premiere">Công chiếu</string>
+    <string name="calendar_next_airing">Tiếp theo: %1$s</string>
+    <string name="cw_premiere">Công chiếu</string>
+    <string name="cw_premiere_date">Công chiếu %1$s</string>
+    <string name="cw_premiere_today">Công chiếu hôm nay</string>
+    <string name="cw_premiere_tomorrow">Công chiếu ngày mai</string>
+    <string name="settings_continue_watching_blur_calendar_title">Làm mờ tập chưa xem trong Lịch</string>
+    <string name="settings_continue_watching_calendar_only_description">Thẻ áp phích không hiển thị ảnh thu nhỏ của tập phim, nên tùy chọn này chỉ áp dụng cho lịch phát sóng.</string>
+    <string name="settings_continue_watching_use_episode_thumbnails_calendar_title">Ưu tiên ảnh thu nhỏ của tập trong Lịch</string>
+    <plurals name="calendar_episode_count">
+        <item quantity="other">%1$d tập</item>
+    </plurals>
+    <plurals name="cw_premiere_in_days">
+        <item quantity="other">Công chiếu sau %1$d ngày</item>
+    </plurals>
     <string name="settings_stream_search_title">Thanh tìm kiếm</string>
     <string name="settings_stream_search_description">Hiển thị ô lọc phía trên danh sách luồng để tìm theo ngôn ngữ, chất lượng, codec hoặc nhóm phát hành.</string>
     <string name="streams_search_placeholder">Lọc luồng phát</string>
@@ -2722,34 +2732,6 @@
     <string name="compose_player_rotate_landscape">Xoay ngang</string>
     <string name="subtitle_font_phimmoi">Phim Mới (Phimmoi)</string>
     <string name="subtitle_font_oswald">Oswald</string>
-
-    <!-- Upstream 2026-12-02: Audio Night Mode & P2P Memory-Only Cache -->
-    <string name="compose_player_night_mode">Chế độ ban đêm</string>
-    <string name="settings_p2p_cache_memory_only">Chỉ bộ nhớ</string>
-    <string name="settings_p2p_cache_memory_only_description">Dữ liệu torrent chỉ giữ trên RAM và không bao giờ ghi vào bộ nhớ lưu trữ. Tua ngược sẽ phải tải xuống lại.</string>
-    <string name="settings_playback_night_mode">Chế độ ban đêm</string>
-    <string name="settings_playback_night_mode_description">Tăng âm lượng lời thoại và các âm thanh nhỏ để bạn có thể giữ mức âm lượng thấp. Hoạt động với ExoPlayer.</string>
-    <string name="settings_playback_night_mode_light">Nhẹ</string>
-    <string name="settings_playback_night_mode_light_desc">Tăng nhẹ, tối đa +6 dB</string>
-    <string name="settings_playback_night_mode_medium">Trung bình</string>
-    <string name="settings_playback_night_mode_medium_desc">Tăng rõ lời thoại, tối đa +10 dB</string>
-    <string name="settings_playback_night_mode_off">Tắt</string>
-    <string name="settings_playback_night_mode_strong">Mạnh</string>
-    <string name="settings_playback_night_mode_strong_desc">Tối đa +15 dB, phù hợp để xem vào ban đêm với âm lượng thấp</string>
-
-    <!-- Upstream 2026-12-03: Still Watching, Gold Icon, Follow Addons Order & Preferred Subtitle Guard -->
-    <string name="player_still_watching_title">Bạn vẫn đang xem chứ?</string>
-    <string name="player_still_watching_countdown">Tự dừng sau %1$d giây</string>
-    <string name="player_still_watching_exit">Thoát</string>
-    <string name="settings_playback_still_watching">Hỏi "Bạn vẫn đang xem chứ?"</string>
-    <string name="settings_playback_still_watching_description">Hiển thị lời nhắc sau khi tự động phát liên tiếp nhiều tập.</string>
-    <string name="settings_playback_still_watching_threshold">Ngưỡng số tập liên tiếp</string>
-    <string name="settings_appearance_app_icon_gold">Vàng kim</string>
-    <string name="settings_homescreen_follow_addons_order">Theo thứ tự Addons</string>
-    <string name="settings_homescreen_follow_addons_order_description">Danh mục tuân theo thứ tự Addons và manifest của từng addon. Bạn vẫn có thể di chuyển các bộ sưu tập giữa các addons.</string>
-    <string name="settings_playback_subtitle_show_preferred_only_needs_language">Hãy chọn ngôn ngữ phụ đề chính hoặc phụ trước.</string>
-
-    <!-- Fast Search Addon Settings -->
     <string name="compose_settings_page_search">Tìm kiếm</string>
     <string name="settings_content_discovery_search_sources">Nguồn Addon tìm kiếm</string>
     <string name="settings_content_discovery_search_sources_description">Chọn các addon tham gia tìm kiếm từ khóa mà không tắt addon hay tính năng khác.</string>
