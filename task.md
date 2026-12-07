@@ -1,10 +1,22 @@
 # Task Management: NuvioMobile Fast
 
-## 📋 Trạng thái Hiện tại: ĐÃ HOÀN TẤT 100% (`PLAN-merge-upstream-20261206` - Merged via `4d5eebaed`)
+## 📋 Trạng thái Hiện tại: ĐÃ LẬP KẾ HOẠCH (`PLAN-merge-upstream-20261207` — Chờ phê duyệt thực thi)
 
 ---
 
-### ✅ Đợt công việc Mới: Đồng bộ Upstream `9000000/NuvioMobile` (`03/12/2026` ➔ `06/12/2026`) — HOÀN TẤT 100%
+### 🆕 Đợt công việc Mới: Đồng bộ Upstream `9000000/NuvioMobile` (`02/12/2026` ➔ `07/12/2026`) — CHỜ THỰC THI
+*Kế hoạch chi tiết: [`PLAN-merge-upstream-20261207.md`](file:///f:/MyGithub/NuvioMobile-Fast/PLAN-merge-upstream-20261207.md) | Merge Base: `c03674b00` (đã gồm toàn bộ `02/12`–`06/12`) ➔ Upstream HEAD: `4d1dbf79c` (40 commits / 74 files)*
+
+- [ ] **TASK-SYNC-261207-01** (`git-specialist`): Commit kế hoạch `PLAN-merge-upstream-20261207.md` & `task.md`, tạo nhánh sao lưu `backup/pre-upstream-merge-20261207` và chuyển sang nhánh làm việc `merge/upstream-20261207`.
+- [ ] **TASK-SYNC-261207-02** (`backend-specialist`): Chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite`, giải quyết Hard Conflict `PlayerNextEpisodeAutoPlay.kt` (giữ `shouldTriggerNextEpisodePreload` + cửa sổ 10 phút của Fast và tích hợp điều kiện `postCreditsSkipStartMs` của PR #2928), bổ sung unit test trong `NextEpisodeAutoPlaySelectionTest.kt`.
+- [ ] **TASK-SYNC-261207-03** (`frontend-specialist`): Thực thi Smart XML Merge bằng Python AST cho `values-vi/strings.xml` (nền Upstream `2.577` strings / `9` plurals + giữ bản dịch đầy đủ Fast cho `settings_advanced_clear_cw_cache_subtitle` + ghép trọn `140` keys độc quyền Fast ➔ `2.717` strings, `9` plurals, `0` dupes, `0` missing vs `values/strings.xml`).
+- [ ] **TASK-SYNC-261207-04** (`quality-inspector`): Rà soát 4 file auto-merged (`values/strings.xml`, `MetaDetailsModels.kt`, `HomeScreen.kt`, `SettingsScreen.kt`), xác minh chuyển `HeroTrailerPlayerSurface.android.kt` / `LetterboxSampler.kt` sang `androidMain` sạch trùng lặp, xác nhận `Version.xcconfig` (`1.3.5 / 181`) & toàn bộ tùy chỉnh Fast nguyên vẹn, chạy `git diff --cached --check`.
+- [ ] **TASK-SYNC-261207-05** (`test-engineer`): Chạy toàn bộ `:composeApp:testAndroidHostTest "-Pnuvio.android.distribution=full" --console=plain` (`0 failures, 0 errors`) và biên dịch `:androidApp:assembleFullDebug "-Pnuvio.android.distribution=full" --console=plain` (`BUILD SUCCESSFUL`).
+- [ ] **TASK-SYNC-261207-06** (`orchestrator`): Commit merge chuẩn hóa trên `merge/upstream-20261207`, cập nhật `task.md` & `PLAN-merge-upstream-20261207.md`, fast-forward vào `main` và xuất báo cáo nghiệm thu chi tiết.
+
+---
+
+### ✅ Đợt công việc Trước: Đồng bộ Upstream `9000000/NuvioMobile` (`03/12/2026` ➔ `06/12/2026`) — HOÀN TẤT 100%
 *Kế hoạch chi tiết: [`PLAN-merge-upstream-20261206.md`](file:///f:/MyGithub/NuvioMobile-Fast/PLAN-merge-upstream-20261206.md) | Merge Base: `228e1fab9` ➔ Upstream HEAD: `c03674b00` (67 commits / 137 files) | Merge Commit: `4d5eebaed`*
 
 - [x] **TASK-SYNC-261206-01** (`git-specialist`): Đã commit kế hoạch (`a99c86c39`), tạo nhánh sao lưu `backup/pre-upstream-merge-20261206` và chuyển sang nhánh làm việc `merge/upstream-20261206`.
