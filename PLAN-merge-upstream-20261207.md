@@ -1,9 +1,9 @@
 # Kế hoạch Chiến lược: Đồng bộ Commit mới nhất từ `9000000/NuvioMobile` (`02/12/2026` ➔ `07/12/2026`)
 
 > **Mã kế hoạch**: `PLAN-merge-upstream-20261207`  
-> **Trạng thái**: SẴN SÀNG THỰC THI (Chờ phê duyệt)  
-> **Người lập**: Agent mon  
-> **Ngày lập**: 07/12/2026  
+> **Trạng thái**: HOÀN TẤT 100% (Merged into `main` via `d6c60a67d`)  
+> **Người lập & thực thi**: Agent mon  
+> **Ngày hoàn tất**: 07/12/2026  
 > **Nguồn upstream**: `https://github.com/9000000/NuvioMobile.git` (Remote: `nuvio-src`, Nhánh: `cmp-rewrite`)  
 > **Nhánh đích**: `main` (Remote: `origin`, `https://github.com/9000000/NuvioMobile-Fast.git`)  
 > **Điểm cơ sở (Merge Base)**: `c03674b00` (`2026-12-04`, `chore(store): publish 1.1.0-beta.5` — toàn bộ commit từ `02/12/2026` đến `06/12/2026` đã được đồng bộ đầy đủ vào `main` qua 3 đợt `fddfcc967`, `ed1fa224f`, `4d5eebaed`)  
@@ -106,13 +106,13 @@ Dựa trên kết quả dry-run trực tiếp từ `git merge-tree --write-tree 
 
 ## 🛡️ 6. Checklist Bảo toàn 100% Tùy chỉnh Độc quyền của `NuvioMobile-Fast`
 
-- [ ] **Tài liệu & GitHub Pages mới nhất (`c1f5fed80`..`2fbc901ad`)**: `PRIVACY.md`, `README.md` (fork details & Trakt notice), `docs/privacy/index.html`, `docs/auth/trakt/index.html`, `.github/workflows/pages.yml`, `Version.xcconfig` (`1.3.5` / `181`).
-- [ ] **Next Episode Source Matching (`54f70a8c6`)**: `NextEpisodeSourceMatcher.kt`, `PlayerNextEpisodeAutoPlay.kt` (đã hợp nhất thêm `postCreditsSkipStartMs`), `PlayerScreenRuntimeSourceFallback.kt`, `StreamAutoPlaySelector.kt`, và bộ test (`NextEpisodeSourceMatcherTest`, `NextEpisodeAutoPlaySelectionTest`, `PlayerSourceFallbackTest`).
-- [ ] **Search Addon Settings (`54f70a8c6`)**: `SearchSettingsRepository.kt`, `SearchSettingsStorage.*`, `SearchSettingsPage.kt`, `ContentDiscoverySettingsPage.kt`, `SearchRepository.kt`, `SearchScreen.kt`, `SearchSettingsRepositoryTest`, `SearchSettingsPreferencesTest`.
-- [ ] **Live TV & DRM**: `LiveTvScreen`, `LiveTvSettingsPage`, `LiveTvRepository`, `PlayerLiveChannelsPanel`, `AndroidPlayerDrmHelper` (`drmType`/`drmKey`), `ClearKeyDrmUtil`.
-- [ ] **TorrServer & P2P**: `TorrServerSettingsPage`, `TorrentFilePickerDialog`, `switchToTorrServerStream`, `switchToTorrServerEpisodeStream`, `prepareTorrServerFilePicker`, `UsenetPlayback.release(activeSourceUrl)`, bỏ `P2pConsentDialog`, đơn vị tốc độ `Mbps`/`Kbps`/`bps`.
-- [ ] **TTS Offline toàn diện**: Google Speech + Piper ONNX (`PiperModelManager.android.kt`) + Timing Sync + Phiên âm `tts_en_vi_dict.tsv` + ẩn phụ đề ExoPlayer/libmpv + 9 test suites TTS.
-- [ ] **Giao diện, Cấu hình & Tài nguyên Fast**: `LastSelectedStreamStore`, `lowEndModeEnabled`, nút `+ Thêm phụ đề` trong `SubtitleModal`, Font `PhimMoi`/`Oswald`, range viền `1..10`, `com.nuvio.fast`, `RenameReleaseApksTask`, `store.json`, Trakt PKCE / Simkl OAuth V2, `IPv4FirstDns`, toàn bộ **140 chuỗi tiếng Việt độc quyền**.
+- [x] **Tài liệu & GitHub Pages mới nhất (`c1f5fed80`..`2fbc901ad`)**: `PRIVACY.md`, `README.md` (fork details & Trakt notice), `docs/privacy/index.html`, `docs/auth/trakt/index.html`, `.github/workflows/pages.yml`, `Version.xcconfig` (`1.3.5` / `181`).
+- [x] **Next Episode Source Matching (`54f70a8c6`)**: `NextEpisodeSourceMatcher.kt`, `PlayerNextEpisodeAutoPlay.kt` (đã hợp nhất thêm `postCreditsSkipStartMs`), `PlayerScreenRuntimeSourceFallback.kt`, `StreamAutoPlaySelector.kt`, và bộ test (`NextEpisodeSourceMatcherTest`, `NextEpisodeAutoPlaySelectionTest`, `PlayerSourceFallbackTest`).
+- [x] **Search Addon Settings (`54f70a8c6`)**: `SearchSettingsRepository.kt`, `SearchSettingsStorage.*`, `SearchSettingsPage.kt`, `ContentDiscoverySettingsPage.kt`, `SearchRepository.kt`, `SearchScreen.kt`, `SearchSettingsRepositoryTest`, `SearchSettingsPreferencesTest`.
+- [x] **Live TV & DRM**: `LiveTvScreen`, `LiveTvSettingsPage`, `LiveTvRepository`, `PlayerLiveChannelsPanel`, `AndroidPlayerDrmHelper` (`drmType`/`drmKey`), `ClearKeyDrmUtil`.
+- [x] **TorrServer & P2P**: `TorrServerSettingsPage`, `TorrentFilePickerDialog`, `switchToTorrServerStream`, `switchToTorrServerEpisodeStream`, `prepareTorrServerFilePicker`, `UsenetPlayback.release(activeSourceUrl)`, bỏ `P2pConsentDialog`, đơn vị tốc độ `Mbps`/`Kbps`/`bps`.
+- [x] **TTS Offline toàn diện**: Google Speech + Piper ONNX (`PiperModelManager.android.kt`) + Timing Sync + Phiên âm `tts_en_vi_dict.tsv` + ẩn phụ đề ExoPlayer/libmpv + 9 test suites TTS.
+- [x] **Giao diện, Cấu hình & Tài nguyên Fast**: `LastSelectedStreamStore`, `lowEndModeEnabled`, nút `+ Thêm phụ đề` trong `SubtitleModal`, Font `PhimMoi`/`Oswald`, range viền `1..10`, `com.nuvio.fast`, `RenameReleaseApksTask`, `store.json`, Trakt PKCE / Simkl OAuth V2, `IPv4FirstDns`, toàn bộ **140 chuỗi tiếng Việt độc quyền**.
 
 ---
 
@@ -129,37 +129,35 @@ flowchart LR
 
 ### 🔹 Task 1 (`TASK-SYNC-261207-01`): Chuẩn bị An toàn, Backup & Nhánh Tác chiến
 **Phụ trách**: `git-specialist`
-- [ ] Commit kế hoạch `PLAN-merge-upstream-20261207.md` và cập nhật `task.md` trên `main`.
-- [ ] Tạo nhánh sao lưu `backup/pre-upstream-merge-20261207` tại đỉnh `main` hiện tại.
-- [ ] Tạo và chuyển sang nhánh làm việc `merge/upstream-20261207`.
+- [x] Commit kế hoạch `PLAN-merge-upstream-20261207.md` & `task.md` (`a05884e7e`), tạo nhánh sao lưu `backup/pre-upstream-merge-20261207` và chuyển sang nhánh làm việc `merge/upstream-20261207`.
 
 ### 🔹 Task 2 (`TASK-SYNC-261207-02`): Thực thi Merge & Giải quyết Conflict `PlayerNextEpisodeAutoPlay.kt`
 **Phụ trách**: `backend-specialist`
-- [ ] Chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite`.
-- [ ] Giải quyết conflict trong `PlayerNextEpisodeAutoPlay.kt`: giữ nguyên lệnh gọi `shouldTriggerNextEpisodePreload(...)` ở `isAtNextEpisodeThreshold()` và bổ sung điều kiện `postCreditsSkipStartMs` / `shouldPreloadByPostCreditsSkip` (PR #2928) vào bên trong `shouldTriggerNextEpisodePreload(...)` với `NEXT_EPISODE_PRELOAD_LEAD_MS`.
-- [ ] Bổ sung unit test trong `NextEpisodeAutoPlaySelectionTest.kt` xác nhận `shouldTriggerNextEpisodePreload` kích hoạt sớm 10 phút trước điểm post-credits skip.
+- [x] Chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite`.
+- [x] Giải quyết conflict trong `PlayerNextEpisodeAutoPlay.kt`: giữ nguyên lệnh gọi `shouldTriggerNextEpisodePreload(...)` ở `isAtNextEpisodeThreshold()` và bổ sung điều kiện `postCreditsSkipStartMs` / `shouldPreloadByPostCreditsSkip` (PR #2928) vào bên trong `shouldTriggerNextEpisodePreload(...)` với `NEXT_EPISODE_PRELOAD_LEAD_MS`.
+- [x] Bổ sung unit test trong `NextEpisodeAutoPlaySelectionTest.kt` (`10/10` PASS).
 
 ### 🔹 Task 3 (`TASK-SYNC-261207-03`): Smart XML Merge cho `values-vi/strings.xml` & Kiểm định AST
 **Phụ trách**: `frontend-specialist`
-- [ ] Thực thi Smart XML Merge bằng Python AST trên `values-vi/strings.xml`: lấy nền Upstream mới nhất (`2.577` strings, `9` plurals), giữ lại bản dịch đầy đủ của Fast cho `settings_advanced_clear_cw_cache_subtitle`, và ghép trọn **140 keys độc quyền Fast**.
-- [ ] Kiểm định AST toàn bộ `values/strings.xml` và `values-vi/strings.xml`: đúng **2.717 strings, 9 plurals**, `0` duplicate keys, `0` missing keys giữa EN và VI, `0` extra keys, `0` conflict markers.
+- [x] Thực thi Smart XML Merge bằng Python AST trên `values-vi/strings.xml`: lấy nền Upstream mới nhất (`2.577` strings, `9` plurals), giữ lại bản dịch đầy đủ của Fast cho `settings_advanced_clear_cw_cache_subtitle`, và ghép trọn **140 keys độc quyền Fast**.
+- [x] Kiểm định AST toàn bộ `values/strings.xml` và `values-vi/strings.xml`: đúng **2.717 strings, 9 plurals**, `0` duplicate keys, `0` missing keys giữa EN và VI, `0` extra keys, `0` conflict markers.
 
 ### 🔹 Task 4 (`TASK-SYNC-261207-04`): Rà soát 4 File Auto-Merged, Move Source Set & Kiểm tra Định dạng
 **Phụ trách**: `quality-inspector`
-- [ ] Rà soát 4 file auto-merged (`values/strings.xml`, `MetaDetailsModels.kt`, `HomeScreen.kt`, `SettingsScreen.kt`) và xác nhận chuyển `HeroTrailerPlayerSurface.android.kt` / `LetterboxSampler.kt` sang `androidMain` không để sót file trùng ở `androidFull`/`androidPlaystore`.
-- [ ] Xác nhận `AppFeaturePolicy.android.kt` (`androidFull`) giữ `youTubeTrailerPlaybackEnabled = true` và `Version.xcconfig` giữ nguyên `1.3.5 (181)`.
-- [ ] Chạy `git diff --cached --check`, xác minh `0` conflict markers và đánh dấu trọn vẹn Checklist Mục 6.
+- [x] Rà soát 4 file auto-merged (`values/strings.xml`, `MetaDetailsModels.kt`, `HomeScreen.kt`, `SettingsScreen.kt`) và xác nhận chuyển `HeroTrailerPlayerSurface.android.kt` / `LetterboxSampler.kt` sang `androidMain` sạch trùng lặp.
+- [x] Xác nhận `AppFeaturePolicy.android.kt` (`androidFull`) giữ `youTubeTrailerPlaybackEnabled = true` và `Version.xcconfig` giữ nguyên `1.3.5 (181)`.
+- [x] Chạy `git diff --cached --check` sạch, xác minh `0` conflict markers và đánh dấu trọn vẹn Checklist Mục 6.
 
 ### 🔹 Task 5 (`TASK-SYNC-261207-05`): Kiểm thử Tự động Toàn diện & Biên dịch Android Full Debug
 **Phụ trách**: `test-engineer`
-- [ ] Chạy toàn bộ Unit/Robolectric Tests: `.\gradlew.bat :composeApp:testAndroidHostTest "-Pnuvio.android.distribution=full" --console=plain` (kỳ vọng `0 failures, 0 errors`, bao gồm `PlayerNextEpisodeRulesTest` mới, `NextEpisodeAutoPlaySelectionTest`, `Calendar*Test`, `HeroTrailerSelectorTest`, `MetaDetailsParserTest`, `HomeLibraryPremieresTest`, và toàn bộ test TTS/Search/Usenet).
-- [ ] Chạy biên dịch APK: `.\gradlew.bat :androidApp:assembleFullDebug "-Pnuvio.android.distribution=full" --console=plain` (kỳ vọng `BUILD SUCCESSFUL`).
+- [x] Chạy `:composeApp:testAndroidHostTest "-Pnuvio.android.distribution=full" --console=plain` ➔ **406 suites / 2.969 tests PASS (`0 failures, 0 errors, 1 skipped`)** (`BUILD SUCCESSFUL in 3m 42s`).
+- [x] Chạy `:androidApp:assembleFullDebug "-Pnuvio.android.distribution=full" --console=plain` ➔ **`BUILD SUCCESSFUL in 11m 11s`** (`androidApp-full-debug.apk`, `241.5 MB`).
 
 ### 🔹 Task 6 (`TASK-SYNC-261207-06`): Hoàn tất Merge vào `main` & Báo cáo Nghiệm thu Chi tiết
 **Phụ trách**: `orchestrator`
-- [ ] Commit merge chuẩn hóa trên `merge/upstream-20261207`.
-- [ ] Cập nhật trạng thái hoàn tất 100% trong `task.md` và `PLAN-merge-upstream-20261207.md`.
-- [ ] Fast-forward vào `main` và xuất báo cáo nghiệm thu chi tiết (kèm bảng đối chiếu đầy đủ các vị trí đã thay thế/cải thiện và kết quả kiểm chứng).
+- [x] Commit merge chuẩn hóa `d6c60a67d` trên `merge/upstream-20261207`.
+- [x] Cập nhật trạng thái hoàn tất 100% trong `task.md` và `PLAN-merge-upstream-20261207.md`.
+- [x] Fast-forward vào `main` và xuất báo cáo nghiệm thu chi tiết.
 
 ---
 
