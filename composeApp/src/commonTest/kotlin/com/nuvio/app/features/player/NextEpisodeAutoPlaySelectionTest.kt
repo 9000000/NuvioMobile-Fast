@@ -1,6 +1,7 @@
 package com.nuvio.app.features.player
 
 import com.nuvio.app.features.player.skip.NextEpisodeThresholdMode
+import com.nuvio.app.features.player.skip.SkipInterval
 import com.nuvio.app.features.streams.AddonStreamGroup
 import com.nuvio.app.features.streams.StreamAutoPlayMode
 import com.nuvio.app.features.streams.StreamAutoPlaySource
@@ -342,6 +343,24 @@ class NextEpisodeAutoPlaySelectionTest {
             ),
         )
         assertFalse(shouldTriggerNextEpisodePreload(30_000L, 60_000L, emptyList(), settingsPercent))
+    }
+
+    @Test
+    fun `preload starts 10 minutes before post-credits skip button`() {
+        val fiftyMinMs = 50 * 60_000L
+        val settings = PlayerSettingsUiState(
+            preloadNextEpisodeSources = true,
+            nextEpisodeThresholdMode = NextEpisodeThresholdMode.MINUTES_BEFORE_END,
+            nextEpisodeThresholdMinutesBeforeEnd = 2f,
+        )
+        // Outro at 35m followed by post-credits scene -> post-credits skip starts at 35m; preload starts at 25m.
+        val skipIntervals = listOf(
+            SkipInterval(startTime = 2_100.0, endTime = 2_220.0, type = "outro", provider = "introdb"),
+            SkipInterval(startTime = 2_225.0, endTime = 2_940.0, type = "post-credits", provider = "introdb"),
+        )
+
+        assertFalse(shouldTriggerNextEpisodePreload(24 * 60_000L, fiftyMinMs, skipIntervals, settings))
+        assertTrue(shouldTriggerNextEpisodePreload(25 * 60_000L, fiftyMinMs, skipIntervals, settings))
     }
 
     private fun directStream(

@@ -187,7 +187,13 @@ internal fun shouldTriggerNextEpisodePreload(
         thresholdMinutesBeforeEnd = settings.nextEpisodeThresholdMinutesBeforeEnd,
     )
     val shouldPreloadByEnd = durationMs > 0L && (durationMs - positionMs) <= NEXT_EPISODE_PRELOAD_LEAD_MS
-    return shouldPreloadByCard || shouldPreloadByEnd
+    val postCreditsSkipStartMs = PlayerNextEpisodeRules.postCreditsSkipStartMs(
+        skipIntervals = skipIntervals,
+        durationMs = durationMs,
+    )
+    val shouldPreloadByPostCreditsSkip = postCreditsSkipStartMs != null &&
+        positionMs + NEXT_EPISODE_PRELOAD_LEAD_MS >= postCreditsSkipStartMs
+    return shouldPreloadByCard || shouldPreloadByEnd || shouldPreloadByPostCreditsSkip
 }
 
 internal fun PlayerScreenRuntime.isAtNextEpisodeThreshold(): Boolean {
@@ -195,7 +201,7 @@ internal fun PlayerScreenRuntime.isAtNextEpisodeThreshold(): Boolean {
         !initialSeekApplied || isScrubbingTimeline || errorMessage != null ||
         isShortPlaceholderDuration(playbackSnapshot.durationMs)
     ) return false
-    // Preload: trigger source fetch 10 minutes before the button appears or playback ends
+    // Preload: trigger source fetch 10 minutes before the button appears, post-credits skip starts, or playback ends
     if (!nextEpisodePreloadTriggered &&
         !nextEpisodeAutoPlaySearching &&
         nextEpisodeAutoPlayCountdown == null &&
