@@ -16,16 +16,70 @@ object TtsPhoneticDictionary {
     private const val TAG = "TtsPhoneticDictionary"
     private const val INITIAL_BUCKET_CAPACITY = 2
     private const val RIGHT_SINGLE_QUOTE = '\u2019'
+    private val WHITESPACE_REGEX = Regex("\\s+")
+
+    /**
+     * Matching policy for letter case on a dictionary entry, optionally declared in TSV column 3.
+     */
+    enum class CaseRule {
+        /** Matches regardless of letter case (default). */
+        ANY,
+
+        /** Matches only when all letters in the source span are uppercase (e.g. `US`, `WHO`, `UK`). */
+        UPPER_ONLY,
+
+        /** Matches only when the source token starts with an uppercase letter (e.g. `Chen`, `Don`). */
+        CAPITALIZED_ONLY,
+        ;
+
+        fun matches(sourceText: String, isAllCapsVietnameseSentence: Boolean = false): Boolean = when (this) {
+            ANY -> true
+            UPPER_ONLY -> {
+                var hasLetter = false
+                for (ch in sourceText) {
+                    if (ch.isLetter()) {
+                        hasLetter = true
+                        if (!ch.isUpperCase()) return false
+                    }
+                }
+                hasLetter
+            }
+            CAPITALIZED_ONLY -> {
+                val firstLetter = sourceText.firstOrNull { it.isLetter() } ?: return false
+                if (!firstLetter.isUpperCase()) return false
+                // In an ALL-CAPS Vietnamese sentence, an all-uppercase ambiguous word like "CHEN"
+                // is almost certainly regular Vietnamese rather than an English proper noun.
+                if (isAllCapsVietnameseSentence && sourceText.all { !it.isLetter() || it.isUpperCase() }) {
+                    return false
+                }
+                true
+            }
+        }
+
+        companion object {
+            fun parse(raw: String?): CaseRule = when (raw?.trim()?.lowercase()) {
+                "upper", "upper_only" -> UPPER_ONLY
+                "title", "cap", "capitalized", "capitalized_only" -> CAPITALIZED_ONLY
+                else -> ANY
+            }
+        }
+    }
+
+    data class WordEntry(
+        val phonetic: String,
+        val caseRule: CaseRule = CaseRule.ANY,
+    )
 
     data class PhraseEntry(
         val tokens: List<String>,
         val rawKey: String,
         val phonetic: String,
+        val caseRule: CaseRule = CaseRule.ANY,
     )
 
     data class ParsedDictionary(
         val phrases: List<PhraseEntry>,
-        val words: Map<String, String>,
+        val words: Map<String, WordEntry>,
         val phrasesByFirstWord: Map<String, List<PhraseEntry>> = emptyMap(),
     ) {
         companion object {
@@ -40,8 +94,31 @@ object TtsPhoneticDictionary {
     private val cachedDictionary = atomic<ParsedDictionary?>(null)
     private val preloadStarted = atomic(false)
 
+    internal fun normalizeKey(raw: String): String =
+        raw.trim()
+            .replace(RIGHT_SINGLE_QUOTE, '\'')
+            .replace(WHITESPACE_REGEX, " ")
+            .lowercase()
+
+    internal fun isSingleWordKey(normalizedKey: String): Boolean {
+        if (normalizedKey.isEmpty()) return false
+        var prevApostrophe = false
+        for (i in normalizedKey.indices) {
+            val ch = normalizedKey[i]
+            if (ch == '\'') {
+                if (i == 0 || i == normalizedKey.lastIndex || prevApostrophe) return false
+                prevApostrophe = true
+            } else if (ch.isLetterOrDigit()) {
+                prevApostrophe = false
+            } else {
+                return false
+            }
+        }
+        return true
+    }
+
     /**
-     * Parses a UTF-8 TSV phonetic dictionary (`english_term<TAB>vietnamese_phonetic`).
+     * Parses a UTF-8 TSV phonetic dictionary (`english_term<TAB>vietnamese_phonetic[<TAB>case_rule]`).
      *
      * Multi-word phrases and compound keys containing separators (such as hyphens, dots, or
      * ampersands like `spider-man`, `wi-fi`, `k.o`, `fast & furious`) are indexed by their
@@ -51,28 +128,35 @@ object TtsPhoneticDictionary {
         if (rawTsv.isBlank()) return ParsedDictionary.EMPTY
 
         val phrases = mutableListOf<PhraseEntry>()
-        val words = HashMap<String, String>()
+        val words = HashMap<String, WordEntry>()
 
         for (line in rawTsv.lineSequence()) {
             val trimmed = line.trim()
             if (trimmed.isEmpty() || trimmed.startsWith("#")) continue
-            val tabIndex = trimmed.indexOf('\t')
-            if (tabIndex <= 0) continue
+            val parts = trimmed.split('\t')
+            if (parts.size < 2) continue
 
-            val key = trimmed.substring(0, tabIndex)
-                .trim()
-                .lowercase()
-                .replace(RIGHT_SINGLE_QUOTE, '\'')
-            val rest = trimmed.substring(tabIndex + 1)
-            val secondTab = rest.indexOf('\t')
-            val value = (if (secondTab >= 0) rest.substring(0, secondTab) else rest).trim()
+            val key = normalizeKey(parts[0])
+            val value = parts[1].trim()
             if (key.isEmpty() || value.isEmpty()) continue
+            val caseRule = if (parts.size >= 3) CaseRule.parse(parts[2]) else CaseRule.ANY
 
-            val tokens = extractWordTokens(key)
-            if (isPhraseKey(key, tokens)) {
-                phrases.add(PhraseEntry(tokens = tokens, rawKey = key, phonetic = value))
+            // Any key containing spaces, hyphens, dots, ampersands, etc. cannot match a
+            // single tokenizer word and must be indexed in phrasesByFirstWord.
+            if (!isSingleWordKey(key)) {
+                val tokens = extractWordTokens(key)
+                if (tokens.isNotEmpty()) {
+                    phrases.add(
+                        PhraseEntry(
+                            tokens = tokens,
+                            rawKey = key,
+                            phonetic = value,
+                            caseRule = caseRule,
+                        ),
+                    )
+                }
             } else {
-                words[key] = value
+                words[key] = WordEntry(phonetic = value, caseRule = caseRule)
             }
         }
 
@@ -125,21 +209,24 @@ object TtsPhoneticDictionary {
      */
     fun getDictionary(): ParsedDictionary = cachedDictionary.value ?: ParsedDictionary.EMPTY
 
-    private fun isPhraseKey(normalizedKey: String, tokens: List<String>): Boolean {
-        if (tokens.size > 1) return true
-        return normalizedKey.any { !isDictionaryWordChar(it) }
-    }
-
     private fun extractWordTokens(normalizedKey: String): List<String> {
         val tokens = mutableListOf<String>()
         var index = 0
-        while (index < normalizedKey.length) {
-            while (index < normalizedKey.length && !isDictionaryWordChar(normalizedKey[index])) {
+        val len = normalizedKey.length
+        while (index < len) {
+            while (index < len && !normalizedKey[index].isLetterOrDigit()) {
                 index++
             }
             val start = index
-            while (index < normalizedKey.length && isDictionaryWordChar(normalizedKey[index])) {
-                index++
+            while (index < len) {
+                val ch = normalizedKey[index]
+                if (ch.isLetterOrDigit()) {
+                    index++
+                } else if (ch == '\'' && index + 1 < len && normalizedKey[index + 1].isLetterOrDigit()) {
+                    index++
+                } else {
+                    break
+                }
             }
             if (index > start) {
                 tokens.add(normalizedKey.substring(start, index))
@@ -147,7 +234,4 @@ object TtsPhoneticDictionary {
         }
         return tokens
     }
-
-    private fun isDictionaryWordChar(ch: Char): Boolean =
-        ch.isLetterOrDigit() || ch == '\''
 }
