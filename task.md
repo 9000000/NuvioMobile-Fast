@@ -1,10 +1,22 @@
 # Task Management: NuvioMobile Fast
 
-## 📋 Trạng thái Hiện tại: ĐÃ HOÀN TẤT 100% (`PLAN-merge-upstream-20261207` - Merged via `d6c60a67d`)
+## 📋 Trạng thái Hiện tại: ĐÃ LẬP KẾ HOẠCH (`PLAN-merge-upstream-20261208` — Chờ phê duyệt thực thi)
 
 ---
 
-### ✅ Đợt công việc Mới: Đồng bộ Upstream `9000000/NuvioMobile` (`02/12/2026` ➔ `07/12/2026`) — HOÀN TẤT 100%
+### 🆕 Đợt công việc Mới: Đồng bộ Upstream `9000000/NuvioMobile` (`07/12/2026` ➔ `08/12/2026`) — CHỜ THỰC THI
+*Kế hoạch chi tiết: [`PLAN-merge-upstream-20261208.md`](file:///f:/MyGithub/NuvioMobile-Fast/PLAN-merge-upstream-20261208.md) | Merge Base: `4d1dbf79c` ➔ Upstream HEAD: `a0b9ed9e1` (31 commits / 35 files)*
+
+- [ ] **TASK-SYNC-261208-01** (`git-specialist`): Commit kế hoạch `PLAN-merge-upstream-20261208.md` & `task.md`, tạo nhánh sao lưu `backup/pre-upstream-merge-20261208` và chuyển sang nhánh làm việc `merge/upstream-20261208`.
+- [ ] **TASK-SYNC-261208-02** (`backend-specialist`): Chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite` và giải quyết Hard Conflict duy nhất tại `iosApp/Configuration/Version.xcconfig` (giữ bản Fast `1.3.6` / `182`).
+- [ ] **TASK-SYNC-261208-03** (`quality-inspector`): Rà soát 5 file auto-merged (`FloatingNavigationBar.android.kt`, `FoldControls.kt`, `PlayerScreenRuntimeSourceActions.kt`, `PlayerScreenRuntimeState.kt`, `PlayerPlatformEffects.ios.kt`), xác minh `lib-extractor-release.aar`, `native/usenet/*`, toàn bộ tùy chỉnh Fast (kể cả phiên âm TTS `6ff79e045`) nguyên vẹn và `git diff --cached --check` sạch.
+- [ ] **TASK-SYNC-261208-04** (`test-engineer`): Chạy toàn bộ `:composeApp:testAndroidHostTest "-Pnuvio.android.distribution=full" --console=plain` (`0 failures, 0 errors`, bao gồm `MetaDetailsRepositoryTest`, `PlayerPercentResumeTest`, 4 suite Usenet cập nhật và toàn bộ test Fast).
+- [ ] **TASK-SYNC-261208-05** (`test-engineer`): Biên dịch `:androidApp:assembleFullDebug "-Pnuvio.android.distribution=full" --console=plain` (`BUILD SUCCESSFUL`) và kiểm tra tính toàn vẹn zip của APK (đủ 4 ABI gồm `libnuvio_usenet.so` bản `b1029921`, `libsherpa-onnx-jni.so`, `libonnxruntime.so`, `libasskt.so`, `libmpv.so`, `tts_en_vi_dict.tsv`, `silero_vad_v5_16k.bin`).
+- [ ] **TASK-SYNC-261208-06** (`orchestrator`): Commit merge chuẩn hóa trên `merge/upstream-20261208`, cập nhật `task.md` & `PLAN-merge-upstream-20261208.md`, fast-forward vào `main` và xuất báo cáo nghiệm thu chi tiết.
+
+---
+
+### ✅ Đợt công việc Trước: Đồng bộ Upstream `9000000/NuvioMobile` (`02/12/2026` ➔ `07/12/2026`) — HOÀN TẤT 100%
 *Kế hoạch chi tiết: [`PLAN-merge-upstream-20261207.md`](file:///f:/MyGithub/NuvioMobile-Fast/PLAN-merge-upstream-20261207.md) | Merge Base: `c03674b00` (đã gồm toàn bộ `02/12`–`06/12`) ➔ Upstream HEAD: `4d1dbf79c` (40 commits / 74 files) | Merge Commit: `d6c60a67d`*
 
 - [x] **TASK-SYNC-261207-01** (`git-specialist`): Đã commit kế hoạch (`a05884e7e`), tạo nhánh sao lưu `backup/pre-upstream-merge-20261207` và chuyển sang nhánh làm việc `merge/upstream-20261207`.
