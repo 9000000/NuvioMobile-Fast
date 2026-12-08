@@ -1,18 +1,18 @@
 # Task Management: NuvioMobile Fast
 
-## 📋 Trạng thái Hiện tại: ĐÃ LẬP KẾ HOẠCH (`PLAN-merge-upstream-20261208` — Chờ phê duyệt thực thi)
+## 📋 Trạng thái Hiện tại: ĐÃ HOÀN TẤT 100% (`PLAN-merge-upstream-20261208` - Merged via `3b005d8e7`)
 
 ---
 
-### 🆕 Đợt công việc Mới: Đồng bộ Upstream `9000000/NuvioMobile` (`07/12/2026` ➔ `08/12/2026`) — CHỜ THỰC THI
-*Kế hoạch chi tiết: [`PLAN-merge-upstream-20261208.md`](file:///f:/MyGithub/NuvioMobile-Fast/PLAN-merge-upstream-20261208.md) | Merge Base: `4d1dbf79c` ➔ Upstream HEAD: `a0b9ed9e1` (31 commits / 35 files)*
+### ✅ Đợt công việc Mới: Đồng bộ Upstream `9000000/NuvioMobile` (`07/12/2026` ➔ `08/12/2026`) — HOÀN TẤT 100%
+*Kế hoạch chi tiết: [`PLAN-merge-upstream-20261208.md`](file:///f:/MyGithub/NuvioMobile-Fast/PLAN-merge-upstream-20261208.md) | Merge Base: `4d1dbf79c` ➔ Upstream HEAD: `a0b9ed9e1` (31 commits / 35 files) | Merge Commit: `3b005d8e7`*
 
-- [ ] **TASK-SYNC-261208-01** (`git-specialist`): Commit kế hoạch `PLAN-merge-upstream-20261208.md` & `task.md`, tạo nhánh sao lưu `backup/pre-upstream-merge-20261208` và chuyển sang nhánh làm việc `merge/upstream-20261208`.
-- [ ] **TASK-SYNC-261208-02** (`backend-specialist`): Chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite` và giải quyết Hard Conflict duy nhất tại `iosApp/Configuration/Version.xcconfig` (giữ bản Fast `1.3.6` / `182`).
-- [ ] **TASK-SYNC-261208-03** (`quality-inspector`): Rà soát 5 file auto-merged (`FloatingNavigationBar.android.kt`, `FoldControls.kt`, `PlayerScreenRuntimeSourceActions.kt`, `PlayerScreenRuntimeState.kt`, `PlayerPlatformEffects.ios.kt`), xác minh `lib-extractor-release.aar`, `native/usenet/*`, toàn bộ tùy chỉnh Fast (kể cả phiên âm TTS `6ff79e045`) nguyên vẹn và `git diff --cached --check` sạch.
-- [ ] **TASK-SYNC-261208-04** (`test-engineer`): Chạy toàn bộ `:composeApp:testAndroidHostTest "-Pnuvio.android.distribution=full" --console=plain` (`0 failures, 0 errors`, bao gồm `MetaDetailsRepositoryTest`, `PlayerPercentResumeTest`, 4 suite Usenet cập nhật và toàn bộ test Fast).
-- [ ] **TASK-SYNC-261208-05** (`test-engineer`): Biên dịch `:androidApp:assembleFullDebug "-Pnuvio.android.distribution=full" --console=plain` (`BUILD SUCCESSFUL`) và kiểm tra tính toàn vẹn zip của APK (đủ 4 ABI gồm `libnuvio_usenet.so` bản `b1029921`, `libsherpa-onnx-jni.so`, `libonnxruntime.so`, `libasskt.so`, `libmpv.so`, `tts_en_vi_dict.tsv`, `silero_vad_v5_16k.bin`).
-- [ ] **TASK-SYNC-261208-06** (`orchestrator`): Commit merge chuẩn hóa trên `merge/upstream-20261208`, cập nhật `task.md` & `PLAN-merge-upstream-20261208.md`, fast-forward vào `main` và xuất báo cáo nghiệm thu chi tiết.
+- [x] **TASK-SYNC-261208-01** (`git-specialist`): Đã commit kế hoạch (`5fa6f6726`), tạo nhánh sao lưu `backup/pre-upstream-merge-20261208` và chuyển sang nhánh làm việc `merge/upstream-20261208`.
+- [x] **TASK-SYNC-261208-02** (`backend-specialist`): Đã chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite` và giải quyết Hard Conflict duy nhất tại `iosApp/Configuration/Version.xcconfig` (giữ bản Fast `1.3.6` / `182`).
+- [x] **TASK-SYNC-261208-03** (`quality-inspector`): Đã rà soát 5 file auto-merged (`FloatingNavigationBar.android.kt`, `FoldControls.kt`, `PlayerScreenRuntimeSourceActions.kt`, `PlayerScreenRuntimeState.kt`, `PlayerPlatformEffects.ios.kt`), xác minh `lib-extractor-release.aar`, `native/usenet/*` (`b1029921`), toàn bộ tùy chỉnh Fast (kể cả phiên âm TTS `6ff79e045`) nguyên vẹn, `git diff --cached --check` sạch, và vá lỗi thiếu tham số `labelHeight` từ PR #2911 trong `FloatingNavigationBarGestureTest.kt`.
+- [x] **TASK-SYNC-261208-04** (`test-engineer`): Hoàn tất `:composeApp:testAndroidHostTest "-Pnuvio.android.distribution=full"` (**408 suites / 3.004 tests PASS, 0 failures, 0 errors, 1 skipped**, gồm `FloatingNavigationBarGestureTest` 2/2, `MetaDetailsRepositoryTest` 3/3, `PlayerPercentResumeTest` 4/4, `DebridFileSelectorTest` 25/25, 4 suite Usenet 95/95 và toàn bộ test Fast/TTS).
+- [x] **TASK-SYNC-261208-05** (`test-engineer`): Hoàn tất biên dịch `:androidApp:assembleFullDebug "-Pnuvio.android.distribution=full"` (`BUILD SUCCESSFUL in 7m 22s`, `androidApp-full-debug.apk` `241.6 MB`, `1.379` entries — khớp 100% SHA-256 4 ABI của `libnuvio_usenet.so` bản `b1029921`, đủ `libsherpa-onnx-jni.so`, `libonnxruntime.so`, `libasskt.so`, `libmpv.so`, `tts_en_vi_dict.tsv` 1.156 dòng, `silero_vad_v5_16k.bin`).
+- [x] **TASK-SYNC-261208-06** (`orchestrator`): Đã commit merge chuẩn hóa `3b005d8e7` trên `merge/upstream-20261208`, cập nhật `task.md` & `PLAN-merge-upstream-20261208.md`, fast-forward vào `main` và xuất báo cáo nghiệm thu chi tiết.
 
 ---
 
