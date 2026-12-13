@@ -560,7 +560,7 @@
     <string name="settings_advanced_section_diagnostics">CHẨN ĐOÁN</string>
     <string name="settings_advanced_section_cache">BỘ NHỚ ĐỆM</string>
     <string name="settings_advanced_remember_last_profile">Nhớ hồ sơ gần nhất</string>
-    <string name="settings_advanced_remember_last_profile_description">Nhớ hồ sơ được chọn lần cuối khi khởi động</string>
+    <string name="settings_advanced_remember_last_profile_description">Mở hồ sơ đã chọn gần nhất khi khởi động. Hồ sơ bị khóa vẫn sẽ yêu cầu mã PIN.</string>
     <string name="settings_advanced_sentry_reports">Báo cáo sự cố Sentry</string>
     <string name="settings_advanced_sentry_reports_subtitle">Gửi báo cáo sự cố và lỗi ứng dụng không phản hồi kèm thông tin an toàn. Bật theo mặc định.</string>
     <string name="sentry_enable_dialog_title">Bật báo cáo sự cố?</string>
@@ -2788,4 +2788,13 @@
     <string name="settings_search_empty_title">Không có addon hỗ trợ tìm kiếm</string>
     <string name="settings_search_empty_message">Hãy cài đặt hoặc bật addon có hỗ trợ tìm kiếm trong mục Tiện ích để cấu hình tại đây.</string>
     <string name="compose_search_settings_button">Cài đặt tìm kiếm</string>
+    <string name="cd_in_library">Trong thư viện</string>
+    <string name="compose_settings_page_catalogs">Danh mục</string>
+    <string name="settings_content_discovery_catalogs_description">Chọn, đổi tên và sắp xếp lại các danh mục, bộ sưu tập hiển thị trên Trang chủ.</string>
+    <string name="settings_poster_show_library_badge">Hiển thị nhãn "Trong thư viện"</string>
+    <string name="downloads_enqueue_p2p_disabled">Bật phát trực tuyến P2P trong cài đặt để tải xuống torrent</string>
+    <string name="downloads_torrent_waiting">Đang chờ một lượt tải khác từ torrent này</string>
+    <string name="profile_create_failed">Không thể tạo hồ sơ. Vui lòng thử lại.</string>
+    <string name="profile_create_limit_reached">Tất cả vị trí hồ sơ đã được sử dụng. Hãy xóa một hồ sơ trước khi tạo mới.</string>
+    <string name="profile_create_sign_in_required">Đăng nhập để tạo hồ sơ.</string>
 </resources>
