@@ -1,9 +1,9 @@
 # Kế hoạch Chiến lược: Đồng bộ Commit mới nhất từ `9000000/NuvioMobile` (`13/12/2026` ➔ `21/12/2026`)
 
 > **Mã kế hoạch**: `PLAN-merge-upstream-20261221`  
-> **Trạng thái**: Sẵn sàng thực thi (Chờ phê duyệt)  
-> **Người lập**: Agent `mon`  
-> **Ngày lập**: 21/12/2026  
+> **Trạng thái**: HOÀN TẤT 100% (Merged into `main` via `403687b92`)  
+> **Người lập & thực thi**: Agent `mon`  
+> **Ngày hoàn tất**: 21/12/2026  
 > **Nguồn upstream**: `https://github.com/9000000/NuvioMobile.git` (Remote: `nuvio-src`, Nhánh: `cmp-rewrite`)  
 > **Nhánh đích**: `main` (Remote: `origin`, `https://github.com/9000000/NuvioMobile-Fast.git`)  
 > **Điểm cơ sở (Merge Base)**: `7607ac0b0` (`2026-12-13`, `chore(store): publish 1.1.0-beta.8` — đã hợp nhất vào `main` qua `7f2134856` ngày 13/12/2026)  
@@ -126,13 +126,13 @@ Dựa trên kết quả dry-run trực tiếp từ `git merge-tree --write-tree 
 
 ## 🛡️ 6. Checklist Bảo toàn 100% Tùy chỉnh Độc quyền của `NuvioMobile-Fast`
 
-- [ ] **Phiên bản & Tài liệu/Pages**: `iosApp/Configuration/Version.xcconfig` (`1.3.8 / 184`), `com.nuvio.fast`, `RenameReleaseApksTask`, `store.json`, `PRIVACY.md`, `README.md`, `docs/`, `.github/workflows/pages.yml`.
-- [ ] **TTS Offline & Phiên âm Tên riêng (`NuvioTV-Fast`)**: `tts_en_vi_dict.tsv` (`1.156` dòng), `TtsPhoneticDictionary.kt`, `EnglishToVietnameseTransliterator.kt`, Google Speech + Piper ONNX (`sherpa-onnx-1.13.8.aar`), Timing Sync + Lookahead + `onSeek()`, `hideVisual` (ExoPlayer/libass/libmpv), `PlaybackAudioTtsSettings.kt`, `SubtitleTtsModal.kt`, và bộ test TTS.
-- [ ] **Next Episode Source Matching**: `NextEpisodeSourceMatcher.kt`, `PlayerNextEpisodeAutoPlay.kt` (preload 10 phút + `postCreditsSkipStartMs`), `PlayerScreenRuntimeSourceFallback.kt`, `StreamAutoPlaySelector.kt`, `LastSelectedStreamStore`.
-- [ ] **Search Addon Settings**: `SearchSettingsRepository.kt`, `SearchSettingsStorage.*`, `SearchSettingsPage.kt`, `ContentDiscoverySettingsPage.kt`, `SearchRepository.kt`, `SearchScreen.kt`.
-- [ ] **Live TV & DRM**: `LiveTvScreen`, `LiveTvSettingsPage`, `LiveTvRepository`, `PlayerLiveChannelsPanel`, `AndroidPlayerDrmHelper`, `ClearKeyDrmUtil`.
-- [ ] **TorrServer & P2P**: `TorrServerSettingsPage`, `TorrentFilePickerDialog`, `switchToTorrServerStream`, `switchToTorrServerEpisodeStream`, `prepareTorrServerFilePicker`, `UsenetPlayback.release(...)`, bỏ `P2pConsentDialog`, đơn vị tốc độ `Mbps`/`Kbps`/`bps`.
-- [ ] **Player UX & Cài đặt Fast**: `horizontalScroll` trên `PlayerControlActions`, nút TTS/Xoay màn hình/Live TV trong `PlayerControlActions` & `FoldControls`, `ApplyPlayerOrientation` trên iOS, `LocalLowEndPerformanceMode`, nút `+ Thêm phụ đề`, font `PhimMoi` & `Oswald`, viền chữ `1..10`, Trakt PKCE / Simkl OAuth V2, `IPv4FirstDns`, và trọn bộ **140 chuỗi tiếng Việt độc quyền**.
+- [x] **Phiên bản & Tài liệu/Pages**: `iosApp/Configuration/Version.xcconfig` (`1.3.8 / 184`), `com.nuvio.fast`, `RenameReleaseApksTask`, `store.json`, `PRIVACY.md`, `README.md`, `docs/`, `.github/workflows/pages.yml`.
+- [x] **TTS Offline & Phiên âm Tên riêng (`NuvioTV-Fast`)**: `tts_en_vi_dict.tsv` (`1.156` dòng — xác minh trong APK), `TtsPhoneticDictionary.kt`, `EnglishToVietnameseTransliterator.kt`, Google Speech + Piper ONNX (`sherpa-onnx-1.13.8.aar`), Timing Sync + Lookahead + `onSeek()`, vá nối luồng TTS Offline cho nhánh `startLibassAddonSubtitle` mới (PR #3043/#3068) trên `PlayerEngine.android.kt`, `PlaybackAudioTtsSettings.kt`, `SubtitleTtsModal.kt`, và trọn bộ test TTS.
+- [x] **Next Episode Source Matching**: `NextEpisodeSourceMatcher.kt`, `PlayerNextEpisodeAutoPlay.kt` (preload 10 phút + `postCreditsSkipStartMs`), `PlayerScreenRuntimeSourceFallback.kt`, `StreamAutoPlaySelector.kt`, `LastSelectedStreamStore`.
+- [x] **Search Addon Settings**: `SearchSettingsRepository.kt`, `SearchSettingsStorage.*`, `SearchSettingsPage.kt`, `ContentDiscoverySettingsPage.kt`, `SearchRepository.kt`, `SearchScreen.kt`.
+- [x] **Live TV & DRM**: `LiveTvScreen`, `LiveTvSettingsPage`, `LiveTvRepository`, `PlayerLiveChannelsPanel`, `AndroidPlayerDrmHelper`, `ClearKeyDrmUtil`.
+- [x] **TorrServer & P2P**: `TorrServerSettingsPage`, `TorrentFilePickerDialog`, `switchToTorrServerStream`, `switchToTorrServerEpisodeStream`, `prepareTorrServerFilePicker`, `UsenetPlayback.release(...)`, bỏ `P2pConsentDialog`, đơn vị tốc độ `Mbps`/`Kbps`/`bps`.
+- [x] **Player UX & Cài đặt Fast**: `horizontalScroll` trên `PlayerControlActions`, nút TTS/Xoay màn hình/Live TV trong `PlayerControlActions` & `FoldControls` (giữ `tint = action.tint`), `ApplyPlayerOrientation` trên iOS, `LocalLowEndPerformanceMode`, nút `+ Thêm phụ đề`, font `PhimMoi` & `Oswald` (xác minh trong APK), viền chữ `1..10`, Trakt PKCE / Simkl OAuth V2, `IPv4FirstDns`, và trọn bộ **140 chuỗi tiếng Việt độc quyền** (`2.768` strings / `9` plurals + `29/29` `autosync_toast_strings.xml`).
 
 ---
 
@@ -150,49 +150,32 @@ flowchart LR
 
 ### 🔹 Task 1 (`TASK-SYNC-261221-01`): Chuẩn bị An toàn, Backup & Nhánh Tác chiến
 **Phụ trách**: `git-specialist`
-- Commit kế hoạch `PLAN-merge-upstream-20261221.md` và `task.md`.
-- Tạo nhánh sao lưu `backup/pre-upstream-merge-20261221` từ `main` (`8679600f0`).
-- Tạo và chuyển sang nhánh làm việc `merge/upstream-20261221`.
+- [x] Đã commit kế hoạch `PLAN-merge-upstream-20261221.md` & `task.md` (`9348f2d1c`), tạo nhánh sao lưu `backup/pre-upstream-merge-20261221` và chuyển sang nhánh làm việc `merge/upstream-20261221`.
 
 ### 🔹 Task 2 (`TASK-SYNC-261221-02`): Thực thi Merge & Giải quyết 5 Code/Config Hard Conflicts
 **Phụ trách**: `backend-specialist`
-- Chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite`.
-- Giải quyết chính xác 5 file Code/Config conflicts theo Bảng Mục 4:
-  1. `iosApp/Configuration/Version.xcconfig` ➔ giữ `1.3.8 / 184`.
-  2. `PlayerControlActions.kt` ➔ giữ `horizontalScroll` + `tint` + nút Fast và tích hợp `onLongClick` (`combinedClickable` + `PlayerActionIcon`).
-  3. `PlayerControls.kt` ➔ giữ cả `horizontalScroll` & `combinedClickable`.
-  4. `PlayerScreenRuntimeChapters.kt` ➔ giữ cả `SubtitleTtsCoordinator` & `SkipInterval`.
-  5. `PlayerScreenRuntimeUi.kt` ➔ giữ cả `TorrentFilePickerDialog` & `SubtitleSyncPanel`.
+- [x] Đã chạy `git merge --no-commit --no-ff nuvio-src/cmp-rewrite` và giải quyết sạch 5 file Code/Config conflicts (`Version.xcconfig` giữ `1.3.8 / 184`, `PlayerControlActions.kt` giữ `horizontalScroll` + `tint` + nút Fast và ghép `onLongClick`/`combinedClickable`, `PlayerControls.kt`, `PlayerScreenRuntimeChapters.kt`, `PlayerScreenRuntimeUi.kt` giữ cả `TorrentFilePickerDialog` & `SubtitleSyncPanel`).
 
 ### 🔹 Task 3 (`TASK-SYNC-261221-03`): Smart XML Merge `values-vi/strings.xml` & Bổ sung 21 chuỗi `autosync_toast_strings.xml`
 **Phụ trách**: `frontend-specialist`
-- Thực thi Smart XML Merge bằng Python AST cho `values-vi/strings.xml`: nền Upstream (`2.628` strings / `9` plurals) + trọn `140` keys độc quyền Fast ➔ `2.768` strings / `9` plurals.
-- Dịch tiếng Việt đầy đủ 21 chuỗi mới cho `values-vi/autosync_toast_strings.xml` (`29/29` chuỗi khớp `values/autosync_toast_strings.xml`).
-- Chạy script kiểm toán AST toàn bộ 10 file XML trong `values/` và `values-vi/`: xác nhận `0` duplicate, `0` missing, `0` XML syntax error.
+- [x] Đã hoàn tất Smart XML Merge bằng Python AST cho `values-vi/strings.xml` (`2.768` strings / `9` plurals, `0` dupes, `0` missing, giữ trọn `140` keys độc quyền Fast) và dịch bổ sung 21 chuỗi tiếng Việt cho `values-vi/autosync_toast_strings.xml` (`29/29`), kiểm toán AST đạt 100% khớp trên toàn bộ 10 file XML `values-vi/`.
 
 ### 🔹 Task 4 (`TASK-SYNC-261221-04`): Semantic Audit 30 File Auto-Merged, Tương thích Libass-TTS & Binary AAR
 **Phụ trách**: `quality-inspector`
-- Rà soát chi tiết toàn bộ 30 file Auto-Merged theo Bảng Mục 5.
-- Kiểm tra sâu tương tác `startLibassAddonSubtitle` + `AutoSyncLibassSubtitles` với TTS Offline (`resolveRetimedAssBodyText`, `hideVisual`) trong `PlayerEngine.android.kt` & `PlayerSidecarSubtitles.kt`, vá ngay nếu phát hiện đứt gãy luồng đọc cue hoặc ẩn phụ đề.
-- Kiểm tra `SkipIntroButton` (PR #3041) gọi đủ `SubtitleTtsCoordinator.onSeek()`, `FoldControls` giữ đủ `tint` & nút Fast, `TraktAuthRepository` giữ PKCE, `SimklAuthRepository` giữ OAuth V2, và `composeApp/libs/lib-nuvio-engine-android-0.1.9.aar` + `nuvio-libass-release.aar` được nạp đúng trong Gradle.
-- Xác minh `git diff --cached --check` sạch (`0` conflict markers, `0` unmerged files).
+- [x] Đã rà soát toàn bộ 30 file Auto-Merged; phát hiện & vá triệt để lỗi tương tác trên `PlayerEngine.android.kt` khi nhánh `startLibassAddonSubtitle` mới (PR #3043/#3068) bỏ qua `attachedExternalSubtitleUrl` & vòng lặp polling TTS Offline cho phụ đề `.ass` ngoài; dọn 2 khoảng trắng thừa cuối dòng trong `values-vi/strings_mdblist.xml`; xác minh `git diff --cached --check` đạt `exit 0`.
 
 ### 🔹 Task 5 (`TASK-SYNC-261221-05`): Kiểm thử Tự động Toàn diện
 **Phụ trách**: `test-engineer`
-- Chạy `.\gradlew.bat :composeApp:testAndroidHostTest "-Pnuvio.android.distribution=full" --console=plain`.
-- Xác nhận đạt `0 failures, 0 errors` trên toàn bộ test suite (bao gồm tất cả suite mới của Upstream như `LibassExternalSubtitleTest`, Trakt Sync, Simkl Rewatches, MDBList, Library Statuses, Audio Sync, Subtitle Sync Panel, và toàn bộ suite của Fast: TTS, Phiên âm, Next Episode Source Matching, Search Addon Settings, Live TV).
-- Nếu có lỗi biên dịch test do chữ ký hàm thay đổi từ Upstream, vá sạch và chạy lại xác nhận xanh 100%.
+- [x] Hoàn tất `:composeApp:testAndroidHostTest "-Pnuvio.android.distribution=full" --console=plain` ➔ **451 suites / 3.406 tests PASS (`0 failures, 0 errors, 1 skipped`)** (`BUILD SUCCESSFUL in 9m 40s`), gồm toàn bộ suite mới của Upstream và trọn bộ test của Fast.
 
 ### 🔹 Task 6 (`TASK-SYNC-261221-06`): Biên dịch Android Full Debug & Kiểm định Nội dung APK
 **Phụ trách**: `test-engineer`
-- Chạy `.\gradlew.bat :androidApp:assembleFullDebug "-Pnuvio.android.distribution=full" --console=plain`.
-- Xác minh `BUILD SUCCESSFUL` và kiểm định trực tiếp file `androidApp-full-debug.apk`: đủ 4 ABI native libs (`libnuvio_usenet.so`, `libsherpa-onnx-jni.so`, `libonnxruntime.so`, `libasskt.so`, `libmpv.so`), `lib-nuvio-engine` bản `0.1.9`, `tts_en_vi_dict.tsv` (`1.156` dòng), `silero_vad_v5_16k.bin`, font `phimmoi` & `oswald`.
+- [x] Hoàn tất `:androidApp:assembleFullDebug "-Pnuvio.android.distribution=full" --console=plain` ➔ **`BUILD SUCCESSFUL in 8m 28s`**.
+- [x] Kiểm định trực tiếp `androidApp-full-debug.apk` (`243.5 MB`, `1.463` entries): đủ 4 ABI (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`) cho cả 6 thư viện native (`libnuvio_usenet.so`, `libsherpa-onnx-jni.so`, `libonnxruntime.so`, `libasskt.so`, `libmpv.so`, `libnuvio_engine.so` `0.1.9`), đủ `tts_en_vi_dict.tsv` (`1.156` dòng), `silero_vad_v5_16k.bin` và font `PhimMoi` / `Oswald`.
 
 ### 🔹 Task 7 (`TASK-SYNC-261221-07`): Hoàn tất Merge vào `main` & Báo cáo Nghiệm thu Chi tiết
 **Phụ trách**: `orchestrator`
-- Tạo commit merge chuẩn hóa trên `merge/upstream-20261221`.
-- Cập nhật trạng thái hoàn tất 100% trong `task.md` và `PLAN-merge-upstream-20261221.md`.
-- Fast-forward nhánh `main` lên đỉnh merge mới và xuất báo cáo chi tiết từng nhóm thay thế/cải thiện, kết quả giải quyết xung đột và bằng chứng kiểm thử.
+- [x] Đã commit merge chuẩn hóa `403687b92` trên `merge/upstream-20261221`, cập nhật trạng thái hoàn tất 100% trong `task.md` & `PLAN-merge-upstream-20261221.md`, fast-forward vào `main` và xuất báo cáo chi tiết.
 
 ---
 
