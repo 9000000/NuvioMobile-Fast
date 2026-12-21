@@ -1,5 +1,6 @@
 package com.nuvio.app.features.player
 
+import com.nuvio.app.features.player.skip.SkipInterval
 import com.nuvio.app.features.player.tts.SubtitleTtsCoordinator
 
 /**
@@ -76,4 +77,9 @@ internal fun PlayerScreenRuntime.clearChapterSkipState() {
 internal fun PlayerScreenRuntime.recomputeMergedSkipIntervals() {
     val isMovie = (contentType ?: parentMetaType).equals("movie", ignoreCase = true)
     skipIntervals = mergeSkipIntervals(apiSkipIntervals, chapterSkipIntervals, isMovie = isMovie)
+}
+
+internal fun PlayerScreenRuntime.contentEndMarkerIntervals(): List<SkipInterval> {
+    val isMovie = (contentType ?: parentMetaType).equals("movie", ignoreCase = true)
+    return mergeSkipIntervals(contentEndIntervals, chapterSkipIntervals, isMovie = isMovie)
 }

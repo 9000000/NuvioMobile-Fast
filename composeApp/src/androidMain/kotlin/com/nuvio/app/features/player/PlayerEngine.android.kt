@@ -355,6 +355,8 @@ private fun ExoPlayerSurface(
     // The current player's FFmpeg audio renderer, for center mix changes during playback.
     val ffmpegAudioRenderer = remember { AtomicReference<FfmpegAudioRenderer?>(null) }
     val latestExternalSubtitleMimeType = rememberUpdatedState(selectedExternalSubtitleMimeType)
+    val latestLibassRenderMode = rememberUpdatedState(libassRenderMode)
+    val latestTunnelingEnabled = rememberUpdatedState(playerSettings.tunnelingEnabled)
     var playerViewRef by remember { mutableStateOf<PlayerView?>(null) }
     var normalizingOutputRef by remember { mutableStateOf<CueNormalizingTextOutput?>(null) }
     var videoAspectRatio by remember(playerSourceKey) { mutableStateOf(0f) }
@@ -1321,6 +1323,27 @@ private fun ExoPlayerSurface(
                     Log.d(TAG, "setSubtitleUri: url=${url.redactedForLogs()}")
                     builtInRtlSession.reset()
                     subtitleSelectionJob?.cancel()
+                    val canRenderExternalTrack = canRenderLibassExternalTrack(
+                        libassRenderMode = latestLibassRenderMode.value,
+                        tunnelingEnabled = latestTunnelingEnabled.value,
+                        hasActiveAssVideoEffect = videoEffectsNeeded,
+                    )
+                    if (sidecarController.canAttachAddonSubtitleViaLibass(url, useLibass, canRenderExternalTrack)) {
+                        Log.d(TAG, "setSubtitleUri: using libass external track for url=${url.redactedForLogs()}")
+                        sidecarController.stopSidecarAddonSubtitle(clearView = true)
+                        val headers = externalSubtitles.firstOrNull { it.url == url }?.headers.orEmpty()
+                        if (sidecarController.startLibassAddonSubtitle(url = url, headers = headers)) {
+                            attachedAddonSubtitleConfig = null
+                            attachedExternalSubtitleUrl = url
+                            parsedExternalSubtitleTimeline = emptyList()
+                            parsedExternalSubtitleTimelineRef.set(emptyList())
+                            exoPlayer.trackSelectionParameters = exoPlayer.trackSelectionParameters
+                                .buildUpon()
+                                .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
+                                .build()
+                            return
+                        }
+                    }
                     if (sidecarController.canAttachAddonSubtitleViaSidecar(url, useLibass)) {
                         Log.d(TAG, "setSubtitleUri: using buffer-preserving sidecar for url=${url.redactedForLogs()}")
                         attachedExternalSubtitleUrl = null
@@ -1599,26 +1622,35 @@ private fun ExoPlayerSurface(
             useLibass,
             ttsSettings.enabled,
             attachedAddonSubtitleConfig,
+            attachedExternalSubtitleUrl,
             parsedExternalSubtitleTimeline,
         ) {
             val addonConfig = attachedAddonSubtitleConfig
+            val externalUrl = attachedExternalSubtitleUrl
             val timeline = parsedExternalSubtitleTimeline
+            val isLibassExternalTrack = externalUrl != null &&
+                sidecarControllerRef?.isLibassExternalActive(externalUrl) == true
+            val isMediaAttachedAss = addonConfig?.mimeType == MimeTypes.TEXT_SSA
             if (
                 !useLibass ||
                 !ttsSettings.enabled ||
-                addonConfig?.mimeType != MimeTypes.TEXT_SSA ||
+                (!isLibassExternalTrack && !isMediaAttachedAss) ||
                 timeline.isEmpty()
             ) {
                 return@LaunchedEffect
             }
             var lastDispatchedSignature: String? = null
             while (isActive) {
-                val selectedTextFormat = exoPlayer.currentTracks.groups
-                    .firstOrNull { it.type == C.TRACK_TYPE_TEXT && it.isSelected }
-                    ?.getTrackFormat(0)
-                val isAttachedAssSelected = selectedTextFormat?.isAssSubtitleFormat() == true &&
-                    (addonConfig.id == null || selectedTextFormat.id?.endsWith(addonConfig.id!!) == true)
-                if (isAttachedAssSelected && sidecarControllerRef?.isSidecarActive() != true) {
+                val isTargetAssActive = if (isLibassExternalTrack) {
+                    externalUrl != null && sidecarControllerRef?.isLibassExternalActive(externalUrl) == true
+                } else {
+                    val selectedTextFormat = exoPlayer.currentTracks.groups
+                        .firstOrNull { it.type == C.TRACK_TYPE_TEXT && it.isSelected }
+                        ?.getTrackFormat(0)
+                    selectedTextFormat?.isAssSubtitleFormat() == true &&
+                        (addonConfig?.id == null || selectedTextFormat.id?.endsWith(addonConfig.id!!) == true)
+                }
+                if (isTargetAssActive && sidecarControllerRef?.isSidecarActive() != true) {
                     val positionMs = (
                         exoPlayer.currentPosition.coerceAtLeast(0L) +
                             audioDelayUs.get() / US_PER_MS -

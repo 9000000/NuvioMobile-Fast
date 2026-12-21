@@ -166,6 +166,11 @@ class SettingsPagesTest {
             }
         }
         compose.onNodeWithText("Player interface").performScrollTo().performClick()
+        assertFalse(PlayerSettingsRepository.uiState.value.rememberBrightness)
+        compose.onNodeWithText("Remember Brightness").performScrollTo().performClick()
+        assertTrue(PlayerSettingsRepository.uiState.value.rememberBrightness)
+        assertEquals(true, PlayerSettingsStorage.loadRememberBrightness())
+        assertTrue(PlayerSettingsRepository.uiState.value.touchGesturesEnabled)
         compose.onNodeWithText("Touch Gestures").performScrollTo().performClick()
         assertFalse(PlayerSettingsRepository.uiState.value.touchGesturesEnabled)
         assertEquals(false, PlayerSettingsStorage.loadTouchGesturesEnabled())
@@ -176,6 +181,7 @@ class SettingsPagesTest {
         assertEquals("original", PlayerSettingsRepository.uiState.value.preferredAudioLanguage)
         compose.runOnIdle { PlayerSettingsRepository.onProfileChanged() }
         assertFalse(PlayerSettingsRepository.uiState.value.touchGesturesEnabled)
+        assertTrue(PlayerSettingsRepository.uiState.value.rememberBrightness)
         assertEquals("original", PlayerSettingsRepository.uiState.value.preferredAudioLanguage)
         compose.onNodeWithText("Back").performScrollTo().performClick()
         compose.onNodeWithText("Player").performScrollTo().performClick()
@@ -221,6 +227,7 @@ class SettingsPagesTest {
             }
         }
         compose.onNodeWithText("Touch Gestures").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithText("Remember Brightness").performScrollTo().assertIsNotEnabled()
         compose.onNodeWithText("Hold To Speed").performScrollTo().assertIsNotEnabled()
     }
 
@@ -245,6 +252,7 @@ class SettingsPagesTest {
             assertEquals(entries.size, entries.map { it.key }.distinct().size)
             mapOf(
                 "playback-touch-gestures" to SettingsPage.PlaybackInterface,
+                "playback-remember-brightness" to SettingsPage.PlaybackInterface,
                 "playback-preferred-audio" to SettingsPage.PlaybackAudio,
                 "playback-preferred-subtitles" to SettingsPage.PlaybackSubtitles,
                 "playback-auto-switch-engine" to SettingsPage.PlaybackPlayer,

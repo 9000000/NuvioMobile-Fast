@@ -5,6 +5,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -122,6 +123,7 @@ internal fun PlayerControlsShell(
     onToggleOrientationClick: (() -> Unit)? = null,
     onSpeedClick: () -> Unit,
     onSubtitleClick: () -> Unit,
+    onSubtitleLongClick: () -> Unit = {},
     onAudioClick: () -> Unit,
     onTtsClick: () -> Unit = {},
     isTtsEnabled: Boolean = false,
@@ -170,6 +172,7 @@ internal fun PlayerControlsShell(
             onScrubChange = onScrubChange,
             onScrubFinished = onScrubFinished,
             onSubtitleClick = onSubtitleClick,
+            onSubtitleLongClick = onSubtitleLongClick,
             onAudioClick = onAudioClick,
             onTtsClick = onTtsClick,
             isTtsEnabled = isTtsEnabled,
@@ -331,6 +334,7 @@ internal fun PlayerControlsShell(
                     onToggleOrientationClick = onToggleOrientationClick,
                     onSpeedClick = onSpeedClick,
                     onSubtitleClick = onSubtitleClick,
+                    onSubtitleLongClick = onSubtitleLongClick,
                     onAudioClick = onAudioClick,
                     onTtsClick = onTtsClick,
                     onSourcesClick = onSourcesClick,
@@ -384,6 +388,7 @@ internal fun PlayerControlsShell(
                         metrics = metrics,
                         resizeMode = resizeMode,
                         onSubtitleClick = onSubtitleClick,
+                        onSubtitleLongClick = onSubtitleLongClick,
                         onAudioClick = onAudioClick,
                         onTtsClick = onTtsClick,
                         isTtsEnabled = isTtsEnabled,
@@ -715,6 +720,7 @@ private fun ProgressControls(
     onToggleOrientationClick: (() -> Unit)? = null,
     onSpeedClick: () -> Unit,
     onSubtitleClick: () -> Unit,
+    onSubtitleLongClick: () -> Unit,
     onAudioClick: () -> Unit,
     onTtsClick: () -> Unit = {},
     onSourcesClick: (() -> Unit)? = null,
@@ -787,6 +793,7 @@ private fun ProgressControls(
                         label = stringResource(Res.string.compose_player_subs),
                         painter = subtitlesPainter,
                         onClick = onSubtitleClick,
+                        onLongClick = onSubtitleLongClick,
                     )
                     PlayerActionPillButton(
                         label = stringResource(Res.string.compose_player_audio),
@@ -1066,11 +1073,18 @@ private fun PlayerActionPillButton(
     onClick: () -> Unit,
     icon: ImageVector? = null,
     painter: Painter? = null,
+    onLongClick: (() -> Unit)? = null,
 ) {
     Row(
         modifier = Modifier
             .clip(RoundedCornerShape(22.dp))
-            .clickable(onClick = onClick)
+            .then(
+                if (onLongClick != null) {
+                    Modifier.combinedClickable(onClick = onClick, onLongClick = onLongClick)
+                } else {
+                    Modifier.clickable(onClick = onClick)
+                },
+            )
             .padding(horizontal = 12.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
